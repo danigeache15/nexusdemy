@@ -46,6 +46,8 @@ function Video() {
 }
 
 // 3 · The statistic: corporate demand for English vs supply, Latin America
+// Shown small under the bars. Replace the placeholder with the real study, publisher and year.
+const CHART_SOURCE = "Source: [to confirm — study, publisher, year]";
 function Chart() {
   const demand = useOn(0), supply = useOn(1);
   return (
@@ -66,6 +68,7 @@ function Chart() {
           </div>
         ))}
       </div>
+      <R d={1.2} className="pt-cite">{CHART_SOURCE}</R>
     </div>
   );
 }
