@@ -45,27 +45,34 @@ function Video() {
   );
 }
 
-// 3 · The statistic: corporate demand for English vs supply, Latin America
+// 3 · The statistic: employers' demand for English (ETS, 2026) vs employees' confidence (Pearson, 2024)
 function Chart() {
-  const demand = useOn(0), supply = useOn(1);
+  const demand = useOn(0), confident = useOn(1);
   return (
     <div className="pt-split">
       <R fx="left" className="pt-h1 navy" as="h2">Latin America</R>
       <div className="pt-bars">
-        {[
-          { label: "Demand", pct: 80, color: "var(--p-orange)", on: demand, at: 0, d: 0.5 },
-          { label: "Supply", pct: 20, color: "var(--p-sky)", on: supply, at: 1, d: 0.2 },
-        ].map((b) => (
-          <div className="pt-bar-row" key={b.label}>
-            <R at={b.at} d={b.d} className="pt-bar-label">{b.label}</R>
-            <div className="pt-bar-track">
-              <div className="pt-bar" style={{ width: b.on ? `${b.pct}%` : 0, background: b.color, transitionDelay: `${b.d}s` }}>
-                <span><Count at={b.at} to={b.pct} suffix="%" d={b.d} /></span>
-              </div>
+        <div className="pt-bar-row">
+          <R d={0.5} className="pt-bar-label">Employers: English is critical</R>
+          <div className="pt-bar-track">
+            <div className="pt-bar inside" style={{ width: demand ? "90%" : 0, background: "var(--p-orange)", transitionDelay: "0.5s" }}>
+              <span><Count to={90} suffix="%" d={0.5} /></span>
             </div>
           </div>
-        ))}
+        </div>
+        <div className="pt-bar-row">
+          <R at={1} d={0.1} className="pt-bar-label">Employees confident in English at work</R>
+          <div className="pt-bar-track">
+            <div className="pt-bar" style={{ width: confident ? "25%" : 0, background: "var(--p-sky)", transitionDelay: "0.2s" }}>
+              <span><Count at={1} to={25} suffix="%" d={0.2} /></span>
+            </div>
+          </div>
+        </div>
       </div>
+      <p className="pt-cite">
+        Sources: ETS, <i>TOEIC Global English Skills Report</i> (2026), survey of 1,300+ HR decision-makers in 17 countries, incl. Mexico and Brazil ·
+        Pearson, <i>How English Empowers Your Tomorrow</i> (2024), survey of 5,000 employees in Brazil, Italy, Japan, Saudi Arabia and the US.
+      </p>
     </div>
   );
 }
@@ -78,8 +85,14 @@ function People() {
       <div className="pt-dots" aria-hidden="true">
         {DOTS.map((i) => <R key={i} fx="pop" d={0.2 + (i % 22) * 0.03 + Math.floor(i / 22) * 0.05} className="pt-dot" />)}
       </div>
-      <R d={0.3} className="pt-mega orange"><Count to={147.9} decimals={1} suffix=" M" dur={2.2} d={0.3} /></R>
-      <R d={1.6} className="pt-sub navy">people</R>
+      <R d={0.3} className="pt-mega orange"><Count to={60} prefix="~" suffix=" M" dur={2.2} d={0.3} /></R>
+      <R d={1.6} className="pt-sub navy">young professionals, 18–30,<br />who don't feel confident in English at work</R>
+      {/* Estimate: Latin America & Caribbean, people aged 18–30 (≈137 M) × share employed (≈80 M) × 75% not confident. */}
+      <p className="pt-cite">
+        Estimate for Latin America and the Caribbean: population aged 18–30 (UN, <i>World Population Prospects 2024</i>, ≈137 M) ×
+        employment rate (ILO, <i>Labour Market Trends in Latin America and the Caribbean</i>, 2026, ≈80 M working) ×
+        75% not confident using English at work (Pearson, 2024).
+      </p>
     </div>
   );
 }
@@ -293,9 +306,9 @@ export const SLIDES = [
   { Slide: Video, steps: 0, theme: "black",
     notes: "(Let the video play.) The world is bigger than your comfort zone. Nexusdemy is an online academy where B1+ English learners turn what they know into real opportunities." },
   { Slide: Chart, steps: 1, theme: "cream",
-    notes: "In Latin America, 80% of companies demand English for good jobs… [CLICK] …but only 20% of professionals can meet that demand. That is the gap." },
+    notes: "90% of employers say English is critical to their success; in Mexico, 92% of HR leaders say a company without English is at a disadvantage… [CLICK] …but only 25% of employees feel confident using English at work in all four skills. That is the gap." },
   { Slide: People, steps: 0, theme: "cream",
-    notes: "That gap is not a percentage. It is 147.9 million people." },
+    notes: "That gap is not a percentage. In Latin America, it is about 60 million young professionals, between 18 and 30, who work but don't feel confident using English at work." },
   { Slide: Pain, steps: 1, theme: "navy",
     notes: "They understand English: they read it, write it, pass the exams. [CLICK] But they freeze when they speak. In an interview, in a meeting, the knowledge is there and the words don't come out. One of them told us: \"I don't need more grammar. I need to stop freezing.\"" },
   { Slide: Competition, steps: 1, theme: "cream",
