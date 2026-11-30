@@ -250,12 +250,19 @@ function Traction() {
 
 // 10 · Go-to-market: the funnel
 // Simplified channel icons (drawn here, no icon library), 100 × 100 each.
+const WHATSAPP = { name: "WhatsApp", svg: (
+  <>
+    <rect width="100" height="100" rx="24" fill="#25D366" />
+    <path d="M50 20a29 29 0 0 0-25 43.6L21 79l15.8-4A29 29 0 1 0 50 20z" fill="none" stroke="#fff" strokeWidth="6" strokeLinejoin="round" />
+    <path d="M39 34.5c1.6-1.8 3.6-1.6 4.6.4l2.6 5.6c.7 1.5.2 2.6-1 3.8l-1.6 1.6c2 4.2 5.4 7.6 9.6 9.6l1.6-1.6c1.2-1.2 2.3-1.7 3.8-1l5.6 2.6c2 1 2.2 3 .4 4.6-2.6 2.4-6.6 3.4-12.4.6-6.4-3.2-11.6-8.4-14.8-14.8-2.8-5.8-1.8-9.8.6-12.4z" fill="#fff" />
+  </>
+) };
 const SOCIAL = [
-  { name: "WhatsApp", svg: (
+  { name: "YouTube", svg: (
     <>
-      <rect width="100" height="100" rx="24" fill="#25D366" />
-      <path d="M50 20a29 29 0 0 0-25 43.6L21 79l15.8-4A29 29 0 1 0 50 20z" fill="none" stroke="#fff" strokeWidth="6" strokeLinejoin="round" />
-      <path d="M39 34.5c1.6-1.8 3.6-1.6 4.6.4l2.6 5.6c.7 1.5.2 2.6-1 3.8l-1.6 1.6c2 4.2 5.4 7.6 9.6 9.6l1.6-1.6c1.2-1.2 2.3-1.7 3.8-1l5.6 2.6c2 1 2.2 3 .4 4.6-2.6 2.4-6.6 3.4-12.4.6-6.4-3.2-11.6-8.4-14.8-14.8-2.8-5.8-1.8-9.8.6-12.4z" fill="#fff" />
+      <rect width="100" height="100" rx="24" fill="#FF0000" />
+      <rect x="16" y="28" width="68" height="44" rx="13" fill="#fff" />
+      <path d="M43 39.5v21l18-10.5z" fill="#FF0000" />
     </>
   ) },
   { name: "Instagram", svg: (
@@ -297,6 +304,28 @@ const SOCIAL = [
   ) },
 ];
 
+// The free things that build trust (from the go-to-market plan), as simple line icons.
+const TRUST = [
+  { name: "Level test", svg: (
+    <g fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="22" y="16" width="56" height="70" rx="9" />
+      <path d="M33 38l6 6 10-11M33 62l6 6 10-11M58 41h9M58 65h9" />
+    </g>
+  ) },
+  { name: "Webinars", svg: (
+    <g fill="none" stroke="currentColor" strokeWidth="7" strokeLinejoin="round">
+      <rect x="12" y="30" width="54" height="40" rx="9" />
+      <path d="M66 44l22-12v36L66 56z" />
+    </g>
+  ) },
+  { name: "Mini-courses", svg: (
+    <g fill="none" stroke="currentColor" strokeWidth="7" strokeLinejoin="round">
+      <circle cx="50" cy="50" r="36" />
+      <path d="M43 35v30l23-15z" fill="currentColor" />
+    </g>
+  ) },
+];
+
 function Market() {
   return (
     <div className="pt-pad">
@@ -306,18 +335,31 @@ function Market() {
         ))}
         <div className="pt-flow" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <i key={i} style={{ "--i": i }} />)}</div>
       </div>
-      {/* Beside each tier: where it happens. Reach: the social channels. Trust: our landing page. */}
-      <div className="pt-beside" style={{ top: 130 }}>
+      {/* Beside each tier, following the funnel's slope: where it happens.
+          Reach: the social channels and YouTube (our Google video ad). Trust: the landing page and
+          the three free trust builders. Enroll: the WhatsApp follow-up. */}
+      <div className="pt-beside" style={{ top: 130, left: 950 }}>
         {SOCIAL.map((s, i) => (
           <R key={s.name} d={0.3 + i * 0.1} fx="pop" className="pt-logo" title={s.name}>
             <svg viewBox="0 0 100 100" role="img" aria-label={s.name}>{s.svg}</svg>
           </R>
         ))}
       </div>
-      <div className="pt-beside" style={{ top: 314 }}>
+      <div className="pt-beside" style={{ top: 314, left: 836, gap: 14 }}>
         <R at={1} d={0.3} fx="pop" className="pt-landing">
           <img src="/brand/nexusdemy-mark.svg" alt="" />
-          <Wordmark size={56} color="var(--p-navy)" />
+          <Wordmark size={42} color="var(--p-navy)" />
+        </R>
+        {TRUST.map((t, i) => (
+          <R key={t.name} at={1} d={0.5 + i * 0.12} fx="pop" className="pt-tool">
+            <span className="pt-tool-icon"><svg viewBox="0 0 100 100" aria-hidden="true">{t.svg}</svg></span>
+            <span className="pt-tool-name">{t.name}</span>
+          </R>
+        ))}
+      </div>
+      <div className="pt-beside" style={{ top: 498, left: 770 }}>
+        <R at={2} d={0.3} fx="pop" className="pt-logo" title={WHATSAPP.name}>
+          <svg viewBox="0 0 100 100" role="img" aria-label={WHATSAPP.name}>{WHATSAPP.svg}</svg>
         </R>
       </div>
     </div>
@@ -347,6 +389,8 @@ function Money() {
         <circle className={`m2${m2 ? " on" : ""}`} cx="235" cy="610" r="16" />
       </svg>
       <R d={0.4} className="pt-tag" style={{ left: 260, top: 700 }}>€450</R>
+      {/* Month two: 4 students × €150 = €600 a month, above month-two costs (€429), so it is already profitable */}
+      <R at={1} d={0.3} fx="pop" className="pt-callout" style={{ left: 600, top: 800 }}>4 students = profit</R>
       <R d={2.2} className="pt-tag gold" style={{ left: 1300, top: 250 }}>€4,800</R>
     </div>
   );
@@ -421,9 +465,9 @@ export const SLIDES = [
   { Slide: Traction, steps: 3, theme: "cream",
     notes: "We tested demand before launching. 42 customer interviews. [CLICK] 73% named speaking confidence as their main blocker. [CLICK] And we have made our first sale, 464 dollars: someone paid for Nexusdemy before we even launched. [CLICK] And 31 people joined our waitlist from organic outreach, before any ads. The website, prices and free level test are live." },
   { Slide: Market, steps: 2, theme: "cream",
-    notes: "Reach: short videos and carousels on Instagram, TikTok and Facebook, and posts on LinkedIn, for our two personas: Alejandro, a 22-year-old student who works part-time, and Camila, a 28-year-old developer. [CLICK] Trust: webinars, free mini-courses and a free English level test. [CLICK] Enroll: we follow up on WhatsApp and students enroll level by level. Marketing budget: 600 euros a quarter; in the first month we want to reach 200 people and 20 interested students." },
+    notes: "Reach: short videos and carousels on Instagram, TikTok and Facebook, posts on LinkedIn, and video ads on YouTube, for our two personas: Alejandro, a 22-year-old student who works part-time, and Camila, a 28-year-old developer. [CLICK] Trust: webinars, free mini-courses and a free English level test. [CLICK] Enroll: we follow up on WhatsApp and students enroll level by level. Marketing budget: 600 euros a quarter; in the first month we want to reach 200 people and 20 interested students." },
   { Slide: Money, steps: 1, theme: "navy",
-    notes: "Year one: €29,400 in revenue, from €450 in month one to €4,800 in month twelve. Startup cost: €174. Break-even at about four students a month. [CLICK] So we are profitable from month two: about €297 net in month two, over €2,600 by month twelve. Year two, even with no growth, is at least €57,600." },
+    notes: "Year one: €29,400 in revenue, from €450 in month one to €4,800 in month twelve. Startup cost: €174. Each student pays about €150 a month. [CLICK] In month two, four students already cover our costs: €600 in, about €430 out. So we are profitable from month two: about €273 net in month two, over €2,600 by month twelve. Year two, even with no growth, is at least €57,600." },
   { Slide: Team, steps: 1, theme: "cream",
     notes: "Nexusdemy was founded by Daniela Gómez Hernández, an English teacher with seven years of experience; she leads vision, curriculum and the student experience. [CLICK] Next we hire a Business Manager, a CFO and a CMO, and specialist instructors in leadership and public speaking." },
   { Slide: Ask, steps: 1, theme: "navy",
