@@ -451,7 +451,9 @@ function Team() {
         <R d={0.8} fx="pop" className="pt-cred">TOEFL certified</R>
         <R at={1} className="pt-hires-title">Next hires</R>
         <div className="pt-hires">
-          {["Manager", "CFO", "CMO"].map((role, i) => (
+          {/* Instructors first: the first one joins in month 8 of year one (20 students; the €825/month payroll line
+              in Projected Financial Statements.xlsx starts that month). */}
+          {["Instructors", "Manager", "CFO", "CMO"].map((role, i) => (
             <R key={role} at={1} d={0.15 + i * 0.15} fx="pop" className="pt-hire-role">{role}</R>
           ))}
         </div>
@@ -519,7 +521,7 @@ export const SLIDES = [
   { Slide: Projection, steps: 1, theme: "navy",
     notes: "Now five years. Year one comes straight from our financial statements: €29,400. From there we assume steady growth: about 40 students a month in year two, 55, 70, and 85 by year five, and a 5% price increase each year. That takes revenue to about €76,000 in year two and €186,000 in year five. [CLICK] Costs grow with students, mostly instructors at about €30 per student a month, plus marketing at 6% of revenue and payment fees. We don't add management salaries here, so this is the teaching business on its own. Profit after tax: €15,000 in year one, €36,000 in year two, and about €104,000 in year five." },
   { Slide: Team, steps: 1, theme: "cream",
-    notes: "Nexusdemy was founded by Daniela Gómez Hernández, an English teacher with seven years of experience and a TOEFL certificate; she leads vision, curriculum and the student experience. [CLICK] Next we hire a Business Manager, a CFO and a CMO, and specialist instructors in leadership and public speaking." },
+    notes: "Nexusdemy was founded by Daniela Gómez Hernández, an English teacher with seven years of experience and a TOEFL certificate; she leads vision, curriculum and the student experience. [CLICK] Our first hire is instructors. Around month eight of year one we reach about 20 students a month, more groups than one teacher can run while also running the company, so that is when the first part-time instructor joins; it is already in our budget. As we grow, we add specialist instructors in leadership and public speaking. After that come a Business Manager, a CFO and a CMO." },
   { Slide: Ask, steps: 1, theme: "navy",
     notes: "Our ask: 174 euros to start the business, plus 1,000 euros a quarter to grow it. 700 euros of that is marketing: video ads on YouTube, Instagram, TikTok, Facebook and LinkedIn. Our first test cost about one cent per view, so even at a few times that cost, this reaches thousands of new people every quarter. The rest pays instructors and content, like webinars and mini-courses, and our tools and website. Four quarters: 4,174 euros for our first year, and it helps us reach 40 students a month in year two. [CLICK] We want to fund it with grants and business plan competitions, like Erasmus for Young Entrepreneurs and Premios EmprendeXXI, not by selling part of the company, and with partners such as universities to reach students. With it, we reach operational profitability by Q3 2027." },
   { Slide: Close, steps: 0, theme: "teal",
