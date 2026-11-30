@@ -228,7 +228,7 @@ function Traction() {
       {[
         { at: 0, node: <Count to={42} />, label: "interviews", color: "blue" },
         { at: 1, node: <Count at={1} to={73} suffix="%" />, label: "blocked", color: "orange" },
-        { at: 2, node: <Count at={2} to={464} prefix="$" />, label: "first sale", color: "orange", sale: true },
+        { at: 2, node: <Count at={2} to={464} prefix="$" />, label: "first sale", color: "navy", sale: true },
         { at: 3, node: <Count at={3} to={31} />, label: "waitlist", color: "blue" },
       ].map((s, i) => (
         <R key={s.label} at={s.at} fx={s.sale ? "pop" : "up"} className={`pt-stat${s.sale ? " sale" : ""}`}>
