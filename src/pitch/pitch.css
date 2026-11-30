@@ -85,16 +85,20 @@
 /* ── 3 · Bars ── */
 .pt-bars { display: grid; gap: 54px; }
 .pt-bar-row { display: grid; gap: 16px; }
+.pt-cite { position: absolute; left: 120px; right: 120px; bottom: 48px; margin: 0; font-family: var(--font-body); font-size: 22px; line-height: 1.4; color: var(--p-navy); opacity: .62; }
+/* The 90% bar is too long for the number to sit outside it, so it goes inside. */
+.pt-bar.inside span { left: auto; right: 36px; color: #fff; }
 .pt-bar-label { font-family: var(--font-editorial); font-weight: 700; font-size: 34px; color: var(--p-navy); }
 .pt-bar-track { height: 150px; border-radius: 26px; background: rgba(20, 51, 90, .06); }
 .pt-bar { position: relative; height: 100%; border-radius: 26px; transition: width 1.8s var(--p-ease); }
 .pt-bar span { position: absolute; left: calc(100% + 26px); top: 50%; translate: 0 -50%; font-family: "Fraunces", var(--font-serif); font-weight: 800; font-size: 64px; color: var(--p-navy); white-space: nowrap; }
 
 /* ── 4 · People ── */
-.pt-dots { position: absolute; inset: 70px 120px; display: grid; grid-template-columns: repeat(22, 1fr); gap: 20px 0; align-content: space-between; justify-items: center; opacity: .55; }
+.pt-dots { position: absolute; inset: 70px 120px 170px; display: grid; grid-template-columns: repeat(22, 1fr); gap: 20px 0; align-content: space-between; justify-items: center; opacity: .55; }
 .pt-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--p-sky); }
 .pt-dot:nth-child(3n) { background: var(--p-yellow); }
 .pt-dot:nth-child(7n) { background: var(--p-orange); }
+.pt-center .pt-cite { text-align: left; text-shadow: 0 0 12px var(--p-cream), 0 0 24px var(--p-cream); }
 .pt-center .pt-mega, .pt-center .pt-sub { position: relative; text-shadow: 0 0 40px var(--p-cream), 0 0 80px var(--p-cream); }
 
 /* ── 5 · A chat bubble whose voice freezes mid-word ── */
@@ -137,6 +141,25 @@
 .pt-level b { font-family: var(--font-editorial); font-weight: 700; font-size: 40px; color: var(--p-navy); }
 
 /* ── 8 · Packages ── */
+/* Competition table */
+.pt-table { position: absolute; isolation: isolate; left: 120px; right: 120px; top: 110px; display: grid; grid-template-columns: 2fr repeat(4, 1fr); grid-auto-rows: 112px; align-items: center; }
+.pt-th { align-self: end; padding-bottom: 22px; text-align: center; font-family: var(--font-editorial); font-weight: 700; font-size: 30px; line-height: 1.1; color: rgba(20, 51, 90, .75); }
+.pt-th.us { font-size: 34px; color: #fff; position: relative; z-index: 1; }
+.pt-td { height: 100%; display: grid; place-items: center; border-top: 2px solid rgba(20, 51, 90, .1); position: relative; z-index: 1; }
+.pt-td.feat { place-items: center start; white-space: nowrap; font-family: var(--font-editorial); font-weight: 700; font-size: 36px; color: var(--p-navy); }
+.pt-mk { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-body); font-weight: 800; font-size: 36px; line-height: 1; }
+.pt-mk.yes { background: var(--p-sky); color: var(--p-navy); }
+.pt-mk.part { background: var(--p-yellow); color: var(--p-navy); }
+.pt-mk.no { background: rgba(20, 51, 90, .08); color: rgba(20, 51, 90, .45); }
+.pt-mk.unk { border: 3px dashed rgba(20, 51, 90, .3); color: rgba(20, 51, 90, .4); }
+.pt-td.us .pt-mk { background: #fff; color: var(--p-orange); width: 72px; height: 72px; font-size: 42px; }
+/* Outside the grid flow (absolute), so it never shifts the cells. The Nexusdemy column is the last 1fr of 6fr. */
+.pt-us-col { position: absolute; top: -10px; bottom: -10px; left: calc(100% * 5 / 6 + 14px); width: calc(100% / 6 - 28px); border-radius: 30px; background: var(--p-orange); box-shadow: 0 30px 70px -30px rgba(247, 128, 60, .8); z-index: 0; }
+/* The row only Nexusdemy has: a gold band behind it (rows are 112px; row 0 is the header). */
+.pt-only-row { position: absolute; left: -28px; right: -28px; top: calc(var(--row) * 112px); height: 112px; border-radius: 26px; background: rgba(255, 183, 3, .28); box-shadow: inset 0 0 0 3px var(--p-gold); z-index: -1; }
+.pt-td.feat { transition: color .5s ease, opacity .7s ease var(--d), transform .9s var(--p-ease) var(--d); }
+.pt-td.feat.only { color: var(--p-orange); }
+
 .pt-cards { position: absolute; left: 120px; right: 120px; top: 150px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; }
 .pt-card { height: 400px; border-radius: 34px; display: grid; place-items: center; box-shadow: 0 40px 80px -40px rgba(0,0,0,.6); }
 .pt-card.sky { background: var(--p-sky); } .pt-card.orange { background: var(--p-orange); } .pt-card.yellow { background: var(--p-yellow); }
@@ -151,6 +174,8 @@
 .pt-stats { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; padding: 0 120px; }
 .pt-stat { position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; }
 .pt-num { font-family: "Fraunces", var(--font-serif); font-weight: 800; font-size: 160px; line-height: 1; position: relative; }
+.pt-ads-title { position: absolute; left: 120px; top: 90px; }
+.pt-stats.ads { top: 120px; bottom: 60px; }
 .pt-num.blue { color: var(--p-blue); } .pt-num.orange { color: var(--p-orange); }
 .pt-label { font-family: var(--font-editorial); font-weight: 600; font-size: 44px; color: var(--p-navy); }
 .pt-num-wrap { position: relative; display: grid; place-items: center; height: 440px; }
