@@ -469,13 +469,12 @@ function Ask() {
       <div className="pt-sum">
         <R d={0.3} className="pt-term"><span className="pt-val">€174</span><R until={1} as="span" className="pt-cap">Start</R></R>
         <R d={0.7} fx="pop" className="pt-op">+</R>
-        {/* Each quarter: €2,000 marketing (ads on YouTube, Instagram, TikTok, Facebook, LinkedIn), €600 instructors
-            and content (webinars, mini-courses), €400 tools and website. Year one ≈ the €12,181 of year-one costs
-            in Projected Financial Statements.xlsx, so every euro students pay can go back into growth. */}
-        <R d={0.9} className="pt-term"><span className="pt-val">€3,000 × 4</span><R until={1} as="span" className="pt-cap">Quarterly</R></R>
+        {/* Each quarter: €700 marketing (ads on YouTube, Instagram, TikTok, Facebook, LinkedIn), €200 instructors
+            and content (webinars, mini-courses), €100 tools and website. */}
+        <R d={0.9} className="pt-term"><span className="pt-val">€1,000 × 4</span><R until={1} as="span" className="pt-cap">Quarterly</R></R>
         <R d={1.3} fx="pop" className="pt-op">=</R>
         <R d={1.5} fx="zoom" className="pt-term total">
-          <span className="pt-val">€12,174</span>
+          <span className="pt-val">€4,174</span>
           <R until={1} as="span" className="pt-cap">Year one</R>
         </R>
       </div>
@@ -522,7 +521,7 @@ export const SLIDES = [
   { Slide: Team, steps: 1, theme: "cream",
     notes: "Nexusdemy was founded by Daniela Gómez Hernández, an English teacher with seven years of experience and a TOEFL certificate; she leads vision, curriculum and the student experience. [CLICK] Next we hire a Business Manager, a CFO and a CMO, and specialist instructors in leadership and public speaking." },
   { Slide: Ask, steps: 1, theme: "navy",
-    notes: "Our ask: 174 euros to start the business, plus 3,000 euros a quarter to grow it. Two thirds of that, 2,000 euros a quarter, is marketing: video ads on YouTube, Instagram, TikTok, Facebook and LinkedIn. Our first test cost about one cent per view, so even at a few times that cost, this reaches tens of thousands of people every quarter. The rest pays instructors and content, like webinars and mini-courses, and our tools and website. Four quarters: 12,174 euros, about the same as our total costs for year one. That means every euro students pay can go back into growth, and it is how we reach 40 students a month in year two. [CLICK] We want to fund it with grants and business plan competitions, like Erasmus for Young Entrepreneurs and Premios EmprendeXXI, not by selling part of the company, and with partners such as universities to reach students. With it, we reach operational profitability by Q3 2027." },
+    notes: "Our ask: 174 euros to start the business, plus 1,000 euros a quarter to grow it. 700 euros of that is marketing: video ads on YouTube, Instagram, TikTok, Facebook and LinkedIn. Our first test cost about one cent per view, so even at a few times that cost, this reaches thousands of new people every quarter. The rest pays instructors and content, like webinars and mini-courses, and our tools and website. Four quarters: 4,174 euros for our first year, and it helps us reach 40 students a month in year two. [CLICK] We want to fund it with grants and business plan competitions, like Erasmus for Young Entrepreneurs and Premios EmprendeXXI, not by selling part of the company, and with partners such as universities to reach students. With it, we reach operational profitability by Q3 2027." },
   { Slide: Close, steps: 0, theme: "teal",
     notes: "Because the world is bigger than your comfort zone. Thank you." },
 ];
