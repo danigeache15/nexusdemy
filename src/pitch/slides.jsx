@@ -199,9 +199,8 @@ function AdResults() {
           { at: 0, node: <Count to={4.9} decimals={1} suffix="K" d={0.3} />, label: "reached", color: "blue" },
           { at: 1, node: <Count at={1} to={816} />, label: "watched", color: "orange" },
           { at: 2, node: <Count at={2} to={1.2} decimals={1} suffix="¢" />, label: "per view", color: "blue" },
-          { at: 3, node: <Count at={3} to={1} dur={0.6} />, label: "first sale", color: "orange" },
         ].map((s, i) => (
-          <R key={s.label} at={s.at} d={i === 0 ? 0.3 : 0} fx={i === 3 ? "pop" : "up"} className={`pt-stat${i === 3 ? " sale" : ""}`}>
+          <R key={s.label} at={s.at} d={i === 0 ? 0.3 : 0} className="pt-stat">
             <span className="pt-num-wrap">
               {i === 1 && (
                 <svg className="pt-ring" viewBox="0 0 220 220" aria-hidden="true">
@@ -225,13 +224,14 @@ function AdResults() {
 function Traction() {
   const ring = useOn(1);
   return (
-    <div className="pt-stats">
+    <div className="pt-stats four">
       {[
         { at: 0, node: <Count to={42} />, label: "interviews", color: "blue" },
         { at: 1, node: <Count at={1} to={73} suffix="%" />, label: "blocked", color: "orange" },
-        { at: 2, node: <Count at={2} to={31} />, label: "waitlist", color: "blue" },
+        { at: 2, node: <Count at={2} to={464} prefix="$" />, label: "first sale", color: "orange", sale: true },
+        { at: 3, node: <Count at={3} to={31} />, label: "waitlist", color: "blue" },
       ].map((s, i) => (
-        <R key={s.label} at={s.at} className="pt-stat">
+        <R key={s.label} at={s.at} fx={s.sale ? "pop" : "up"} className={`pt-stat${s.sale ? " sale" : ""}`}>
           <span className="pt-num-wrap">
             {i === 1 && (
               <svg className="pt-ring" viewBox="0 0 220 220" aria-hidden="true">
@@ -354,10 +354,10 @@ export const SLIDES = [
     notes: "Each option solves one piece. Cumorah Academy has teachers and a full curriculum, but it is in person, near Prague. ICO teaches communication and personal branding, online, but not in English and without a live teacher. Toastmasters gives you speaking practice, but no teacher and no curriculum. [CLICK] Nexusdemy brings it all together: live speaking practice, online from anywhere, with a teacher, in one integrated program. [CLICK] And one thing nobody else offers: we build your personal brand, in English, so you can show what you know in an interview, on LinkedIn, in a meeting." },
   { Slide: Levels, steps: 3, theme: "cream",
     notes: "One program, three levels. [CLICK] Foundation, month one: practical English and confidence. [CLICK] Professional, month two: communication, personal branding, leadership, networking. [CLICK] Opportunity, months three and four: interviews, presentations, your own action plan. Every class: learn, practise, get feedback, apply." },
-  { Slide: AdResults, steps: 3, theme: "cream",
-    notes: "Before spending real money, we tested whether our message lands. One video ad on Google, ten dollars, four days, November 11 to 14. It reached about 4,900 people. [CLICK] 816 of them chose to watch it: a 17% view rate. [CLICK] That cost just over one cent per view. [CLICK] And we have made our first sale: someone paid for Nexusdemy before we even launched. The ad was an awareness test, so it didn't track sign-ups; the next campaign sends viewers to the free level test and the waitlist, so we can measure cost per student. (If asked about prices: Foundation from $89, Professional from $125, Opportunity from $250.)" },
-  { Slide: Traction, steps: 2, theme: "cream",
-    notes: "We tested demand before launching. 42 customer interviews. [CLICK] 73% named speaking confidence as their main blocker. [CLICK] And 31 people joined our waitlist from organic outreach, before any ads. The website, prices and free level test are live." },
+  { Slide: AdResults, steps: 2, theme: "cream",
+    notes: "Before spending real money, we tested whether our message lands. One video ad on Google, ten dollars, four days, November 11 to 14. It reached about 4,900 people. [CLICK] 816 of them chose to watch it: a 17% view rate. [CLICK] That cost just over one cent per view. This was an awareness test, so it didn't track sign-ups; the next campaign sends viewers to the free level test and the waitlist, so we can measure cost per student. (If asked about prices: Foundation from $89, Professional from $125, Opportunity from $250.)" },
+  { Slide: Traction, steps: 3, theme: "cream",
+    notes: "We tested demand before launching. 42 customer interviews. [CLICK] 73% named speaking confidence as their main blocker. [CLICK] And we have made our first sale, 464 dollars: someone paid for Nexusdemy before we even launched. [CLICK] And 31 people joined our waitlist from organic outreach, before any ads. The website, prices and free level test are live." },
   { Slide: Market, steps: 2, theme: "cream",
     notes: "Reach: short videos and carousels on Instagram, TikTok and Facebook, and posts on LinkedIn, for our two personas: Alejandro, a 22-year-old student who works part-time, and Camila, a 28-year-old developer. [CLICK] Trust: webinars, free mini-courses and a free English level test. [CLICK] Enroll: we follow up on WhatsApp and students enroll level by level. Marketing budget: 600 euros a quarter; in the first month we want to reach 200 people and 20 interested students." },
   { Slide: Money, steps: 1, theme: "navy",
