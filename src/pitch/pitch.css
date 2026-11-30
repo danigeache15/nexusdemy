@@ -176,6 +176,14 @@
 .pt-num { font-family: "Fraunces", var(--font-serif); font-weight: 800; font-size: 160px; line-height: 1; position: relative; }
 .pt-ads-title { position: absolute; left: 120px; top: 90px; }
 .pt-stats.ads { top: 120px; bottom: 60px; }
+/* Four numbers in a row (traction slide) */
+.pt-stats.four { grid-template-columns: repeat(4, 1fr); padding: 0 80px; }
+.pt-stats.four .pt-num { font-size: 130px; }
+.pt-stats.four .pt-num-wrap { height: 380px; }
+.pt-stats.four .pt-ring { width: 380px; height: 380px; }
+/* The first sale: a gold disc behind the number */
+.pt-stats .pt-stat.sale .pt-num { font-size: 92px; }
+.pt-stat.sale .pt-num-wrap::before { content: ""; position: absolute; left: 50%; top: 50%; width: 300px; height: 300px; translate: -50% -50%; border-radius: 50%; background: var(--p-yellow); box-shadow: 0 30px 70px -30px rgba(255, 183, 3, .9); }
 .pt-num.blue { color: var(--p-blue); } .pt-num.orange { color: var(--p-orange); }
 .pt-label { font-family: var(--font-editorial); font-weight: 600; font-size: 44px; color: var(--p-navy); }
 .pt-num-wrap { position: relative; display: grid; place-items: center; height: 440px; }
@@ -187,6 +195,17 @@
 .pt-funnel { position: absolute; left: 120px; top: 130px; width: 760px; display: flex; flex-direction: column; align-items: center; gap: 34px; }
 .pt-tier { height: 150px; border-radius: 26px; display: grid; place-items: center; font-family: var(--font-editorial); font-weight: 800; font-size: 56px; color: var(--p-navy); box-shadow: 0 30px 60px -36px rgba(20,51,90,.5); }
 .pt-tier.sky { background: var(--p-sky); } .pt-tier.yellow { background: var(--p-yellow); } .pt-tier.orange { background: var(--p-orange); color: #fff; }
+/* Logos beside each funnel tier (tiers are 150px tall, starting at top 130 / 314 / 498) */
+.pt-beside { position: absolute; left: 960px; height: 150px; display: flex; align-items: center; gap: 22px; }
+.pt-logo { width: 88px; height: 88px; filter: drop-shadow(0 14px 18px rgba(20, 51, 90, .22)); }
+.pt-logo svg { display: block; width: 100%; height: 100%; }
+.pt-landing { display: flex; align-items: center; gap: 22px; padding: 18px 34px 18px 24px; border-radius: 26px; background: #fff; box-shadow: 0 24px 50px -30px rgba(20, 51, 90, .5); }
+.pt-landing img { height: 56px; width: auto; }
+.pt-landing { padding: 16px 28px 16px 20px; gap: 16px; }
+.pt-tool { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pt-tool-icon { width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; background: #fff; color: var(--p-orange); box-shadow: 0 18px 36px -24px rgba(20, 51, 90, .55); }
+.pt-tool-icon svg { width: 52px; height: 52px; }
+.pt-tool-name { font-family: var(--font-body); font-weight: 600; font-size: 20px; color: var(--p-navy); white-space: nowrap; }
 .pt-flow { position: absolute; left: 50%; top: 0; bottom: 0; width: 0; pointer-events: none; }
 .pt-flow i { position: absolute; left: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--p-navy); opacity: 0; animation: pt-fall 3s linear infinite; animation-delay: calc(var(--i) * .6s); }
 @keyframes pt-fall { 0% { top: 0; opacity: 0; } 10% { opacity: .5; } 90% { opacity: .5; } 100% { top: 100%; opacity: 0; } }
@@ -203,10 +222,29 @@
 @keyframes pt-ping { 0% { stroke-width: 5; stroke-opacity: 1; } 100% { stroke-width: 40; stroke-opacity: 0; } }
 .pt-tag { position: absolute; translate: -50% 0; font-family: "Fraunces", var(--font-serif); font-weight: 800; font-size: 46px; color: rgba(255,255,255,.8); }
 .pt-tag.gold { color: var(--p-gold); }
+/* Five-year projection: revenue (gold) and costs (sky) bars per year, profit under each */
+.pt-legend { position: absolute; right: 120px; top: 112px; display: flex; gap: 34px; font-family: var(--font-body); font-weight: 600; font-size: 26px; color: rgba(255,255,255,.8); }
+.pt-legend span::before { content: ""; display: inline-block; width: 22px; height: 22px; border-radius: 6px; margin-right: 12px; vertical-align: -3px; }
+.pt-legend .rev::before { background: var(--p-gold); } .pt-legend .cost::before { background: var(--p-sky); }
+.pt-years { position: absolute; left: 220px; right: 120px; top: 200px; display: grid; grid-template-columns: repeat(5, 1fr); }
+.pt-year { display: flex; flex-direction: column; align-items: center; }
+.pt-bars2 { display: flex; align-items: flex-end; gap: 12px; border-bottom: 3px solid rgba(255,255,255,.25); width: 100%; justify-content: center; }
+.pt-col { position: relative; width: 86px; border-radius: 12px 12px 0 0; transform-origin: bottom; transition: transform 1.2s var(--p-ease) var(--d); }
+.pt-col.rev { background: linear-gradient(#FFC93C, var(--p-gold)); }
+.pt-col.cost { background: var(--p-sky); }
+.pt-col.off { transform: scaleY(0); }
+.pt-col-val { position: absolute; left: 50%; bottom: 100%; translate: -50% -12px; font-family: "Fraunces", var(--font-serif); font-weight: 800; font-size: 34px; color: var(--p-gold); white-space: nowrap; }
+.pt-year-label { margin-top: 14px; font-family: var(--font-editorial); font-weight: 700; font-size: 30px; color: rgba(255,255,255,.7); }
+.pt-profit { margin-top: 18px; padding: 6px 20px; border-radius: 999px; background: var(--p-orange); color: #fff; font-family: var(--font-editorial); font-weight: 700; font-size: 30px; }
+.pt-profit-label { position: absolute; left: -110px; bottom: 6px; font-family: var(--font-editorial); font-weight: 700; font-size: 28px; color: var(--p-orange); }
+.pt-cite.light { color: #fff; opacity: .55; font-size: 19px; bottom: 36px; }
+.pt-callout { position: absolute; translate: -50% -50%; padding: 10px 26px; border-radius: 999px; background: var(--p-orange); color: #fff; font-family: var(--font-editorial); font-weight: 700; font-size: 34px; white-space: nowrap; box-shadow: 0 18px 40px -20px rgba(247, 128, 60, .9); }
 
 /* ── 12 · Team ── */
 .pt-team { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 640px; align-items: center; padding-left: 120px; }
 .pt-team .pt-sub { margin-top: 18px; }
+.pt-cred { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; padding: 10px 26px 10px 18px; border-radius: 999px; background: var(--p-navy); color: #fff; font-family: var(--font-editorial); font-weight: 700; font-size: 32px; }
+.pt-cred::before { content: "✓"; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--p-gold); color: var(--p-navy); font-size: 24px; }
 .pt-hires-title { margin-top: 64px; font-family: var(--font-editorial); font-weight: 700; font-size: 30px; letter-spacing: .12em; text-transform: uppercase; color: var(--p-sky); }
 .pt-hires { display: flex; gap: 22px; margin-top: 22px; }
 .pt-hire-role { padding: 16px 32px; border-radius: 18px; border: 3px dashed var(--p-sky); font-family: var(--font-editorial); font-weight: 700; font-size: 34px; color: var(--p-navy); }
