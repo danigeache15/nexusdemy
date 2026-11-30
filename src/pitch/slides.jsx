@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { R, Count, PaintedMark, useOn } from "./parts";
 
-// The 14 slides, in the pitch-rubric order. Rule from the talks: never more than 6 words on screen;
+// The 15 slides, in the pitch-rubric order. Rule from the talks: never more than 6 words on screen;
 // everything else is in the speaker notes (press N while presenting).
 
 const Wordmark = ({ size = 120, color = "#fff" }) => (
@@ -396,6 +396,51 @@ function Money() {
   );
 }
 
+// 11b · Five-year projection. Year 1 = Projected Financial Statements.xlsx. Years 2–5 (founder's choices):
+// average students a month 40 → 55 → 70 → 85; price €150 a month +5% a year; instructors €30 per student
+// a month (+3% a year); marketing 6% and payment/platform fees 3% of revenue; overhead €1,920 a year and one
+// part-time employee €9,900 a year (both +3%); no management hires; 15% tax. Net = (revenue − costs) × 0.85.
+const YEARS = [
+  { y: "Y1", rev: 29400, cost: 12181, net: 14636 },
+  { y: "Y2", rev: 75600, cost: 33379, net: 35888 },
+  { y: "Y3", rev: 109148, cost: 42757, net: 56432 },
+  { y: "Y4", rev: 145861, cost: 52778, net: 79120 },
+  { y: "Y5", rev: 185972, cost: 63478, net: 104120 },
+];
+const k = (n) => `€${Math.round(n / 1000)}K`;
+function Projection() {
+  const shown = useOn(0), costs = useOn(1);
+  const H = 440, MAX = 190000;
+  return (
+    <div className="pt-pad">
+      <R className="pt-h2 white" as="h2">Five years, one model.</R>
+      <div className="pt-legend">
+        <R d={0.2} as="span" className="rev">Revenue</R>
+        <R at={1} as="span" className="cost">Costs</R>
+      </div>
+      <div className="pt-years">
+        {YEARS.map((r, i) => (
+          <div key={r.y} className="pt-year">
+            <div className="pt-bars2" style={{ height: H }}>
+              <div className={`pt-col rev${shown ? "" : " off"}`} style={{ height: `${(r.rev / MAX) * 100}%`, "--d": `${0.3 + i * 0.15}s` }}>
+                <R d={0.9 + i * 0.15} as="span" className="pt-col-val">{k(r.rev)}</R>
+              </div>
+              <div className={`pt-col cost${costs ? "" : " off"}`} style={{ height: `${(r.cost / MAX) * 100}%`, "--d": `${i * 0.12}s` }} />
+            </div>
+            <span className="pt-year-label">{r.y}</span>
+            <R at={1} d={0.6 + i * 0.12} fx="pop" as="span" className="pt-profit">+{k(r.net)}</R>
+          </div>
+        ))}
+        <R at={1} d={0.5} className="pt-profit-label">Profit</R>
+      </div>
+      <p className="pt-cite light">
+        Year 1 from our projected financial statements. Years 2–5: 40 → 55 → 70 → 85 students a month; €150 a month, +5% a year;
+        instructors €30 per student a month; marketing 6% and payment fees 3% of revenue; one part-time employee; 15% tax; no management hires.
+      </p>
+    </div>
+  );
+}
+
 // 12 · Team
 function Team() {
   return (
@@ -403,6 +448,7 @@ function Team() {
       <div>
         <R className="pt-h2 navy" as="h2">Daniela Gómez Hernández</R>
         <R d={0.5} className="pt-sub orange">7 years teaching.</R>
+        <R d={0.8} fx="pop" className="pt-cred">TOEFL certified</R>
         <R at={1} className="pt-hires-title">Next hires</R>
         <div className="pt-hires">
           {["Manager", "CFO", "CMO"].map((role, i) => (
@@ -468,8 +514,10 @@ export const SLIDES = [
     notes: "Reach: short videos and carousels on Instagram, TikTok and Facebook, posts on LinkedIn, and video ads on YouTube, for our two personas: Alejandro, a 22-year-old student who works part-time, and Camila, a 28-year-old developer. [CLICK] Trust: webinars, free mini-courses and a free English level test. [CLICK] Enroll: we follow up on WhatsApp and students enroll level by level. Marketing budget: 600 euros a quarter; in the first month we want to reach 200 people and 20 interested students." },
   { Slide: Money, steps: 1, theme: "navy",
     notes: "Year one: €29,400 in revenue, from €450 in month one to €4,800 in month twelve. Startup cost: €174. Each student pays about €150 a month. [CLICK] In month two, four students already cover our costs: €600 in, about €430 out. So we are profitable from month two: about €273 net in month two, over €2,600 by month twelve. Year two, even with no growth, is at least €57,600." },
+  { Slide: Projection, steps: 1, theme: "navy",
+    notes: "Now five years. Year one comes straight from our financial statements: €29,400. From there we assume steady growth: about 40 students a month in year two, 55, 70, and 85 by year five, and a 5% price increase each year. That takes revenue to about €76,000 in year two and €186,000 in year five. [CLICK] Costs grow with students, mostly instructors at about €30 per student a month, plus marketing at 6% of revenue and payment fees. We don't add management salaries here, so this is the teaching business on its own. Profit after tax: €15,000 in year one, €36,000 in year two, and about €104,000 in year five." },
   { Slide: Team, steps: 1, theme: "cream",
-    notes: "Nexusdemy was founded by Daniela Gómez Hernández, an English teacher with seven years of experience; she leads vision, curriculum and the student experience. [CLICK] Next we hire a Business Manager, a CFO and a CMO, and specialist instructors in leadership and public speaking." },
+    notes: "Nexusdemy was founded by Daniela Gómez Hernández, an English teacher with seven years of experience and a TOEFL certificate; she leads vision, curriculum and the student experience. [CLICK] Next we hire a Business Manager, a CFO and a CMO, and specialist instructors in leadership and public speaking." },
   { Slide: Ask, steps: 1, theme: "navy",
     notes: "Our ask is simple. 174 euros to start the business, plus 600 euros a quarter to run it: instructors, tools, the website and marketing. Four quarters: 2,574 euros for our first year. [CLICK] We want to fund it with grants and business plan competitions, like Erasmus for Young Entrepreneurs and Premios EmprendeXXI, not by selling part of the company, and with partners such as universities to reach students. With it, we reach operational profitability by Q3 2027." },
   { Slide: Close, steps: 0, theme: "teal",
