@@ -22,7 +22,7 @@ function Logo() {
   );
 }
 
-// 2 · The intro video (with its music)
+// 2 · The intro video (muted)
 function Video() {
   const ref = useRef(null);
   const on = useOn(0);
@@ -30,13 +30,14 @@ function Video() {
   useEffect(() => {
     const v = ref.current;
     if (!v || !on) return;
+    v.muted = true;
     v.currentTime = 0;
     v.play().catch(() => setBlocked(true));
     return () => v.pause();
   }, [on]);
   return (
     <div className="pt-video">
-      <video ref={ref} src="/pitch/nexusdemy-intro.mp4" playsInline preload="auto"
+      <video ref={ref} src="/pitch/nexusdemy-intro.mp4" muted playsInline preload="auto"
         onClick={(e) => { const v = e.currentTarget; if (v.paused) { v.play(); setBlocked(false); } else v.pause(); }} />
       {blocked && (
         <button className="pt-play" onClick={() => { ref.current.play(); setBlocked(false); }} aria-label="Play video">▶</button>
@@ -124,20 +125,40 @@ function Pain() {
   );
 }
 
-// 6 · Competition: the missing middle
+// 6 · Competition: a comparison table. [CLICK] Nexusdemy's column arrives. [CLICK] The last row, which
+// only Nexusdemy has, lights up.
+// Cells: "yes" ✓, "part" (partly), "no" ✗, "?" = not confirmed yet (shown as a dashed "?" until it is filled in).
+// Values come from the founder's competitor comparison table, plus "Live speaking practice" (see its row).
+const RIVALS = ["Cumorah Academy", "ICO", "Toastmasters"];
+const FEATURES = [
+  // [feature,                     Cumorah, ICO,  Toastmasters]
+  ["Live speaking practice",        "yes",   "yes", "yes"], // Cumorah: confirmed by the founder · ICO: 12 live group mentoring sessions with group exercises and feedback (institutodecomunicacion.com/metodo-nexus) · Toastmasters: speaking clubs
+  ["Online, from anywhere",         "no",    "yes", "yes"], // Cumorah: in person, near Prague
+  ["Live teacher-led classes",      "yes",   "no", "no"],  // ICO and Toastmasters: no live instructor
+  ["Integrated curriculum",         "yes",   "yes", "no"],
+  // Only Nexusdemy: Cumorah teaches English but not personal branding; ICO teaches branding but not in English.
+  ["Personal branding, in English", "no",    "no", "no"],
+];
+const ONLY = FEATURES.length - 1; // the row only Nexusdemy has
+const MARK = { yes: "✓", part: "½", no: "✗", "?": "?" };
+const Cell = ({ v }) => <span className={`pt-mk ${v === "?" ? "unk" : v}`}>{MARK[v]}</span>;
+
 function Competition() {
+  const only = useOn(2);
   return (
     <div className="pt-pad">
-      <svg className="pt-axes" viewBox="0 0 1360 760" aria-hidden="true">
-        <path className="grid" d="M80,190 H1320 M80,380 H1320 M80,570 H1320 M390,40 V720 M700,40 V720 M1010,40 V720" />
-        <path d="M80,720 H1330 M1306,704 L1332,720 L1306,736 M80,720 V30 M64,54 L80,28 L96,54" />
-      </svg>
-      <R d={0.2} className="pt-axis x">Practical →</R>
-      <R d={0.2} className="pt-axis y">Human →</R>
-      <R d={0.4} fx="pop" className="pt-pill sky" style={{ left: 280, top: 650 }}>Apps</R>
-      <R d={0.6} fx="pop" className="pt-pill yellow" style={{ left: 560, top: 470 }}>Courses</R>
-      <R d={0.8} fx="pop" className="pt-pill blue" style={{ left: 1020, top: 560 }}>Coaching</R>
-      <R at={1} fx="pop" className="pt-pill orange big glow" style={{ left: 1100, top: 150 }}>Nexusdemy</R>
+      <div className="pt-table" role="table">
+        <span />
+        {RIVALS.map((r, j) => <R key={r} d={0.1 + j * 0.1} className="pt-th">{r}</R>)}
+        <R at={1} fx="pop" className="pt-th us">Nexusdemy</R>
+        {FEATURES.map(([f, ...vals], i) => [
+          <R key={f} d={0.3 + i * 0.12} fx="left" className={`pt-td feat${i === ONLY && only ? " only" : ""}`}>{f}</R>,
+          ...vals.map((v, j) => <R key={f + j} d={0.4 + i * 0.12 + j * 0.05} fx="pop" className="pt-td"><Cell v={v} /></R>),
+          <R key={f + "us"} at={1} d={0.15 + i * 0.1} fx="pop" className="pt-td us"><Cell v="yes" /></R>,
+        ])}
+        <R at={1} className="pt-us-col" aria-hidden="true" />
+        <R at={2} className="pt-only-row" style={{ "--row": ONLY + 1 }} aria-hidden="true" />
+      </div>
     </div>
   );
 }
@@ -166,18 +187,35 @@ function Levels() {
   );
 }
 
-// 8 · Solution: the price of each level (business plan program overview)
-function Packages() {
+// 8 · Traction: the first Google Ads test (video-views campaign, Nov 11–14, 2026, from the Ad group report)
+// 4,895 impressions · 816 views (16.7% view rate) · US$10.02 spent · US$0.012 average cost per view · 0 conversions tracked.
+function AdResults() {
+  const ring = useOn(1);
   return (
     <div className="pt-pad">
-      <div className="pt-cards levels">
-        {[["Foundation", "$89", "sky"], ["Professional", "$125", "orange"], ["Opportunity", "$250", "yellow"]].map(([name, p, c], i) => (
-          <R key={p} d={0.2 + i * 0.15} fx="rise" className={`pt-card ${c}`}>
-            <span className="pt-card-name">{name}</span>
-            <span className="pt-price">{p}</span>
+      <R className="pt-h2 navy pt-ads-title" as="h2">$10 of ads. Four days.</R>
+      <div className="pt-stats ads">
+        {[
+          { at: 0, node: <Count to={4.9} decimals={1} suffix="K" d={0.3} />, label: "reached", color: "blue" },
+          { at: 1, node: <Count at={1} to={816} />, label: "watched", color: "orange" },
+          { at: 2, node: <Count at={2} to={1.2} decimals={1} suffix="¢" />, label: "per view", color: "blue" },
+        ].map((s, i) => (
+          <R key={s.label} at={s.at} d={i === 0 ? 0.3 : 0} className="pt-stat">
+            <span className="pt-num-wrap">
+              {i === 1 && (
+                <svg className="pt-ring" viewBox="0 0 220 220" aria-hidden="true">
+                  <circle cx="110" cy="110" r="100" />
+                  {/* 816 of 4,895 who saw the ad watched it: a 17% view rate */}
+                  <circle cx="110" cy="110" r="100" className="fill" style={{ strokeDashoffset: ring ? 628 * (1 - 0.167) : 628 }} />
+                </svg>
+              )}
+              <span className={`pt-num ${s.color}`}>{s.node}</span>
+            </span>
+            <span className="pt-label">{s.label}</span>
           </R>
         ))}
       </div>
+      <p className="pt-cite">Source: Nexusdemy Google Ads ad group report, video-views campaign, November 11–14, 2026.</p>
     </div>
   );
 }
@@ -311,14 +349,14 @@ export const SLIDES = [
     notes: "That gap is not a percentage. In Latin America, it is about 60 million young professionals, between 18 and 30, who work but don't feel confident using English at work." },
   { Slide: Pain, steps: 1, theme: "navy",
     notes: "They understand English: they read it, write it, pass the exams. [CLICK] But they freeze when they speak. In an interview, in a meeting, the knowledge is there and the words don't come out. One of them told us: \"I don't need more grammar. I need to stop freezing.\"" },
-  { Slide: Competition, steps: 1, theme: "cream",
-    notes: "Today, each option fixes one piece. Apps teach grammar, alone. Toastmasters trains speaking but not English. Courses on Coursera and edX are academic and self-paced. Private coaching works, but it's expensive. [CLICK] Nexusdemy is the missing middle: live, practical, in English, and affordable." },
+  { Slide: Competition, steps: 2, theme: "cream",
+    notes: "Each option solves one piece. Cumorah Academy has teachers and a full curriculum, but it is in person, near Prague. ICO teaches communication and personal branding, online, but not in English and without a live teacher. Toastmasters gives you speaking practice, but no teacher and no curriculum. [CLICK] Nexusdemy brings it all together: live speaking practice, online from anywhere, with a teacher, in one integrated program. [CLICK] And one thing nobody else offers: we build your personal brand, in English, so you can show what you know in an interview, on LinkedIn, in a meeting." },
   { Slide: Levels, steps: 3, theme: "cream",
     notes: "One program, three levels. [CLICK] Foundation, month one: practical English and confidence. [CLICK] Professional, month two: communication, personal branding, leadership, networking. [CLICK] Opportunity, months three and four: interviews, presentations, your own action plan. Every class: learn, practise, get feedback, apply." },
-  { Slide: Packages, steps: 0, theme: "navy",
-    notes: "One price per level. Foundation, month one, from $89: Essential $89 with three hours of live group classes a week, Plus $129 with a one-to-one session, a profile review and an improvement plan, and Premium $179 with two one-to-one sessions and interview practice. Professional, month two, from $125. Opportunity, months three and four, from $250." },
+  { Slide: AdResults, steps: 2, theme: "cream",
+    notes: "Before spending real money, we tested whether our message lands. One video ad on Google, ten dollars, four days, November 11 to 14. It reached about 4,900 people. [CLICK] 816 of them chose to watch it: a 17% view rate. [CLICK] That cost just over one cent per view. This was an awareness test, so we didn't track sign-ups yet; the next campaign sends viewers to the free level test and the waitlist, so we can measure cost per student. (If asked about prices: Foundation from $89, Professional from $125, Opportunity from $250.)" },
   { Slide: Traction, steps: 2, theme: "cream",
-    notes: "We tested demand before launching. 42 customer interviews. [CLICK] 73% named speaking confidence as their main blocker. [CLICK] And 31 people joined our waitlist from organic outreach, no ads yet. The website, prices and free level test are live." },
+    notes: "We tested demand before launching. 42 customer interviews. [CLICK] 73% named speaking confidence as their main blocker. [CLICK] And 31 people joined our waitlist from organic outreach, before any ads. The website, prices and free level test are live." },
   { Slide: Market, steps: 2, theme: "cream",
     notes: "Reach: short videos and carousels on Instagram, TikTok and Facebook, and posts on LinkedIn, for our two personas: Alejandro, a 22-year-old student who works part-time, and Camila, a 28-year-old developer. [CLICK] Trust: webinars, free mini-courses and a free English level test. [CLICK] Enroll: we follow up on WhatsApp and students enroll level by level. Marketing budget: 600 euros a quarter; in the first month we want to reach 200 people and 20 interested students." },
   { Slide: Money, steps: 1, theme: "navy",
