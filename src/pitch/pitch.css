@@ -195,6 +195,12 @@
 .pt-funnel { position: absolute; left: 120px; top: 130px; width: 760px; display: flex; flex-direction: column; align-items: center; gap: 34px; }
 .pt-tier { height: 150px; border-radius: 26px; display: grid; place-items: center; font-family: var(--font-editorial); font-weight: 800; font-size: 56px; color: var(--p-navy); box-shadow: 0 30px 60px -36px rgba(20,51,90,.5); }
 .pt-tier.sky { background: var(--p-sky); } .pt-tier.yellow { background: var(--p-yellow); } .pt-tier.orange { background: var(--p-orange); color: #fff; }
+/* Logos beside each funnel tier (tiers are 150px tall, starting at top 130 / 314 / 498) */
+.pt-beside { position: absolute; left: 960px; height: 150px; display: flex; align-items: center; gap: 22px; }
+.pt-logo { width: 88px; height: 88px; filter: drop-shadow(0 14px 18px rgba(20, 51, 90, .22)); }
+.pt-logo svg { display: block; width: 100%; height: 100%; }
+.pt-landing { display: flex; align-items: center; gap: 22px; padding: 18px 34px 18px 24px; border-radius: 26px; background: #fff; box-shadow: 0 24px 50px -30px rgba(20, 51, 90, .5); }
+.pt-landing img { height: 70px; width: auto; }
 .pt-flow { position: absolute; left: 50%; top: 0; bottom: 0; width: 0; pointer-events: none; }
 .pt-flow i { position: absolute; left: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--p-navy); opacity: 0; animation: pt-fall 3s linear infinite; animation-delay: calc(var(--i) * .6s); }
 @keyframes pt-fall { 0% { top: 0; opacity: 0; } 10% { opacity: .5; } 90% { opacity: .5; } 100% { top: 100%; opacity: 0; } }

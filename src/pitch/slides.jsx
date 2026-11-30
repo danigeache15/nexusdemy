@@ -249,6 +249,54 @@ function Traction() {
 }
 
 // 10 · Go-to-market: the funnel
+// Simplified channel icons (drawn here, no icon library), 100 × 100 each.
+const SOCIAL = [
+  { name: "WhatsApp", svg: (
+    <>
+      <rect width="100" height="100" rx="24" fill="#25D366" />
+      <path d="M50 20a29 29 0 0 0-25 43.6L21 79l15.8-4A29 29 0 1 0 50 20z" fill="none" stroke="#fff" strokeWidth="6" strokeLinejoin="round" />
+      <path d="M39 34.5c1.6-1.8 3.6-1.6 4.6.4l2.6 5.6c.7 1.5.2 2.6-1 3.8l-1.6 1.6c2 4.2 5.4 7.6 9.6 9.6l1.6-1.6c1.2-1.2 2.3-1.7 3.8-1l5.6 2.6c2 1 2.2 3 .4 4.6-2.6 2.4-6.6 3.4-12.4.6-6.4-3.2-11.6-8.4-14.8-14.8-2.8-5.8-1.8-9.8.6-12.4z" fill="#fff" />
+    </>
+  ) },
+  { name: "Instagram", svg: (
+    <>
+      <defs>
+        <linearGradient id="ptIg" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#FEDA75" /><stop offset=".3" stopColor="#FA7E1E" />
+          <stop offset=".6" stopColor="#D62976" /><stop offset="1" stopColor="#4F5BD5" />
+        </linearGradient>
+      </defs>
+      <rect width="100" height="100" rx="24" fill="url(#ptIg)" />
+      <rect x="22" y="22" width="56" height="56" rx="17" fill="none" stroke="#fff" strokeWidth="7" />
+      <circle cx="50" cy="50" r="13" fill="none" stroke="#fff" strokeWidth="7" />
+      <circle cx="66.5" cy="33.5" r="4.5" fill="#fff" />
+    </>
+  ) },
+  { name: "Facebook", svg: (
+    <>
+      <rect width="100" height="100" rx="24" fill="#1877F2" />
+      <path d="M55 86V56h10l1.6-12H55v-7.4c0-3.4 1-5.8 6-5.8h6.2V20.2c-1.1-.2-4.8-.5-9-.5-9 0-15.2 5.5-15.2 15.6V44H33v12h10v30z" fill="#fff" />
+    </>
+  ) },
+  { name: "TikTok", svg: (
+    <>
+      <rect width="100" height="100" rx="24" fill="#010101" />
+      {[["#25F4EE", -2.5], ["#FE2C55", 2.5], ["#fff", 0]].map(([c, o]) => (
+        <path key={c} transform={`translate(${o} ${o})`} fill={c}
+          d="M55 18h11c.8 8.4 6.4 14 15 14.8v11.4c-5.6 0-10.6-1.8-15-5V63a20 20 0 1 1-20-20c1 0 2 .1 3 .2v11.6a8.6 8.6 0 1 0 6 8.2z" />
+      ))}
+    </>
+  ) },
+  { name: "LinkedIn", svg: (
+    <>
+      <rect width="100" height="100" rx="24" fill="#0A66C2" />
+      <rect x="22" y="41" width="12" height="38" fill="#fff" />
+      <circle cx="28" cy="27" r="7.5" fill="#fff" />
+      <path d="M43 41h11.5v5.4c1.8-3.4 6-6.2 11.6-6.2C77 40.2 79 47 79 56v23H67V58.6c0-4.8-.8-8.4-5.4-8.4-4.8 0-6.6 3.4-6.6 8.4V79H43z" fill="#fff" />
+    </>
+  ) },
+];
+
 function Market() {
   return (
     <div className="pt-pad">
@@ -257,6 +305,20 @@ function Market() {
           <R key={w} at={i} fx="rise" className={`pt-tier ${c}`} style={{ width }}>{w}</R>
         ))}
         <div className="pt-flow" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <i key={i} style={{ "--i": i }} />)}</div>
+      </div>
+      {/* Beside each tier: where it happens. Reach: the social channels. Trust: our landing page. */}
+      <div className="pt-beside" style={{ top: 130 }}>
+        {SOCIAL.map((s, i) => (
+          <R key={s.name} d={0.3 + i * 0.1} fx="pop" className="pt-logo" title={s.name}>
+            <svg viewBox="0 0 100 100" role="img" aria-label={s.name}>{s.svg}</svg>
+          </R>
+        ))}
+      </div>
+      <div className="pt-beside" style={{ top: 314 }}>
+        <R at={1} d={0.3} fx="pop" className="pt-landing">
+          <img src="/brand/nexusdemy-mark.svg" alt="" />
+          <Wordmark size={56} color="var(--p-navy)" />
+        </R>
       </div>
     </div>
   );
