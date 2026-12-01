@@ -89,7 +89,7 @@
 const params = new URLSearchParams(location.search);
 const lang = params.get("lang") === "en" ? "en" : "es";
 // Program price in EUR. Per-level amounts: null prints a blank to fill in.
-const PLAN = { total: 464, levels: [null, null, null] };
+const PLAN = { total: 464, levels: [89, 125, 250] };
 // The provider's ID number lives in contract-private.js (git-ignored: this repo is public),
 // or can be passed as ?pid=… when printing.
 const pid = (params.get("pid") || (window.NX_PRIVATE && window.NX_PRIVATE.pid) || "").replace(/[^0-9A-Za-z.\- ]/g, "");
