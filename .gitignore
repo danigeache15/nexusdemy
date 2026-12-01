@@ -8,3 +8,4 @@ next-env.d.ts
 
 # Contract PDFs carry personal data (ID number): keep them local only
 docs/contracts/*.pdf
+docs/contracts/contract-private.js
