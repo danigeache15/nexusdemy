@@ -85,7 +85,10 @@
 <main class="sheet" id="doc"></main>
 
 <script>
-const lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "es";
+const params = new URLSearchParams(location.search);
+const lang = params.get("lang") === "en" ? "en" : "es";
+// The provider's ID number is passed as ?pid=… when printing, so it never lives in this (public) repo.
+const pid = (params.get("pid") || "").replace(/[^0-9A-Za-z.\- ]/g, "");
 document.documentElement.lang = lang;
 
 const T = {
@@ -260,7 +263,7 @@ document.getElementById("doc").innerHTML = `
 
   <section class="card"><h3>${T.partiesH}</h3><div class="grid">
     ${f(T.provider, T.providerV, "full")}
-    ${f(T.provId)}${f(T.provCountry, T.provCountryV)}
+    ${f(T.provId, pid)}${f(T.provCountry, T.provCountryV)}
     ${f(T.provContact, T.provContactV, "full")}
   </div></section>
   <section class="card"><div class="grid">
