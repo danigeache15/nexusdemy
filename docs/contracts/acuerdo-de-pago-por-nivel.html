@@ -37,8 +37,6 @@
   .word{font:800 19pt/1 "Bricolage Grotesque",Inter,sans-serif;color:var(--ink);letter-spacing:-.02em}
   .word span{font-weight:400}
   .tag{font:600 7.5pt Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-500);margin-top:3px}
-  .ref{text-align:right;font-size:8.5pt;color:var(--ink-500)}
-  .ref b{display:block;color:var(--ink);font-weight:600}
   h1{font:400 23pt/1.08 "Archivo Black",Inter,sans-serif;color:var(--ink);margin:26px 0 8px;letter-spacing:-.01em}
   h1 em{font-style:normal;color:var(--orange)}
   .lede{font-size:10.2pt;color:var(--ink-500);max-width:58ch;margin:0 0 20px}
@@ -50,8 +48,10 @@
   .f label{display:block;font:600 7.4pt Inter;color:var(--ink-500);text-transform:uppercase;letter-spacing:.06em}
   .f .v{border-bottom:1.2px solid var(--ink-300);min-height:20px;padding-top:3px;color:var(--ink);font-weight:500}
   .f.full{grid-column:1/-1}
-  .choices{display:flex;flex-wrap:wrap;gap:6px 16px;padding-top:4px;color:var(--ink)}
-  .box{display:inline-block;width:10px;height:10px;border:1.3px solid var(--ink-500);border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .sched{width:100%;border-collapse:collapse;font-size:9pt;color:var(--ink)}
+  .sched th{font:600 7.4pt Inter;color:var(--ink-500);text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:0 8px 6px 0;border-bottom:1.2px solid var(--ink-300)}
+  .sched td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line)}
+  .sched td.amt{font-weight:600;white-space:nowrap}
 
   .key{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 22px;break-inside:avoid}
   .key div{border-radius:12px;padding:11px 13px;font-size:8.8pt;line-height:1.4;color:var(--ink)}
@@ -83,54 +83,63 @@
 </head>
 <body>
 <main class="sheet" id="doc"></main>
+<script src="contract-private.js"></script>
 
 <script>
 const params = new URLSearchParams(location.search);
 const lang = params.get("lang") === "en" ? "en" : "es";
-// The provider's ID number is passed as ?pid=… when printing, so it never lives in this (public) repo.
-const pid = (params.get("pid") || "").replace(/[^0-9A-Za-z.\- ]/g, "");
+// Program price in EUR. Per-level amounts: null prints a blank to fill in.
+const PLAN = { total: 464, levels: [null, null, null] };
+// The provider's ID number lives in contract-private.js (git-ignored: this repo is public),
+// or can be passed as ?pid=… when printing.
+const pid = (params.get("pid") || (window.NX_PRIVATE && window.NX_PRIVATE.pid) || "").replace(/[^0-9A-Za-z.\- ]/g, "");
 document.documentElement.lang = lang;
 
 const T = {
 es:{
   title:"Nexusdemy · Acuerdo de inscripción y compromiso de pago por nivel",
   tag:"English · Communication",
-  refL:"Acuerdo N.º", dateL:"Fecha",
   h1:'Acuerdo de inscripción y <em>compromiso de pago</em> por nivel',
-  lede:"Este acuerdo entre la tutora independiente que presta los servicios bajo el nombre Nexusdemy y la persona estudiante deja por escrito lo que cada parte se compromete a hacer para cursar un nivel del Speak Up Program.",
+  lede:"Este acuerdo entre la tutora independiente que presta los servicios bajo el nombre Nexusdemy y la persona estudiante deja por escrito lo que cada parte se compromete a hacer para cursar los tres niveles del Speak Up Program.",
   partiesH:"Las partes",
   provider:"Prestadora del servicio", providerV:"Daniela Gómez Hernández · nombre comercial «Nexusdemy»",
   provId:"Documento de identidad", provCountry:"País de residencia", provCountryV:"Colombia",
   provContact:"Correo / WhatsApp", provContactV:"+57 319 207 0787",
   student:"Estudiante (nombre completo)", stId:"Documento de identidad o pasaporte", stCountry:"País de residencia",
   stEmail:"Correo electrónico", stPhone:"WhatsApp", stBirth:"Fecha de nacimiento",
-  levelH:"El nivel que se inscribe",
-  level:"Nivel", levels:["Nivel 1 · Foundation","Nivel 2 · Professional","Nivel 3 · Opportunity"],
-  pack:"Paquete", packs:["Essential","Plus","Premium"],
-  price:"Valor único del nivel (USD)", due:"Fecha límite de pago", start:"Fecha prevista de inicio del nivel", method:"Medio de pago acordado",
-  k1:["Un pago, un nivel","Se paga solo el nivel que se va a cursar, en un único pago."],
+  levelH:"Programa inscrito",
+  program:"Programa", programV:"Speak Up Program completo · Niveles 1, 2 y 3",
+  total:"Valor total del programa",
+  schedH:"Pagos por nivel",
+  cols:["Nivel","Pago","Fecha límite de pago","Inicio del nivel"],
+  rows:[
+    ["Nivel 1 · Foundation","31 de enero de 2027","2 de febrero de 2027"],
+    ["Nivel 2 · Professional","Antes del inicio del nivel","Marzo de 2027 *"],
+    ["Nivel 3 · Opportunity","Antes del inicio del nivel","Mediados de abril de 2027 *"]],
+  schedNote:"* La fecha exacta de inicio de los niveles 2 y 3 se confirma por escrito antes de que termine el nivel anterior.",
+  k1:["Un pago por nivel","Cada nivel se paga en un único pago, antes de empezarlo."],
   k2:["Sin cuotas","No se aceptan pagos parciales, cuotas ni facilidades de pago."],
-  k3:["Primero el pago","Las clases del nivel comienzan solo cuando el pago está completo."],
+  k3:["Primero el pago","Las clases de cada nivel comienzan solo cuando su pago está completo."],
   clauses:[
    ["Quiénes firman",[
     "La prestadora es una <strong>persona natural que trabaja de forma independiente</strong> y ofrece clases bajo el nombre comercial Nexusdemy. Nexusdemy <strong>no es una sociedad ni una institución educativa registrada</strong>: es la marca con la que la prestadora identifica sus servicios. Quien responde por este acuerdo es la prestadora a título personal.",
     "La persona estudiante declara que es mayor de edad y que puede obligarse por sí misma. Si es menor de edad, este acuerdo debe firmarlo también su madre, padre o representante legal, que asume los compromisos de pago."]],
    ["Qué se contrata",[
-    "La prestadora dará a la persona estudiante el <strong>nivel y el paquete marcados arriba</strong> del Speak Up Program: clases de inglés en vivo, en línea y en grupos pequeños, con el contenido, las horas semanales y las sesiones individuales que corresponden a ese paquete según la descripción vigente en el sitio web de Nexusdemy al momento de firmar.",
-    "Este acuerdo cubre <strong>un solo nivel</strong>. No incluye los niveles siguientes, que se contratan y se pagan por separado (cláusula 6)."]],
+    "La prestadora dará a la persona estudiante los <strong>tres niveles del Speak Up Program</strong> (Foundation, Professional y Opportunity): clases de inglés en vivo, en línea y en grupos pequeños, con el contenido descrito en el sitio web de Nexusdemy al momento de firmar.",
+    "La persona estudiante se inscribe en el programa completo. Los niveles se cursan en orden y cada uno se paga por separado, según la tabla de pagos por nivel."]],
    ["Compromiso de pago",[
-    "La persona estudiante se compromete a pagar el <strong>valor único del nivel</strong> indicado arriba, en dólares estadounidenses (USD), a más tardar en la <strong>fecha límite de pago</strong>. Firmar este acuerdo le reserva un cupo en el grupo del nivel mientras llega esa fecha.",
-    "El valor del nivel se paga en <strong>un único pago completo</strong>. <strong>No se aceptan cuotas, abonos, pagos parciales ni otras facilidades de pago</strong>, y la prestadora no financia el servicio.",
+    "La persona estudiante se compromete a pagar el <strong>valor total del programa</strong> indicado arriba, en euros (EUR), <strong>en un pago por nivel</strong>, con el valor y la fecha límite que indica la tabla de pagos. El pago del Nivel 1 debe hacerse a más tardar el <strong>31 de enero de 2027</strong>, y el de los niveles 2 y 3, antes de que empiece cada uno. Firmar este acuerdo le reserva un cupo en el grupo.",
+    "Cada nivel se paga en <strong>un único pago completo</strong> y no se paga por adelantado más de un nivel. <strong>No se aceptan cuotas, abonos, pagos parciales ni otras facilidades de pago</strong>, y la prestadora no financia el servicio.",
     "Las comisiones bancarias, de plataformas de pago o de cambio de moneda corren por cuenta de la persona estudiante. El pago se considera hecho cuando la prestadora recibe el valor completo y lo confirma por escrito.",
-    "Si el pago completo no llega a más tardar en la fecha límite, la reserva del cupo se cancela y este acuerdo termina sin más obligaciones para ninguna de las partes. La persona estudiante puede volver a inscribirse después, según los cupos y precios vigentes."]],
+    "Si el pago de un nivel no llega a más tardar en su fecha límite, se libera el cupo en ese nivel y este acuerdo termina para ese nivel y los siguientes, sin más obligaciones para ninguna de las partes. Los niveles ya pagados y cursados no se ven afectados."]],
    ["Inicio de las clases",[
     "<strong>Las clases del nivel no comienzan hasta que el pago esté completo y confirmado.</strong> No se da acceso a clases, sesiones individuales, materiales ni grupos del nivel mientras el pago esté pendiente.",
     "Si el pago se confirma después de la fecha prevista de inicio, la persona estudiante se une al grupo en la clase que corresponda en ese momento, sin que se repongan las clases ya dadas ni se reduzca el valor del nivel."]],
    ["Medio de pago y comprobante",[
-    "El pago se hace por el medio acordado arriba (por ejemplo, transferencia, PayPal o Wise), siempre a nombre de la prestadora y nunca a terceros. La prestadora enviará un comprobante o recibo de pago por correo electrónico."]],
-   ["Niveles siguientes",[
-    "Cada nivel se paga por separado y por adelantado. Para pasar al siguiente nivel, las partes firman un nuevo acuerdo o un anexo con el valor y las fechas de ese nivel, y se aplican las mismas reglas: un único pago, sin cuotas, y las clases empiezan cuando el pago está completo.",
-    "Los precios de los niveles siguientes pueden cambiar. El valor que ya fue pagado por un nivel no cambia."]],
+    "La prestadora indica por escrito los datos para hacer cada pago. El pago se hace siempre a nombre de la prestadora y nunca a terceros. La prestadora enviará un comprobante o recibo de cada pago por correo electrónico."]],
+   ["Niveles 2 y 3",[
+    "Los niveles 2 y 3 se pagan por separado y por adelantado, con las mismas reglas: un único pago, sin cuotas, y las clases empiezan cuando el pago está completo. La prestadora confirma por escrito la fecha exacta de inicio de cada nivel antes de que termine el anterior.",
+    "Los valores de la tabla de pagos quedan fijos durante este acuerdo y no cambian."]],
    ["Asistencia y clases perdidas",[
     "Las clases grupales se dan en el horario acordado aunque la persona estudiante no asista. Las clases grupales perdidas no se reponen ni se reembolsan; cuando exista, se compartirá el material de la clase.",
     "Las sesiones individuales pueden reprogramarse una vez avisando con al menos <strong>24 horas</strong> de anticipación. Si no se avisa a tiempo, la sesión se da por realizada.",
@@ -140,7 +149,7 @@ es:{
     "<strong>Una vez iniciado el nivel no hay reembolsos</strong>, ni totales ni parciales, salvo que la prestadora no pueda dar el nivel; en ese caso devuelve la parte proporcional de las clases no dadas.",
     "Este acuerdo no limita los derechos que la ley del país de residencia de la persona estudiante le reconozca y que no se puedan renunciar."]],
    ["Compromisos de la prestadora",[
-    "Dar las clases y sesiones del paquete con puntualidad y preparación; dar retroalimentación personal; avisar con anticipación cualquier cambio de horario; y tratar con confidencialidad la información personal de la persona estudiante."]],
+    "Dar las clases y sesiones del programa con puntualidad y preparación; dar retroalimentación personal; avisar con anticipación cualquier cambio de horario; y tratar con confidencialidad la información personal de la persona estudiante."]],
    ["Compromisos de la persona estudiante",[
     "Pagar en los términos de este acuerdo; conectarse puntualmente; participar con respeto hacia la profesora y el grupo; no grabar las clases sin permiso; y no compartir los enlaces, accesos ni materiales del programa con otras personas."]],
    ["Resultados y certificados",[
@@ -157,7 +166,7 @@ es:{
     "Ante cualquier desacuerdo, las partes primero buscarán un arreglo directo y de buena fe durante 30 días desde el aviso escrito. Si no lo logran, podrán acudir a una conciliación en línea o a los jueces competentes."]],
    ["Firma electrónica y acuerdo completo",[
     "Las partes aceptan firmar este acuerdo de forma electrónica (por ejemplo, en DocuSign) y reconocen que esa firma tiene la misma validez que una firma manuscrita, de acuerdo con la Ley 527 de 1999 de Colombia y las normas equivalentes de otros países, como la ley ESIGN de EE. UU. o el Reglamento eIDAS de la Unión Europea. El certificado de finalización que emite la plataforma hace parte de este acuerdo.",
-    "Este documento es todo lo acordado entre las partes sobre el nivel inscrito. Cualquier cambio debe hacerse por escrito y aceptarlo ambas partes. Si una cláusula resulta inválida, las demás siguen vigentes."]]
+    "Este documento es todo lo acordado entre las partes sobre el programa inscrito. Cualquier cambio debe hacerse por escrito y aceptarlo ambas partes. Si una cláusula resulta inválida, las demás siguen vigentes."]]
   ],
   sigH:"Firmas",
   sigLede:"Al firmar, ambas partes confirman que leyeron este acuerdo, que lo entienden y que lo aceptan.",
@@ -169,42 +178,47 @@ es:{
 en:{
   title:"Nexusdemy · Enrolment and payment commitment agreement (per level)",
   tag:"English · Communication",
-  refL:"Agreement No.", dateL:"Date",
   h1:'Enrolment and <em>payment commitment</em> agreement, per level',
-  lede:"This agreement between the independent tutor who provides her services under the name Nexusdemy and the student puts in writing what each party commits to so the student can take one level of the Speak Up Program.",
+  lede:"This agreement between the independent tutor who provides her services under the name Nexusdemy and the student puts in writing what each party commits to so the student can take the three levels of the Speak Up Program.",
   partiesH:"The parties",
   provider:"Service provider", providerV:"Daniela Gómez Hernández · trading as “Nexusdemy”",
   provId:"ID document", provCountry:"Country of residence", provCountryV:"Colombia",
   provContact:"Email / WhatsApp", provContactV:"+57 319 207 0787",
   student:"Student (full name)", stId:"ID or passport number", stCountry:"Country of residence",
   stEmail:"Email", stPhone:"WhatsApp", stBirth:"Date of birth",
-  levelH:"The level being enrolled",
-  level:"Level", levels:["Level 1 · Foundation","Level 2 · Professional","Level 3 · Opportunity"],
-  pack:"Package", packs:["Essential","Plus","Premium"],
-  price:"Single level fee (USD)", due:"Payment deadline", start:"Planned start date of the level", method:"Agreed payment method",
-  k1:["One payment, one level","The student pays only for the level they are about to take, in a single payment."],
+  levelH:"Program enrolled",
+  program:"Program", programV:"Full Speak Up Program · Levels 1, 2 and 3",
+  total:"Total program fee",
+  schedH:"Payments per level",
+  cols:["Level","Payment","Payment deadline","Level starts"],
+  rows:[
+    ["Level 1 · Foundation","January 31, 2027","February 2, 2027"],
+    ["Level 2 · Professional","Before the level starts","March 2027 *"],
+    ["Level 3 · Opportunity","Before the level starts","Mid-April 2027 *"]],
+  schedNote:"* The exact start dates of levels 2 and 3 are confirmed in writing before the previous level ends.",
+  k1:["One payment per level","Each level is paid in a single payment, before it starts."],
   k2:["No instalments","Partial payments, instalments and payment plans are not accepted."],
-  k3:["Payment first","Classes for the level start only once payment is complete."],
+  k3:["Payment first","Classes for each level start only once its payment is complete."],
   clauses:[
    ["Who is signing",[
     "The provider is an <strong>individual working on a freelance basis</strong> who offers classes under the trading name Nexusdemy. Nexusdemy <strong>is not a company or a registered educational institution</strong>: it is the brand the provider uses for her services. The provider is personally responsible for this agreement.",
     "The student confirms they are of legal age and able to enter into this agreement. If the student is a minor, a parent or legal guardian must also sign this agreement and takes on the payment commitments."]],
    ["What is being contracted",[
-    "The provider will deliver to the student the <strong>level and package ticked above</strong> of the Speak Up Program: live, online English classes in small groups, with the content, weekly hours and individual sessions that belong to that package as described on the Nexusdemy website on the date of signing.",
-    "This agreement covers <strong>one level only</strong>. It does not include later levels, which are contracted and paid for separately (clause 6)."]],
+    "The provider will deliver to the student the <strong>three levels of the Speak Up Program</strong> (Foundation, Professional and Opportunity): live, online English classes in small groups, with the content described on the Nexusdemy website on the date of signing.",
+    "The student enrols in the full program. The levels are taken in order and each one is paid for separately, as set out in the payments-per-level table."]],
    ["Payment commitment",[
-    "The student commits to pay the <strong>single level fee</strong> shown above, in US dollars (USD), no later than the <strong>payment deadline</strong>. Signing this agreement holds a place for the student in the level's group until that date.",
-    "The level fee is paid in <strong>one full payment</strong>. <strong>Instalments, deposits, partial payments and other payment plans are not accepted</strong>, and the provider does not finance the service.",
+    "The student commits to pay the <strong>total program fee</strong> shown above, in euros (EUR), <strong>as one payment per level</strong>, with the amount and deadline shown in the payments table. The Level 1 payment is due no later than <strong>January 31, 2027</strong>, and the payments for levels 2 and 3 before each of them starts. Signing this agreement holds a place for the student in the group.",
+    "Each level is paid in <strong>one full payment</strong>, and no more than one level is paid in advance. <strong>Instalments, deposits, partial payments and other payment plans are not accepted</strong>, and the provider does not finance the service.",
     "Bank, payment-platform and currency-exchange fees are paid by the student. Payment counts as made when the provider has received the full amount and confirmed it in writing.",
-    "If full payment has not arrived by the payment deadline, the reserved place is released and this agreement ends with no further obligations for either party. The student may enrol again later, subject to the places and prices available then."]],
+    "If a level's payment has not arrived by its deadline, the place in that level is released and this agreement ends for that level and the ones after it, with no further obligations for either party. Levels already paid for and taken are not affected."]],
    ["Start of classes",[
     "<strong>Classes for the level do not start until payment is complete and confirmed.</strong> No access to the level's classes, individual sessions, materials or groups is given while payment is pending.",
     "If payment is confirmed after the planned start date, the student joins the group at the class being held at that point; classes already held are not repeated and the level fee is not reduced."]],
    ["Payment method and receipt",[
-    "Payment is made through the method agreed above (for example bank transfer, PayPal or Wise), always to the provider and never to third parties. The provider will email a payment receipt."]],
-   ["Later levels",[
-    "Each level is paid separately and in advance. To move to the next level the parties sign a new agreement or an annex with that level's fee and dates, and the same rules apply: one single payment, no instalments, and classes start once payment is complete.",
-    "Prices for later levels may change. A fee already paid for a level does not change."]],
+    "The provider gives the payment details for each payment in writing. Payment is always made to the provider and never to third parties. The provider will email a receipt for each payment."]],
+   ["Levels 2 and 3",[
+    "Levels 2 and 3 are paid separately and in advance, under the same rules: one single payment, no instalments, and classes start once payment is complete. The provider confirms the exact start date of each level in writing before the previous level ends.",
+    "The amounts in the payments table are fixed for the length of this agreement and do not change."]],
    ["Attendance and missed classes",[
     "Group classes take place at the agreed time even if the student does not attend. Missed group classes are not repeated or refunded; class materials are shared where available.",
     "Individual sessions may be rescheduled once with at least <strong>24 hours'</strong> notice. Without timely notice, the session counts as delivered.",
@@ -214,7 +228,7 @@ en:{
     "<strong>Once the level has started there are no refunds</strong>, full or partial, unless the provider cannot deliver the level; in that case she refunds the pro-rata share of the classes not delivered.",
     "Nothing in this agreement limits any rights the student has under the laws of their country of residence that cannot be waived."]],
    ["The provider's commitments",[
-    "To deliver the package's classes and sessions punctually and prepared; to give personal feedback; to give advance notice of any schedule change; and to keep the student's personal information confidential."]],
+    "To deliver the program's classes and sessions punctually and prepared; to give personal feedback; to give advance notice of any schedule change; and to keep the student's personal information confidential."]],
    ["The student's commitments",[
     "To pay under the terms of this agreement; to join on time; to take part respectfully towards the teacher and the group; not to record classes without permission; and not to share the program's links, access or materials with anyone else."]],
    ["Results and certificates",[
@@ -231,7 +245,7 @@ en:{
     "In any disagreement, the parties will first seek a direct, good-faith solution for 30 days from written notice. If they cannot agree, they may use online conciliation or the competent courts."]],
    ["Electronic signature and entire agreement",[
     "The parties agree to sign this agreement electronically (for example on DocuSign) and accept that such signature is as valid as a handwritten one, under Colombian Law 527 of 1999 and equivalent laws in other countries such as the US ESIGN Act or the EU eIDAS Regulation. The certificate of completion issued by the platform forms part of this agreement.",
-    "This document is the entire agreement between the parties about the enrolled level. Any change must be made in writing and accepted by both parties. If a clause is found invalid, the others remain in force."]]
+    "This document is the entire agreement between the parties about the enrolled program. Any change must be made in writing and accepted by both parties. If a clause is found invalid, the others remain in force."]]
   ],
   sigH:"Signatures",
   sigLede:"By signing, both parties confirm they have read this agreement, understand it and accept it.",
@@ -243,7 +257,7 @@ en:{
 
 document.title = T.title;
 const f = (l, v = "", cls = "") => `<div class="f ${cls}"><label>${l}</label><div class="v">${v}</div></div>`;
-const choices = (l, opts) => `<div class="f full"><label>${l}</label><div class="choices">${opts.map(o => `<span><i class="box"></i>${o}</span>`).join("")}</div></div>`;
+const eur = n => n == null ? "€ ______" : new Intl.NumberFormat(lang === "es" ? "es-CO" : "en-GB", { style: "currency", currency: "EUR", minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n);
 const sigBox = (who, i, preName = "") => `
   <div class="sig"><div class="who">${who}</div>
     <div class="line"><span class="anchor">\\s${i}\\</span></div><div class="cap">${T.sign}</div>
@@ -256,7 +270,6 @@ document.getElementById("doc").innerHTML = `
   <header class="head">
     <div class="brand"><img src="../../public/brand/nexusdemy-mark.svg" alt="">
       <div><div class="word">nexus<span>demy</span></div><div class="tag">${T.tag}</div></div></div>
-    <div class="ref"><b>${T.refL} NX-____</b>${T.dateL}: ____ / ____ / ______</div>
   </header>
   <h1>${T.h1}</h1>
   <p class="lede">${T.lede}</p>
@@ -273,11 +286,15 @@ document.getElementById("doc").innerHTML = `
     ${f(T.stEmail, "", "full")}
   </div></section>
   <section class="card"><h3>${T.levelH}</h3><div class="grid">
-    ${choices(T.level, T.levels)}
-    ${choices(T.pack, T.packs)}
-    ${f(T.price, "US$ ")}${f(T.due)}
-    ${f(T.start)}${f(T.method)}
-  </div></section>
+    ${f(T.program, T.programV)}${f(T.total, eur(PLAN.total))}
+  </div>
+    <h3 style="margin-top:14px">${T.schedH}</h3>
+    <table class="sched">
+      <thead><tr>${T.cols.map(c => `<th>${c}</th>`).join("")}</tr></thead>
+      <tbody>${T.rows.map((r, i) => `<tr><td>${r[0]}</td><td class="amt">${eur(PLAN.levels[i])}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody>
+    </table>
+    <div class="cap" style="margin-top:6px">${T.schedNote}</div>
+  </section>
 
   <section class="key">
     <div class="k1"><b>${T.k1[0]}</b>${T.k1[1]}</div>
