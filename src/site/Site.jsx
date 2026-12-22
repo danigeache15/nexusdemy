@@ -8,6 +8,7 @@ import { LogoFull } from "../components/Logo";
 import Statement from "../sections/Statement";
 import World from "../sections/World";
 import MethodScene from "../components/MethodScene";
+import Testimonials from "./Testimonials";
 
 // Nexusdemy: night-palette sections (the look of the world panorama)
 // alternating with white ones for rhythm.
@@ -132,7 +133,7 @@ function BookCta() {
 }
 
 // Mobile: a booking bar pinned to the bottom of the screen once the hero is behind you.
-// It hides while the offer or the final call to action is on screen (they have their own button).
+// It hides while the offer, the testimonials form or the final call to action is on screen (they have their own button).
 function StickyBook() {
   const [show, setShow] = useState(false);
   useEffect(() => {
@@ -142,7 +143,7 @@ function StickyBook() {
         const r = document.getElementById(id)?.getBoundingClientRect();
         return r && r.top < vh && r.bottom > 0;
       };
-      setShow(window.scrollY > vh * 0.8 && !inView("pricing") && !inView("cta"));
+      setShow(window.scrollY > vh * 0.8 && !inView("pricing") && !inView("testimonials") && !inView("cta"));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -206,6 +207,9 @@ function Levels() {
     <section id="courses" className="vb-section vb-light">
       <div className="vb-container">
         <Head title={<>{t.courses.title} <em>{t.courses.title2}</em></>} sub={t.courses.sub} />
+        <dl className="vb-facts" data-reveal>
+          {t.courses.facts.map((f) => <div key={f.n}><dt>{f.n}</dt><dd>{f.l}</dd></div>)}
+        </dl>
         <div className="vb-levels">
           {t.courses.list.map((l, i) => {
             const [text, quote] = l.desc.split("“");
@@ -460,7 +464,7 @@ function Footer() {
           </div>
           <div className="vb-footer-cols">
             <div><h4>{f.navTitle}</h4><a href="/#courses">{t.nav.courses}</a><a href="/method">{t.nav.method}</a><a href="/#teachers">{t.nav.teachers}</a><a href="/#test">{t.nav.test}</a><a href="/faq">{t.nav.faq}</a></div>
-            <div><h4>{f.companyTitle}</h4><a href="/#founder">{f.about}</a><a href="/#pricing">{f.careers}</a><a href="#cta">{f.contact}</a><a href="/resources">{f.press}</a></div>
+            <div><h4>{f.companyTitle}</h4><a href="/#founder">{f.about}</a><a href="/#testimonials">{f.testimonials}</a><a href="/#pricing">{f.careers}</a><a href="#cta">{f.contact}</a><a href="/resources">{f.press}</a></div>
             <div><h4>{f.legalTitle}</h4><a href="#">{f.terms}</a><a href="#">{f.privacy}</a><a href="#">{f.cookies}</a></div>
           </div>
         </div>
@@ -510,6 +514,7 @@ export default function Site() {
       <LevelTest />
       <Programs />
       <Founder />
+      <Testimonials t={t.testimonials} />
       <FinalCTA />
       <Footer />
       <StickyBook />

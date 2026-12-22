@@ -276,6 +276,36 @@ html:has(.vb) { scroll-behavior: smooth; scroll-padding-top: 76px; }
 .vb-sign { margin: 30px 0 0; font-size: 28px; }
 .vb-sign span { display: block; font-family: var(--font-body); font-size: 13px; color: var(--ink-500); margin-top: 4px; }
 
+/* Class facts: length, days, size (above the level cards) */
+.vb-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 0 0 48px; padding: 26px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.vb-facts dt { font-family: var(--font-serif); font-size: 34px; line-height: 1.1; color: var(--ink); }
+.vb-facts dd { margin: 6px 0 0; font-size: 14px; color: var(--ink-500); }
+
+/* Testimonials about Daniela as a teacher (white) */
+.vb-testi { display: grid; grid-template-columns: .8fr 1.2fr; gap: 72px; align-items: start; }
+.vb-testi .vb-head { margin: 0; }
+.vb-testi-list { list-style: none; margin: 0 0 72px; padding: 0; columns: 3 300px; column-gap: 22px; }
+.vb-testi-list li { break-inside: avoid; margin: 0 0 22px; padding: 28px; border-radius: 24px; border: 1.5px solid rgba(2, 48, 71, .22); }
+.vb-testi-list blockquote { margin: 0; font-family: var(--font-serif); font-size: 20px; line-height: 1.4; color: var(--ink); white-space: pre-line; overflow-wrap: anywhere; }
+.vb-testi-list p { margin: 18px 0 0; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+.vb-testi-list p span { display: block; font-weight: 400; color: var(--ink-500); }
+.vb-form { display: grid; gap: 20px; padding: 36px; border-radius: 24px; background: var(--paper); border: 1px solid var(--rule); }
+.vb-form h3, .vb-form-done h3 { font-family: var(--font-serif); font-weight: 400; font-size: 32px; line-height: 1.1; margin: 0; }
+.vb-form label { display: grid; gap: 8px; font-size: 14px; font-weight: 600; }
+.vb-form input:not([type="checkbox"]), .vb-form textarea {
+  width: 100%; padding: 13px 15px; border-radius: 12px; border: 1px solid #6F8A9A; background: var(--white);
+  font: 400 16px/1.5 var(--font-body); color: var(--ink);
+}
+.vb-form textarea { min-height: 150px; resize: vertical; }
+.vb-form ::placeholder { color: var(--ink-500); opacity: 1; }
+.vb-form :is(input, textarea, button):focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.vb-form .vb-consent { display: flex; align-items: flex-start; gap: 12px; font-weight: 400; line-height: 1.5; }
+.vb-consent input { width: 20px; height: 20px; margin: 0; flex-shrink: 0; accent-color: var(--ink); }
+.vb-form-hp { position: absolute; left: -9999px; }
+.vb-form-note { margin: 0; font-size: 13px; color: var(--ink-500); }
+.vb-form-error { margin: 0; font-size: 14px; font-weight: 600; color: #A83200; }
+.vb-form-done p { margin: 0; color: var(--ink-700); }
+
 /* Final CTA (night) */
 .vb-cta { position: relative; overflow: hidden; padding: 160px 0; text-align: center; }
 .vb-cta-inner { max-width: 820px; }
@@ -395,7 +425,7 @@ html:has(.vb) { scroll-behavior: smooth; scroll-padding-top: 76px; }
   .vb-steps { grid-template-columns: repeat(2, 1fr); gap: 44px 32px; }
   .vb-levels, .vb-plans { grid-template-columns: 1fr; max-width: 620px; }
   .vb-plans { margin: 0 auto; }
-  .vb-split, .vb-founder { grid-template-columns: 1fr; gap: 44px; }
+  .vb-split, .vb-founder, .vb-testi { grid-template-columns: 1fr; gap: 44px; }
   .vb-portrait { max-width: 340px; }
 }
 @media (max-width: 760px) {
@@ -408,6 +438,9 @@ html:has(.vb) { scroll-behavior: smooth; scroll-padding-top: 76px; }
   .vb-stats strong { font-size: 36px; }
   .vb-head { margin-bottom: 44px; }
   .vb-steps { grid-template-columns: 1fr; }
+  .vb-facts { grid-template-columns: repeat(2, 1fr); margin-bottom: 36px; }
+  .vb-facts dt { font-size: 28px; }
+  .vb-form { padding: 26px 20px; }
   .vb-offer { grid-template-columns: 1fr; }
   .vb-offer-main, .vb-offer-side { padding: 32px 24px; }
   .vb-plans.two { grid-template-columns: 1fr; }

@@ -17,7 +17,7 @@ const I18N = {
       title1: "You understand English.",
       title2: "Now speak it",
       title3: "without freezing.",
-      sub: "Live online classes in small groups where you practise the conversations that matter: job interviews, introducing yourself, meeting people abroad. You speak from minute one and get feedback in every class. Your first class is free.",
+      sub: "Live online classes in groups of up to 5 students where you practise the conversations that matter: job interviews, introducing yourself, meeting people abroad. You speak from minute one and get feedback in every class. Your first class is free.",
       cta: "Book my free class",
       cta2: "Check my level · 3 min",
       stat1n: "Free",
@@ -67,11 +67,17 @@ const I18N = {
       eyebrow: "The learning journey",
       title: "Three levels.",
       title2: "From knowing to achieving.",
-      sub: "One program, three levels. Each one ends with something you can do that you couldn't do before.",
+      sub: "One program, three levels, 4 months. Each level ends with something you can do that you couldn't do before.",
+      facts: [
+        { n: "4 months", l: "for the full program" },
+        { n: "4 classes", l: "a week, Monday to Thursday" },
+        { n: "45 min", l: "per class, 3 hours a week" },
+        { n: "Max. 5", l: "students in each group" }
+      ],
       list: [
-        { code: "01", name: "Foundation", weeks: "Level 1", color: "lime", desc: "You stop translating in your head. Daily-life and first-impression conversations, your introduction in English, and the confidence to speak without preparing everything first. “I can communicate who I am, what I know and what I can offer.”" },
-        { code: "02", name: "Professional", weeks: "Level 2", color: "orange", desc: "You sound like a professional. Presentations, networking, your personal brand and a LinkedIn profile in English that opens doors. “I can confidently communicate my value and present myself as a professional.”" },
-        { code: "03", name: "Opportunity", weeks: "Level 3", color: "navy", desc: "You go after the opportunity. Job interview simulations, professional introductions and your own action plan for the job, the trip or the international programme you want. “I know how to use what I have learned to pursue the opportunities I want.”" }
+        { code: "01", name: "Foundation", weeks: "Level 1 · 4 weeks", color: "lime", desc: "You stop translating in your head. Daily-life and first-impression conversations, your introduction in English, and the confidence to speak without preparing everything first. “I can communicate who I am, what I know and what I can offer.”" },
+        { code: "02", name: "Professional", weeks: "Level 2 · 6 weeks", color: "orange", desc: "You sound like a professional. Presentations, networking, your personal brand and a LinkedIn profile in English that opens doors. “I can confidently communicate my value and present myself as a professional.”" },
+        { code: "03", name: "Opportunity", weeks: "Level 3 · 6 weeks", color: "navy", desc: "You go after the opportunity. Job interview simulations, professional introductions and your own action plan for the job, the trip or the international programme you want. “I know how to use what I have learned to pursue the opportunities I want.”" }
       ],
       tableHeads: ["Level", "Name", "Stage", "What you'll achieve"],
       cta: "Try it free"
@@ -123,7 +129,9 @@ const I18N = {
         per: "For B1+ students and young professionals who want to speak English at work, when they travel and with people from anywhere.",
         includesTitle: "What's included",
         includes: [
-          "Live online classes in small groups, where you speak most of the time",
+          "Live online classes with a maximum of 5 students, where you speak most of the time",
+          "4 classes of 45 minutes a week, Monday to Thursday: 3 hours a week",
+          "The full program in 4 months: Foundation 4 weeks, Professional 6 weeks, Opportunity 6 weeks",
           "Roleplays of real situations: interviews, introductions, travel, networking",
           "Personal feedback in every class",
           "Your introduction and story in English, built with you",
@@ -140,11 +148,11 @@ const I18N = {
       popular: "Most popular",
       packages: [
         { name: "Essential", price: 89, tag: "Group learning",
-          features: ["3 hours of live group classes per week", "Group feedback"], without: ["No individual sessions"] },
+          features: ["3 hours of live group classes per week: 4 classes of 45 minutes", "Maximum 5 students per group", "Group feedback"], without: ["No individual sessions"] },
         { name: "Plus", price: 129, tag: "Group learning + individual support", highlight: true,
-          features: ["4 hours of live group classes per week", "1 individual 30-minute session at the beginning of the level", "Professional profile review", "Personal improvement plan"] },
+          features: ["3 hours of live group classes per week: 4 classes of 45 minutes", "Maximum 5 students per group", "1 individual 30-minute session at the beginning of the level", "Professional profile review", "Personal improvement plan"] },
         { name: "Premium", price: 179, tag: "Group learning + career communication",
-          features: ["5 hours of live group classes per week", "2 individual 30-minute sessions: one at the beginning and one at the end of the level", "Individual interview practice", "Additional personalized feedback"] }
+          features: ["3 hours of live group classes per week: 4 classes of 45 minutes", "Maximum 5 students per group", "2 individual 30-minute sessions: one at the beginning and one at the end of the level", "Individual interview practice", "Additional personalized feedback"] }
       ],
       packageCta: "Start with a free class",
       guarantee: "Your first class is free. If it isn't for you, you don't pay anything. No card, no commitment."
@@ -153,10 +161,12 @@ const I18N = {
       eyebrow: "Before you start",
       title: "Questions people ask before their first class.",
       list: [
-        { q: "What happens in the free class?", a: "It's a real live class with a small group. You introduce yourself, take part in a roleplay and get feedback. At the end you'll know your level and whether the program is for you." },
+        { q: "What happens in the free class?", a: "It's a real live class with a small group, 5 students at most. You introduce yourself, take part in a roleplay and get feedback. At the end you'll know your level and whether the program is for you." },
+        { q: "How long is the program and how many classes are there?", a: "The full program takes 4 months: Foundation lasts 4 weeks, Professional 6 weeks and Opportunity 6 weeks. You have 4 live classes a week, Monday to Thursday, and each one is 45 minutes. That's 3 hours a week." },
+        { q: "How many students are in each group?", a: "5 at most, so you speak in every class and get feedback made for you." },
         { q: "What level do I need?", a: "B1 or above: you understand most things but find it hard to speak spontaneously. Not sure? Take the 3-minute level test." },
         { q: "I'm shy and scared of making mistakes. Is this for me?", a: "Yes. That's exactly who it's for. Groups are small, everyone is learning, and mistakes are how the class works: they get corrected kindly, on the spot." },
-        { q: "Can I fit it around my classes and my job?", a: "Yes. It's 100% online and designed for students and young professionals who already have a full week." },
+        { q: "Can I fit it around my classes and my job?", a: "Yes. It's 100% online and designed for students and young professionals who already have a full week: 45 minutes a day, Monday to Thursday, with Fridays free." },
         { q: "Why not just use an app?", a: "Apps teach you to recognise English. Speaking takes a real person listening to you and correcting you. That's the part apps can't give you, and the part we focus on." }
       ]
     },
@@ -191,12 +201,32 @@ const I18N = {
       bio2: "The academy brings English, communication, public speaking, personal branding and networking together in a single journey, because knowing something isn't enough — you also need to know how to tell it.",
       linkedin: "Connect on LinkedIn"
     },
+    testimonials: {
+      title: "What it's like to learn with Daniela.",
+      sub: "Words from people who have had Daniela as their English teacher.",
+      invite: "Have you had Daniela as your English teacher? Your words help the next student take the first step.",
+      formTitle: "Write your testimonial",
+      name: "Your name",
+      relation: "How do you know Daniela?",
+      relationHint: "For example: English student in 2024",
+      message: "What was it like to learn with Daniela?",
+      messageHint: "What did you find hard before? What changed? What would you tell someone who is thinking about it?",
+      consent: "I agree that my name and my words can be published on this website.",
+      send: "Send my testimonial",
+      sending: "Sending…",
+      note: "Daniela reads every testimonial before it appears here.",
+      short: "Please write at least 20 characters.",
+      thanksTitle: "Thank you!",
+      thanks: "Your testimonial was sent. It will appear here once Daniela has read it.",
+      error: "We couldn't send it. Your text is still here, so please try again in a moment."
+    },
     footer: {
       tag: "You already have the knowledge. Learn how to communicate it.",
       navTitle: "Navigation",
       companyTitle: "Academy",
       legalTitle: "Legal",
       about: "About us",
+      testimonials: "Testimonials",
       careers: "Speak Up Program",
       contact: "Contact",
       press: "Resources",
