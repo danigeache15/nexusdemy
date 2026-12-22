@@ -44,6 +44,13 @@ function Head({ title, sub, center, page }) {
 
 function Nav() {
   const [solid, setSolid] = useState(false);
+  const [open, setOpen] = useState(false); // phone menu
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 30);
     onScroll();
@@ -53,12 +60,16 @@ function Nav() {
   const path = usePathname();
   // Inner pages start solid: the resources page is white, so a see-through nav would vanish.
   const home = path === "/";
-  const links = [["/#courses", t.nav.courses], ["/method", t.nav.method], ["/#teachers", t.nav.teachers], ["/#pricing", t.nav.pricing], ["/faq", t.nav.faq], ["/resources", t.nav.blog]];
+  const links = [["/#courses", t.nav.courses], ["/method", t.nav.method], ["/#teachers", t.nav.teachers], ["/program", t.nav.pricing], ["/faq", t.nav.faq], ["/resources", t.nav.blog]];
   return (
-    <nav className={`vb-nav${solid || !home ? " solid" : ""}`}>
+    <nav className={`vb-nav${solid || open || !home ? " solid" : ""}`}>
       <a href="/" aria-label={BRAND.name}><LogoFull size={34} mono /></a>
       <div className="vb-links">{links.map(([href, l]) => <a key={href} href={href} className={href === path ? "is-current" : undefined}>{l}</a>)}</div>
       <a {...BOOK} className="vb-btn gold small">{t.nav.cta} <i>→</i></a>
+      <button className="vb-burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="vb-menu" onClick={() => setOpen(!open)}><i /><i /></button>
+      <div id="vb-menu" className="vb-menu" hidden={!open}>
+        {links.map(([href, l]) => <a key={href} href={href} className={href === path ? "is-current" : undefined} onClick={() => setOpen(false)}>{l}</a>)}
+      </div>
     </nav>
   );
 }
@@ -143,7 +154,7 @@ function StickyBook() {
         const r = document.getElementById(id)?.getBoundingClientRect();
         return r && r.top < vh && r.bottom > 0;
       };
-      setShow(window.scrollY > vh * 0.8 && !inView("pricing") && !inView("testimonials") && !inView("cta"));
+      setShow(window.scrollY > vh * 0.8 && !inView("pricing") && !inView("packages") && !inView("testimonials") && !inView("cta"));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -316,54 +327,89 @@ function LevelTest() {
   );
 }
 
+// Home: just the three packages. Everything else lives on /program.
 function Programs() {
   const p = t.pricing;
-  const g = p.program;
   return (
     <section id="pricing" className="vb-section vb-night">
       <div className="vb-stars" aria-hidden="true" />
       <div className="vb-container">
         <Head title={p.title} sub={p.sub} center />
-        <article className="vb-offer" data-reveal>
-          <div className="vb-offer-main">
-            <p className="vb-label">{g.tag}</p>
-            <h3>{g.name}</h3>
-            <p className="per">{g.per}</p>
-            <h4>{g.includesTitle}</h4>
-            <ul className="vb-checks">{g.includes.map((x) => <li key={x}>{x}</li>)}</ul>
-          </div>
-          <div className="vb-offer-side">
-            <h4>{g.fromLabel}</h4>
-            <ul className="vb-tiers">
-              {p.packages.map((pk) => <li key={pk.name}><span><b>{pk.name}</b>{pk.tag}</span><strong>US${pk.price}</strong></li>)}
-            </ul>
-            <p className="vb-offer-price">{g.from}</p>
-            <p className="vb-offer-from">{g.fromNote}</p>
-            <a href="#packages" className="vb-offer-link">{p.packagesTitle} ↓</a>
-            <a {...BOOK} className="vb-btn ink wide">{g.cta} <i>→</i></a>
-            <p className="vb-offer-note">{p.guarantee}</p>
-          </div>
-        </article>
-        <p id="packages" className="vb-plans-title" data-reveal>{p.packagesTitle}</p>
-        <div className="vb-plans vb-packages">
-          {p.packages.map((pk, i) => (
-            <article key={pk.name} className={`vb-plan${pk.highlight ? " feature" : ""}`} data-reveal style={{ "--d": `${i * 0.1}s` }}>
-              {pk.highlight && <span className="vb-popular">{p.popular}</span>}
-              <p className="vb-label">{pk.tag}</p>
+        <ul className="vb-simple" data-reveal>
+          {p.packages.map((pk) => (
+            <li key={pk.name} className={pk.highlight ? "feature" : undefined}>
               <h3>{pk.name}</h3>
-              <div className="price"><small>US$</small><strong>{pk.price}</strong><span>{p.unit}</span></div>
-              <ul className="vb-feats">
-                {pk.features.map((f) => <li key={f}>{f}</li>)}
-                {(pk.without || []).map((f) => <li key={f} className="no">{f}</li>)}
-              </ul>
-              <a href={wa(`Hi! I'd like to start the Foundation level with the ${pk.name} package (US$${pk.price}). Can I book my free class first?`)} target="_blank" rel="noopener noreferrer"
-                className={`vb-btn ${pk.highlight ? "ink" : "ghost-light"} wide`}>{p.packageCta} <i>→</i></a>
-            </article>
+              <p className="price">US${pk.price}</p>
+              <p>{pk.short}</p>
+            </li>
           ))}
+        </ul>
+        <p className="vb-simple-note">{p.level}</p>
+        <div className="vb-actions center">
+          <a {...BOOK} className="vb-btn gold">{p.cta} <i>→</i></a>
+          <a href="/program" className="vb-btn ghost-light">{p.more}</a>
         </div>
-        <p className="vb-note" data-reveal>{p.guarantee}</p>
       </div>
     </section>
+  );
+}
+
+function Program() {
+  const g = t.program;
+  const p = t.pricing;
+  return (
+    <>
+      <section className="vb-section vb-night vb-page">
+        <div className="vb-stars" aria-hidden="true" />
+        <div className="vb-container">
+          <span className="vb-chip"><b />{g.eyebrow}</span>
+          <Head title={g.title} sub={g.sub} page />
+          <dl className="vb-facts on-night" data-reveal>
+            {t.courses.facts.map((f) => <div key={f.n}><dt>{f.n}</dt><dd>{f.l}</dd></div>)}
+          </dl>
+        </div>
+      </section>
+      <section className="vb-section vb-light">
+        <div className="vb-container">
+          <Head title={g.pathTitle} />
+          <ol className="vb-path" data-reveal>
+            {t.courses.list.map((l) => (
+              <li key={l.code} style={{ "--c": `var(--${l.color})`, "--w": l.span }}>
+                <span>{l.weeks}</span>
+                <h3>{l.name}</h3>
+                <p>{l.desc.split("“")[0].trim()}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="vb-included" data-reveal>
+            <h3>{g.includesTitle}</h3>
+            <ul className="vb-checks">{g.includes.map((x) => <li key={x}>{x}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+      <section id="packages" className="vb-section vb-night">
+        <div className="vb-stars" aria-hidden="true" />
+        <div className="vb-container">
+          <Head title={g.packagesTitle} sub={g.packagesSub} center />
+          <div className="vb-plans vb-packages">
+            {p.packages.map((pk, i) => (
+              <article key={pk.name} className={`vb-plan${pk.highlight ? " feature" : ""}`} data-reveal style={{ "--d": `${i * 0.1}s` }}>
+                {pk.highlight && <span className="vb-popular">{p.popular}</span>}
+                <h3>{pk.name}</h3>
+                <div className="price"><small>US$</small><strong>{pk.price}</strong><span>{p.unit}</span></div>
+                <ul className="vb-feats">
+                  {pk.features.map((f) => <li key={f}>{f}</li>)}
+                  {(pk.without || []).map((f) => <li key={f} className="no">{f}</li>)}
+                </ul>
+                <a href={wa(`Hi! I'd like to start the Foundation level with the ${pk.name} package (US$${pk.price}). Can I book my free class first?`)} target="_blank" rel="noopener noreferrer"
+                  className={`vb-btn ${pk.highlight ? "ink" : "ghost-light"} wide`}>{p.packageCta} <i>→</i></a>
+              </article>
+            ))}
+          </div>
+          <p className="vb-note" data-reveal>{p.guarantee}</p>
+        </div>
+      </section>
+    </>
   );
 }
 
@@ -464,7 +510,7 @@ function Footer() {
           </div>
           <div className="vb-footer-cols">
             <div><h4>{f.navTitle}</h4><a href="/#courses">{t.nav.courses}</a><a href="/method">{t.nav.method}</a><a href="/#teachers">{t.nav.teachers}</a><a href="/#test">{t.nav.test}</a><a href="/faq">{t.nav.faq}</a></div>
-            <div><h4>{f.companyTitle}</h4><a href="/#founder">{f.about}</a><a href="/#testimonials">{f.testimonials}</a><a href="/#pricing">{f.careers}</a><a href="#cta">{f.contact}</a><a href="/resources">{f.press}</a></div>
+            <div><h4>{f.companyTitle}</h4><a href="/#founder">{f.about}</a><a href="/#testimonials">{f.testimonials}</a><a href="/program">{f.careers}</a><a href="#cta">{f.contact}</a><a href="/resources">{f.press}</a></div>
             <div><h4>{f.legalTitle}</h4><a href="#">{f.terms}</a><a href="#">{f.privacy}</a><a href="#">{f.cookies}</a></div>
           </div>
         </div>
@@ -486,6 +532,10 @@ function Page({ children }) {
       <StickyBook />
     </main>
   );
+}
+
+export function ProgramPage() {
+  return <Page><Program /></Page>;
 }
 
 export function MethodPage() {

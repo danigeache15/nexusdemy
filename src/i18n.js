@@ -6,7 +6,7 @@ const I18N = {
       courses: "Levels",
       method: "Method",
       teachers: "Academy",
-      pricing: "Free class",
+      pricing: "Program",
       blog: "Resources",
       faq: "FAQ",
       test: "Level test",
@@ -75,9 +75,9 @@ const I18N = {
         { n: "Max. 5", l: "students in each group" }
       ],
       list: [
-        { code: "01", name: "Foundation", weeks: "Level 1 · 4 weeks", color: "lime", desc: "You stop translating in your head. Daily-life and first-impression conversations, your introduction in English, and the confidence to speak without preparing everything first. “I can communicate who I am, what I know and what I can offer.”" },
-        { code: "02", name: "Professional", weeks: "Level 2 · 6 weeks", color: "orange", desc: "You sound like a professional. Presentations, networking, your personal brand and a LinkedIn profile in English that opens doors. “I can confidently communicate my value and present myself as a professional.”" },
-        { code: "03", name: "Opportunity", weeks: "Level 3 · 6 weeks", color: "navy", desc: "You go after the opportunity. Job interview simulations, professional introductions and your own action plan for the job, the trip or the international programme you want. “I know how to use what I have learned to pursue the opportunities I want.”" }
+        { code: "01", name: "Foundation", weeks: "Level 1 · 4 weeks", span: 4, color: "lime", desc: "You stop translating in your head. Daily-life and first-impression conversations, your introduction in English, and the confidence to speak without preparing everything first. “I can communicate who I am, what I know and what I can offer.”" },
+        { code: "02", name: "Professional", weeks: "Level 2 · 6 weeks", span: 6, color: "orange", desc: "You sound like a professional. Presentations, networking, your personal brand and a LinkedIn profile in English that opens doors. “I can confidently communicate my value and present myself as a professional.”" },
+        { code: "03", name: "Opportunity", weeks: "Level 3 · 6 weeks", span: 6, color: "navy", desc: "You go after the opportunity. Job interview simulations, professional introductions and your own action plan for the job, the trip or the international programme you want. “I know how to use what I have learned to pursue the opportunities I want.”" }
       ],
       tableHeads: ["Level", "Name", "Stage", "What you'll achieve"],
       cta: "Try it free"
@@ -120,42 +120,40 @@ const I18N = {
       ]
     },
     pricing: {
-      eyebrow: "The offer",
       title: "The Speak Up Program.",
-      sub: "Everything you need to go from understanding English to speaking it with confidence, in one program. Start with a free class and decide afterwards.",
-      program: {
-        tag: "Flagship · 3 levels",
-        name: "Speak Up Program",
-        per: "For B1+ students and young professionals who want to speak English at work, when they travel and with people from anywhere.",
-        includesTitle: "What's included",
-        includes: [
-          "Live online classes with a maximum of 5 students, where you speak most of the time",
-          "4 classes of 45 minutes a week, Monday to Thursday: 3 hours a week",
-          "The full program in 4 months: Foundation 4 weeks, Professional 6 weeks, Opportunity 6 weeks",
-          "Roleplays of real situations: interviews, introductions, travel, networking",
-          "Personal feedback in every class",
-          "Your introduction and story in English, built with you",
-          "Job interview simulations in Level 3",
-          "Your action plan for the opportunity you want"
-        ],
-        fromLabel: "Foundation level",
-        from: "From US$89",
-        fromNote: "per level · three packages to choose from",
-        cta: "Book my free class"
-      },
-      packagesTitle: "Foundation level · choose your package",
+      sub: "Live classes, five students at most, real conversations. Choose how much personal support you want.",
+      level: "Prices for the Foundation level",
+      cta: "Book my free class",
+      more: "See everything that's included",
       unit: "/ level",
       popular: "Most popular",
       packages: [
-        { name: "Essential", price: 89, tag: "Group learning",
+        { name: "Essential", price: 89, short: "Live group classes with feedback.",
           features: ["3 hours of live group classes per week: 4 classes of 45 minutes", "Maximum 5 students per group", "Group feedback"], without: ["No individual sessions"] },
-        { name: "Plus", price: 129, tag: "Group learning + individual support", highlight: true,
+        { name: "Plus", price: 129, highlight: true, short: "Group classes, plus one individual session and your own improvement plan.",
           features: ["3 hours of live group classes per week: 4 classes of 45 minutes", "Maximum 5 students per group", "1 individual 30-minute session at the beginning of the level", "Professional profile review", "Personal improvement plan"] },
-        { name: "Premium", price: 179, tag: "Group learning + career communication",
+        { name: "Premium", price: 179, short: "Group classes, plus two individual sessions and interview practice.",
           features: ["3 hours of live group classes per week: 4 classes of 45 minutes", "Maximum 5 students per group", "2 individual 30-minute sessions: one at the beginning and one at the end of the level", "Individual interview practice", "Additional personalized feedback"] }
       ],
       packageCta: "Start with a free class",
-      guarantee: "Your first class is free. If it isn't for you, you don't pay anything. No card, no commitment."
+      guarantee: "Your first class is free. If it isn't for you, you don't pay anything."
+    },
+    program: {
+      eyebrow: "Speak Up Program",
+      title: "Four months. Three levels.",
+      sub: "For B1+ students and young professionals who want to speak English at work, when they travel and with people from anywhere.",
+      pathTitle: "How the four months work",
+      includesTitle: "In the program",
+      includes: [
+        "You speak most of the time",
+        "Roleplays of real situations: interviews, introductions, travel, networking",
+        "Personal feedback in every class",
+        "Your introduction and story in English, built with you",
+        "Job interview simulations in Level 3",
+        "Your action plan for the opportunity you want"
+      ],
+      packagesTitle: "Choose your package",
+      packagesSub: "Prices are for the Foundation level. The group classes are the same in all three. What changes is the individual support."
     },
     faq: {
       eyebrow: "Before you start",
