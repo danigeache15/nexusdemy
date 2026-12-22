@@ -64,7 +64,7 @@ function Nav() {
   return (
     <nav className={`vb-nav${solid || open || !home ? " solid" : ""}`}>
       <a href="/" aria-label={BRAND.name}><LogoFull size={34} mono /></a>
-      <div className="vb-links">{links.map(([href, l]) => <a key={href} href={href} className={href === path ? "is-current" : undefined}>{l}</a>)}</div>
+      <div className="vb-links">{links.map(([href, l]) => <a key={href} href={href} className={(href === path || (href !== "/" && path?.startsWith(`${href}/`))) ? "is-current" : undefined}>{l}</a>)}</div>
       <a {...BOOK} className="vb-btn gold small">{t.nav.cta} <i>→</i></a>
       <button className="vb-burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="vb-menu" onClick={() => setOpen(!open)}><i /><i /></button>
       <div id="vb-menu" className="vb-menu" hidden={!open}>
@@ -439,27 +439,65 @@ function Faq() {
   );
 }
 
-function Resources() {
+function Posts({ posts }) {
+  return (
+    <ul className="vb-posts">
+      {posts.map((p, i) => (
+        <li key={p.slug} data-reveal style={{ "--d": `${Math.min(i, 5) * 0.06}s`, "--c": `var(--${!p.color || p.color === "ink" ? "navy" : p.color})` }}>
+          <a href={`/resources/${p.slug}`}>
+            <span className="tag">{p.tag}</span>
+            <span className="title">{p.title}</span>
+            <span className="read">{p.read}</span>
+            <span className="arrow">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Resources({ posts }) {
   return (
     <section id="blog" className="vb-section vb-light vb-page">
       <div className="vb-container">
         <span className="vb-chip light"><b />{t.blog.eyebrow}</span>
         <Head title={t.blog.title} sub={t.blog.sub} page />
-        <ul className="vb-posts">
-          {t.blog.posts.map((p, i) => (
-            <li key={p.title} data-reveal style={{ "--d": `${i * 0.06}s`, "--c": `var(--${p.color === "ink" ? "navy" : p.color})` }}>
-              <a href="#">
-                <span className="tag">{p.tag}</span>
-                <span className="title">{p.title}</span>
-                <span className="read">{p.read}</span>
-                <span className="arrow">→</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <Posts posts={posts} />
         <BookCta />
       </div>
     </section>
+  );
+}
+
+function Lesson({ lesson, next, children }) {
+  const b = t.blog;
+  return (
+    <>
+      <section className="vb-section vb-night vb-page vb-lesson-head">
+        <div className="vb-stars" aria-hidden="true" />
+        <div className="vb-container">
+          <a className="vb-back" href="/resources">← {b.back}</a>
+          <h1 className="vb-h2">{lesson.title}</h1>
+          <p>{lesson.tag} · {lesson.read}</p>
+        </div>
+      </section>
+      <article className="vb-section vb-light vb-lesson-wrap">
+        <div className="vb-lesson">
+          {children}
+          <aside className="vb-lesson-cta">
+            <h2>{b.practiceNote}</h2>
+            <p>{b.practiceSub}</p>
+            <a {...BOOK} className="vb-btn gold">{t.book.btn} <i>→</i></a>
+          </aside>
+        </div>
+      </article>
+      <section className="vb-section vb-light vb-lesson-next">
+        <div className="vb-container">
+          <h2>{b.nextTitle}</h2>
+          <Posts posts={next} />
+        </div>
+      </section>
+    </>
   );
 }
 
@@ -510,7 +548,7 @@ function Footer() {
           </div>
           <div className="vb-footer-cols">
             <div><h4>{f.navTitle}</h4><a href="/#courses">{t.nav.courses}</a><a href="/method">{t.nav.method}</a><a href="/#teachers">{t.nav.teachers}</a><a href="/#test">{t.nav.test}</a><a href="/faq">{t.nav.faq}</a></div>
-            <div><h4>{f.companyTitle}</h4><a href="/#founder">{f.about}</a><a href="/#testimonials">{f.testimonials}</a><a href="/program">{f.careers}</a><a href="#cta">{f.contact}</a><a href="/resources">{f.press}</a></div>
+            <div><h4>{f.companyTitle}</h4><a href="/#founder">{f.about}</a><a href="/#testimonials">{f.testimonials}</a><a href="/program">{f.careers}</a><a href={wa(t.cta.waAsk)} target="_blank" rel="noopener noreferrer">{f.contact}</a><a href="/resources">{f.press}</a></div>
             <div><h4>{f.legalTitle}</h4><a href="#">{f.terms}</a><a href="#">{f.privacy}</a><a href="#">{f.cookies}</a></div>
           </div>
         </div>
@@ -521,13 +559,14 @@ function Footer() {
 }
 
 // Shared frame for every page: nav, page content, final call to action, footer, mobile bar.
-function Page({ children }) {
+// Lessons skip the final call to action, because they end with their own.
+function Page({ children, final = true }) {
   useReveal();
   return (
     <main className="vb">
       <Nav />
       {children}
-      <FinalCTA />
+      {final && <FinalCTA />}
       <Footer />
       <StickyBook />
     </main>
@@ -546,8 +585,12 @@ export function FaqPage() {
   return <Page><Faq /></Page>;
 }
 
-export function ResourcesPage() {
-  return <Page><Resources /></Page>;
+export function ResourcesPage({ posts }) {
+  return <Page><Resources posts={posts} /></Page>;
+}
+
+export function LessonPage(props) {
+  return <Page final={false}><Lesson {...props} /></Page>;
 }
 
 export default function Site() {

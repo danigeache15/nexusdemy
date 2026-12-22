@@ -25,6 +25,7 @@ npm start
 - `src/brand.js` — brand name, logo words, owner, LinkedIn and WhatsApp number.
 - `src/i18n.js` — all page copy.
 - `src/site/Testimonials.jsx` — the testimonials form and list. New ones are saved in Supabase (table `testimonials`) and stay hidden until you set `approved` to true in the Table Editor. Link to share: `/#testimonials`.
+- `src/lessons.js` — the free mini lessons on `/resources`.
 - `src/app/globals.css` — color palette and design tokens.
 - `src/site/` — the page (`Site.jsx`) and its styles (`site.css`).
 - `src/sections/World.jsx` and `src/components/skylines.js` — the world panorama and its city silhouettes.

@@ -171,14 +171,11 @@ const I18N = {
     blog: {
       eyebrow: "Free resources",
       title: "Learn something, right now.",
-      sub: "Mini-lessons on English and professional communication. Free, no login.",
-      posts: [
-        { tag: "Interviews", title: "'Tell me about yourself': the answer that actually works", read: "6 min", color: "orange" },
-        { tag: "Public Speaking", title: "5 phrases to open a presentation with confidence", read: "5 min", color: "lime" },
-        { tag: "Networking", title: "What to say after 'Nice to meet you'", read: "4 min", color: "navy" },
-        { tag: "Personal Branding", title: "Your LinkedIn profile in English, step by step", read: "7 min", color: "ink" }
-      ],
-      all: "See all resources"
+      sub: "Mini lessons on English and professional communication. Free, no login.",
+      practiceNote: "Reading helps. Speaking changes everything.",
+      practiceSub: "Practise this live, with a teacher who corrects you. Your first class is free.",
+      nextTitle: "Keep learning",
+      back: "All mini lessons"
     },
     cta: {
       title: "Your first class is free.",
