@@ -8,6 +8,8 @@
   Open with ?lang=es (default) or ?lang=en. Print to PDF (A4) and upload to DocuSign.
   Invisible anchors (\s1\ \d1\ \n1\ for the student, \s2\ \d2\ \n2\ for Nexusdemy) let
   DocuSign place Signature / Date Signed / Full Name fields automatically (Anchor Tags).
+  \c1\ marks the student's box to ask for classes before the 14 days end. In DocuSign, use an
+  OPTIONAL, unticked Checkbox there: the request only counts if the student ticks it themselves.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,6 +68,14 @@
   .clause ol{margin:0 0 5px;padding-left:19px}
   .clause .body{padding-left:29px}
   strong{color:var(--ink);font-weight:600}
+
+  /* Request to start before the withdrawal period ends */
+  .early{border:1.5px solid var(--sky);border-radius:14px;padding:14px 16px;margin:22px 0 0;break-inside:avoid}
+  .early h2{font:700 11pt/1.3 "Bricolage Grotesque",Inter,sans-serif;color:var(--ink);margin:0 0 8px}
+  .early .tick{display:grid;grid-template-columns:20px 1fr;gap:12px;color:var(--ink)}
+  .early .box{position:relative;width:18px;height:18px;border:1.5px solid var(--ink);border-radius:3px;margin-top:1px}
+  .early p{margin:0}
+  .early .hint{margin:8px 0 0 32px;font-size:8.8pt}
 
   /* Signatures */
   .sigs{break-inside:avoid;margin-top:24px}
@@ -148,7 +158,7 @@ es:{
     "Las sesiones individuales pueden reprogramarse una vez avisando con al menos <strong>24 horas</strong> de anticipación. Si no se avisa a tiempo, la sesión se da por realizada.",
     "Si la prestadora tiene que cancelar una clase, la reprograma dentro del mismo nivel."]],
    ["Cancelación y reembolsos",[
-    "<strong>Derecho de desistimiento.</strong> La persona estudiante puede desistir de este acuerdo durante los <strong>14 días naturales</strong> siguientes a su firma, sin dar ningún motivo, con un mensaje escrito al correo electrónico o al WhatsApp de la prestadora. La prestadora le devuelve todo lo pagado, sin descuentos, en un máximo de 14 días naturales. Si la persona estudiante pidió por escrito que las clases empezaran dentro de ese plazo, paga solo la parte proporcional de las clases ya dadas.",
+    "<strong>Derecho de desistimiento.</strong> La persona estudiante puede desistir de este acuerdo durante los <strong>14 días naturales</strong> siguientes a su firma, sin dar ningún motivo, con un mensaje escrito al correo electrónico o al WhatsApp de la prestadora. La prestadora le devuelve todo lo pagado, sin descuentos, en un máximo de 14 días naturales. Si la persona estudiante pidió que las clases empezaran dentro de ese plazo, marcando la casilla que está antes de las firmas, paga solo la parte proporcional de las clases ya dadas.",
     "Después de ese plazo, si la persona estudiante cancela por escrito <strong>antes de la primera clase</strong> de un nivel ya pagado, recibe el reembolso del valor pagado menos las comisiones de transferencia.",
     "<strong>Una vez iniciado el nivel no hay reembolsos</strong>, ni totales ni parciales, salvo por el derecho de desistimiento anterior o porque la prestadora no pueda dar el nivel; en este último caso devuelve la parte proporcional de las clases no dadas.",
     "Este acuerdo no limita los derechos que la ley del país de residencia de la persona estudiante le reconozca y que no se puedan renunciar."]],
@@ -172,6 +182,9 @@ es:{
     "Las partes aceptan firmar este acuerdo de forma electrónica (por ejemplo, en DocuSign) y reconocen que esa firma tiene la misma validez que una firma manuscrita, de acuerdo con el Reglamento eIDAS de la Unión Europea y las normas equivalentes de otros países, como la Ley 527 de 1999 de Colombia o la ley ESIGN de EE. UU. El certificado de finalización que emite la plataforma hace parte de este acuerdo.",
     "Este documento es todo lo acordado entre las partes sobre el programa inscrito. Cualquier cambio debe hacerse por escrito y aceptarlo ambas partes. Si una cláusula resulta inválida, las demás siguen vigentes."]]
   ],
+  earlyH:"Empezar las clases antes de que terminen los 14 días (opcional)",
+  early:"Pido que mis clases empiecen antes de que termine el plazo de desistimiento de 14 días de la cláusula 8. Entiendo que, si desisto durante ese plazo, pagaré la parte proporcional de las clases ya dadas.",
+  earlyHint:"Marca la casilla solo si quieres. Puedes firmar el acuerdo sin marcarla; en ese caso, tus clases empiezan cuando pasen los 14 días.",
   sigH:"Firmas",
   sigLede:"Al firmar, ambas partes confirman que leyeron este acuerdo, que lo entienden y que lo aceptan.",
   sigSt:"Estudiante", sigPr:"Prestadora · Nexusdemy",
@@ -230,7 +243,7 @@ en:{
     "Individual sessions may be rescheduled once with at least <strong>24 hours'</strong> notice. Without timely notice, the session counts as delivered.",
     "If the provider has to cancel a class, she reschedules it within the same level."]],
    ["Cancellation and refunds",[
-    "<strong>Right of withdrawal.</strong> The student may withdraw from this agreement within <strong>14 calendar days</strong> of signing it, without giving any reason, by writing to the provider's email or WhatsApp. The provider returns everything paid, with no deductions, within 14 calendar days. If the student asked in writing for classes to start within that period, they pay only the pro-rata share of the classes already given.",
+    "<strong>Right of withdrawal.</strong> The student may withdraw from this agreement within <strong>14 calendar days</strong> of signing it, without giving any reason, by writing to the provider's email or WhatsApp. The provider returns everything paid, with no deductions, within 14 calendar days. If the student asked for classes to start within that period, by ticking the box before the signatures, they pay only the pro-rata share of the classes already given.",
     "After that period, if the student cancels in writing <strong>before the first class</strong> of a level already paid for, they receive a refund of the amount paid less transfer fees.",
     "<strong>Once the level has started there are no refunds</strong>, full or partial, except under the right of withdrawal above or if the provider cannot deliver the level; in that last case she refunds the pro-rata share of the classes not delivered.",
     "Nothing in this agreement limits any rights the student has under the laws of their country of residence that cannot be waived."]],
@@ -254,6 +267,9 @@ en:{
     "The parties agree to sign this agreement electronically (for example on DocuSign) and accept that such signature is as valid as a handwritten one, under the EU eIDAS Regulation and equivalent laws in other countries such as Colombian Law 527 of 1999 or the US ESIGN Act. The certificate of completion issued by the platform forms part of this agreement.",
     "This document is the entire agreement between the parties about the enrolled program. Any change must be made in writing and accepted by both parties. If a clause is found invalid, the others remain in force."]]
   ],
+  earlyH:"Starting classes before the 14 days end (optional)",
+  early:"I ask for my classes to start before the 14-day withdrawal period in clause 8 ends. I understand that if I withdraw during that period, I will pay the pro-rata share of the classes already given.",
+  earlyHint:"Tick the box only if you want to. You can sign the agreement without ticking it; in that case, your classes start once the 14 days have passed.",
   sigH:"Signatures",
   sigLede:"By signing, both parties confirm they have read this agreement, understand it and accept it.",
   sigSt:"Student", sigPr:"Provider · Nexusdemy",
@@ -312,6 +328,12 @@ document.getElementById("doc").innerHTML = `
   ${T.clauses.map(([h, ps], i) => `
     <section class="clause"><h2><span class="n">${String(i + 1).padStart(2, "0")}</span>${h}</h2>
       <div class="body">${ps.map(p => `<p>${p}</p>`).join("")}</div></section>`).join("")}
+
+  <section class="early">
+    <h2>${T.earlyH}</h2>
+    <div class="tick"><span class="box"><span class="anchor">\\c1\\</span></span><p>${T.early}</p></div>
+    <p class="hint">${T.earlyHint}</p>
+  </section>
 
   <section class="sigs">
     <h2>${T.sigH}</h2><p class="lede">${T.sigLede}</p>

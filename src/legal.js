@@ -115,7 +115,7 @@ const LEGAL = {
         ] },
         { h: "Cancelling and refunds" },
         { list: [
-          "In the first 14 days after you sign: you can change your mind without giving a reason. Write to us and we return everything you paid. If you asked us in writing to start classes in those days, you only pay for the ones already given.",
+          "In the first 14 days after you sign: you can change your mind without giving a reason. Write to us and we return everything you paid. If you ticked the box in the agreement to start classes in those days, you only pay for the ones already given.",
           "After those 14 days, before the first class of a level: we return what you paid, less transfer fees.",
           "After those 14 days, once the level has started: there are no refunds, unless we can't give the level. In that case we return the part for the classes that weren't given."
         ] },
@@ -162,7 +162,7 @@ const LEGAL = {
         ] },
         { h: "Cancelaciones y reembolsos" },
         { list: [
-          "En los primeros 14 días después de firmar: puedes cambiar de opinión sin dar un motivo. Escríbenos y te devolvemos todo lo que pagaste. Si nos pediste por escrito empezar las clases en esos días, solo pagas las que ya se dieron.",
+          "En los primeros 14 días después de firmar: puedes cambiar de opinión sin dar un motivo. Escríbenos y te devolvemos todo lo que pagaste. Si marcaste la casilla del acuerdo para empezar las clases en esos días, solo pagas las que ya se dieron.",
           "Después de esos 14 días, antes de la primera clase de un nivel: te devolvemos lo que pagaste, menos las comisiones de transferencia.",
           "Después de esos 14 días, con el nivel ya empezado: no hay reembolsos, salvo que no podamos dar el nivel. En ese caso devolvemos la parte de las clases que no se dieron."
         ] },
