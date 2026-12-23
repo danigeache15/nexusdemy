@@ -14,20 +14,20 @@ const LEGAL = {
       intro: "We collect very little: the testimonial you choose to send us and the messages you write to us. We don't sell your data and we don't use it for advertising.",
       body: [
         { h: "Who is responsible for your data" },
-        { p: `${BRAND.owner}, an independent teacher based in Colombia who works under the name ${BRAND.name}. You can write to us on WhatsApp at ${PHONE} for any question about your data.` },
+        { p: `${BRAND.owner}, an independent teacher based in Spain who works under the name ${BRAND.name}. You can write to us on WhatsApp at ${PHONE} for any question about your data.` },
         { h: "What we collect and why" },
         { list: [
           "Testimonials: your name, how you know Daniela (if you tell us) and what you write. We use them to show your testimonial on this website. We do it because you gave your permission in the form.",
           "WhatsApp messages: your phone number, your WhatsApp name and what you write. We use them to answer you, book your free class and organise your classes. We need them to give you the service you ask for.",
           "Student details: if you join the program, the details in your enrolment agreement, such as your name, ID number, contact details and payments. We use them to teach you, charge for the classes and meet our legal duties.",
-          "Technical data: like every website, the services that make this one work receive your IP address and browser type. This is needed to show you the page and keep it safe."
+          "Technical data: like every website, the services that make this one work receive your IP address and browser type. We rely on our legitimate interest in showing you the page and keeping it safe."
         ] },
         { p: "The level test runs only on your device. We don't receive your answers or your result." },
         { h: "Who else can see it" },
         { p: "Published testimonials are public, so anyone can read them. We also use these services, which may keep data outside your country, including in the United States:" },
         { list: [
-          "Supabase, which stores the testimonials on servers in the United States.",
-          "Vercel, which hosts this website.",
+          "Supabase, which stores the testimonials on servers in the United States, under the standard contractual clauses approved by the European Commission.",
+          "Vercel, which hosts this website and takes part in the EU–US Data Privacy Framework.",
           "Google Fonts, which sends the letters you see on the page.",
           "WhatsApp, only if you press a WhatsApp button."
         ] },
@@ -39,8 +39,8 @@ const LEGAL = {
           "Payment and agreement records: for as long as the law requires."
         ] },
         { h: "Your rights" },
-        { p: `You can ask to see, correct or delete your data, receive a copy, limit or object to how we use it, ask for proof of the permission you gave, or take that permission back at any time. Write to us on WhatsApp at ${PHONE}. It's free. We answer questions within 10 working days and claims within 15.` },
-        { p: "If you're not happy with our answer, you can complain to the data protection authority in your country. In Colombia it's the Superintendencia de Industria y Comercio (sic.gov.co), and in Spain it's the Agencia Española de Protección de Datos (aepd.es)." },
+        { p: `You can ask to see, correct or delete your data, receive a copy, limit or object to how we use it, ask for proof of the permission you gave, or take that permission back at any time. Write to us on WhatsApp at ${PHONE}. It's free. We answer within one month.` },
+        { p: "If you're not happy with our answer, you can complain to the Spanish data protection authority, the Agencia Española de Protección de Datos (aepd.es), or to the one in your country." },
         { h: "If you're under 18" },
         { p: "Please ask your mother, father or guardian before you send us a testimonial or any personal details." },
         { h: "Changes" },
@@ -52,20 +52,20 @@ const LEGAL = {
       intro: "Recogemos muy pocos datos: el testimonio que decides enviarnos y los mensajes que nos escribes. No vendemos tus datos ni los usamos para publicidad.",
       body: [
         { h: "Quién es responsable de tus datos" },
-        { p: `${BRAND.owner}, docente independiente con residencia en Colombia, que trabaja con el nombre ${BRAND.name}. Para cualquier pregunta sobre tus datos puedes escribirnos por WhatsApp al ${PHONE}.` },
+        { p: `${BRAND.owner}, docente independiente con residencia en España, que trabaja con el nombre ${BRAND.name}. Para cualquier pregunta sobre tus datos puedes escribirnos por WhatsApp al ${PHONE}.` },
         { h: "Qué recogemos y para qué" },
         { list: [
           "Testimonios: tu nombre, de dónde conoces a Daniela (si nos lo cuentas) y lo que escribes. Los usamos para mostrar tu testimonio en esta página web. Lo hacemos porque diste tu autorización en el formulario.",
           "Mensajes de WhatsApp: tu número de teléfono, tu nombre de WhatsApp y lo que escribes. Los usamos para responderte, reservar tu clase gratis y organizar tus clases. Los necesitamos para darte el servicio que pides.",
           "Datos de estudiantes: si entras al programa, los datos de tu acuerdo de inscripción, como tu nombre, documento de identidad, contacto y pagos. Los usamos para darte las clases, cobrarlas y cumplir con la ley.",
-          "Datos técnicos: como en cualquier página web, los servicios que hacen funcionar esta reciben tu dirección IP y tu tipo de navegador. Es necesario para mostrarte la página y mantenerla segura."
+          "Datos técnicos: como en cualquier página web, los servicios que hacen funcionar esta reciben tu dirección IP y tu tipo de navegador. Nos basamos en nuestro interés legítimo en mostrarte la página y mantenerla segura."
         ] },
         { p: "El test de nivel funciona solo en tu dispositivo. No recibimos tus respuestas ni tu resultado." },
         { h: "Quién más puede verlos" },
         { p: "Los testimonios publicados son públicos, así que cualquier persona puede leerlos. También usamos estos servicios, que pueden guardar datos fuera de tu país, incluso en Estados Unidos:" },
         { list: [
-          "Supabase, que guarda los testimonios en servidores de Estados Unidos.",
-          "Vercel, que aloja esta página web.",
+          "Supabase, que guarda los testimonios en servidores de Estados Unidos, con las cláusulas contractuales tipo aprobadas por la Comisión Europea.",
+          "Vercel, que aloja esta página web y participa en el Marco de Privacidad de Datos UE-EE. UU.",
           "Google Fonts, que envía las letras que ves en la página.",
           "WhatsApp, solo si pulsas un botón de WhatsApp."
         ] },
@@ -77,8 +77,8 @@ const LEGAL = {
           "Registros de pagos y acuerdos: el tiempo que exija la ley."
         ] },
         { h: "Tus derechos" },
-        { p: `Puedes pedir ver, corregir o borrar tus datos, recibir una copia, limitar su uso u oponerte a él, pedir prueba de la autorización que diste o retirarla en cualquier momento. Escríbenos por WhatsApp al ${PHONE}. Es gratis. Respondemos las consultas en un máximo de 10 días hábiles y los reclamos en un máximo de 15.` },
-        { p: "Si no te convence nuestra respuesta, puedes reclamar ante la autoridad de protección de datos de tu país. En Colombia es la Superintendencia de Industria y Comercio (sic.gov.co) y en España, la Agencia Española de Protección de Datos (aepd.es)." },
+        { p: `Puedes pedir ver, corregir o borrar tus datos, recibir una copia, limitar su uso u oponerte a él, pedir prueba de la autorización que diste o retirarla en cualquier momento. Escríbenos por WhatsApp al ${PHONE}. Es gratis. Respondemos en un máximo de un mes.` },
+        { p: "Si no te convence nuestra respuesta, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es) o ante la autoridad de tu país." },
         { h: "Si eres menor de 18 años" },
         { p: "Pide permiso a tu madre, padre o tutor antes de enviarnos un testimonio o cualquier dato personal." },
         { h: "Cambios" },
@@ -94,14 +94,14 @@ const LEGAL = {
       intro: "The rules for using this website and joining the Speak Up Program, in plain words. Before your first paid level, you'll receive an enrolment agreement with your price and dates. If something there is different from this page, the agreement applies.",
       body: [
         { h: "Who we are" },
-        { p: `${BRAND.name} is the name under which ${BRAND.owner}, an independent teacher based in Colombia, gives online English classes. It is not a company or a registered educational institution. You can contact us on WhatsApp at ${PHONE}.` },
+        { p: `${BRAND.name} is the name under which ${BRAND.owner}, an independent teacher based in Spain, gives online English classes. It is not a company or a registered educational institution. You can contact us on WhatsApp at ${PHONE}.` },
         { h: "The free class" },
         { p: "Your first class is free. You don't need a card, and you don't have to join afterwards." },
         { h: "The program" },
         { p: "The Speak Up Program has three levels that are taken in order. Classes are live, online and in groups of 5 students at most. The Program page describes the content, the length and the packages." },
         { h: "Payment" },
         { list: [
-          "You pay level by level. Your enrolment agreement shows the amount and the payment dates.",
+          "You pay level by level. Levels 1 and 2 are one payment each, and Level 3 can be paid in two. Your enrolment agreement shows the amounts, in US dollars, and the dates.",
           "Classes start when we have received the payment due before the level and confirmed it in writing.",
           "The student pays any bank, payment platform or currency exchange fees."
         ] },
@@ -113,10 +113,11 @@ const LEGAL = {
         ] },
         { h: "Cancelling and refunds" },
         { list: [
-          "Before the first class of a level: we return what you paid, less transfer fees.",
-          "After the level has started: there are no refunds, unless we can't give the level. In that case we return the part for the classes that weren't given."
+          "In the first 14 days after you sign: you can change your mind without giving a reason. Write to us and we return everything you paid. If you asked us in writing to start classes in those days, you only pay for the ones already given.",
+          "After those 14 days, before the first class of a level: we return what you paid, less transfer fees.",
+          "After those 14 days, once the level has started: there are no refunds, unless we can't give the level. In that case we return the part for the classes that weren't given."
         ] },
-        { p: "The law in your country may give you more than this, and if it does, the law applies. In Spain and the rest of the European Union, for example, you usually have 14 days from signing up to change your mind. If classes have already started because you asked for it, you only pay for the ones already given. In Colombia you have 5 working days with a full refund, if classes haven't started." },
+        { p: "If the law in your country gives you more rights than this, the law applies." },
         { h: "What we expect from everyone" },
         { list: [
           "Be on time and treat the teacher and the group with respect.",
@@ -131,7 +132,7 @@ const LEGAL = {
         { h: "If you're under 18" },
         { p: "Your mother, father or guardian must also sign the enrolment agreement." },
         { h: "If we disagree" },
-        { p: "Write to us first, and we'll try to solve it together within 30 days. These terms follow the laws of Colombia, but you keep all the consumer rights that the law of your country gives you." }
+        { p: "Write to us first, and we'll try to solve it together within 30 days. These terms follow the laws of Spain, but you keep all the consumer rights that the law of your country gives you." }
       ]
     },
     es: {
@@ -139,14 +140,14 @@ const LEGAL = {
       intro: "Las reglas para usar esta página web y entrar al Speak Up Program, en palabras sencillas. Antes de tu primer nivel de pago recibirás un acuerdo de inscripción con tu precio y tus fechas. Si algo allí es diferente de esta página, vale lo que dice el acuerdo.",
       body: [
         { h: "Quiénes somos" },
-        { p: `${BRAND.name} es el nombre con el que ${BRAND.owner}, docente independiente con residencia en Colombia, da clases de inglés en línea. No es una sociedad ni una institución educativa registrada. Puedes escribirnos por WhatsApp al ${PHONE}.` },
+        { p: `${BRAND.name} es el nombre con el que ${BRAND.owner}, docente independiente con residencia en España, da clases de inglés en línea. No es una sociedad ni una institución educativa registrada. Puedes escribirnos por WhatsApp al ${PHONE}.` },
         { h: "La clase gratis" },
         { p: "Tu primera clase es gratis. No necesitas tarjeta y no tienes que inscribirte después." },
         { h: "El programa" },
         { p: "El Speak Up Program tiene tres niveles que se cursan en orden. Las clases son en vivo, en línea y en grupos de máximo 5 estudiantes. La página del programa describe el contenido, la duración y los paquetes." },
         { h: "Pagos" },
         { list: [
-          "Pagas nivel por nivel. Tu acuerdo de inscripción indica el valor y las fechas de pago.",
+          "Pagas nivel por nivel. Los niveles 1 y 2 se pagan en un solo pago cada uno y el Nivel 3 se puede pagar en dos. Tu acuerdo de inscripción indica los valores, en dólares estadounidenses, y las fechas.",
           "Las clases empiezan cuando recibimos el pago previsto antes del nivel y lo confirmamos por escrito.",
           "Las comisiones del banco, de la plataforma de pago o del cambio de moneda corren por cuenta de la persona estudiante."
         ] },
@@ -158,10 +159,11 @@ const LEGAL = {
         ] },
         { h: "Cancelaciones y reembolsos" },
         { list: [
-          "Antes de la primera clase de un nivel: te devolvemos lo que pagaste, menos las comisiones de transferencia.",
-          "Después de empezar el nivel: no hay reembolsos, salvo que no podamos dar el nivel. En ese caso devolvemos la parte de las clases que no se dieron."
+          "En los primeros 14 días después de firmar: puedes cambiar de opinión sin dar un motivo. Escríbenos y te devolvemos todo lo que pagaste. Si nos pediste por escrito empezar las clases en esos días, solo pagas las que ya se dieron.",
+          "Después de esos 14 días, antes de la primera clase de un nivel: te devolvemos lo que pagaste, menos las comisiones de transferencia.",
+          "Después de esos 14 días, con el nivel ya empezado: no hay reembolsos, salvo que no podamos dar el nivel. En ese caso devolvemos la parte de las clases que no se dieron."
         ] },
-        { p: "La ley de tu país puede darte más que esto, y en ese caso se aplica la ley. En España y el resto de la Unión Europea, por ejemplo, normalmente tienes 14 días desde que te inscribes para cambiar de opinión. Si las clases ya empezaron porque lo pediste, solo pagas las que ya se dieron. En Colombia tienes 5 días hábiles con devolución completa, si las clases no han empezado." },
+        { p: "Si la ley de tu país te da más derechos que esto, se aplica la ley." },
         { h: "Lo que esperamos de todas las personas" },
         { list: [
           "Llega a tiempo y trata con respeto a la profesora y al grupo.",
@@ -176,7 +178,7 @@ const LEGAL = {
         { h: "Si eres menor de 18 años" },
         { p: "Tu madre, padre o tutor también debe firmar el acuerdo de inscripción." },
         { h: "Si no estamos de acuerdo" },
-        { p: "Escríbenos primero e intentaremos resolverlo juntos en un máximo de 30 días. Estos términos siguen las leyes de Colombia, pero conservas todos los derechos como consumidor que te da la ley de tu país." }
+        { p: "Escríbenos primero e intentaremos resolverlo juntos en un máximo de 30 días. Estos términos siguen las leyes de España, pero conservas todos los derechos como consumidor que te da la ley de tu país." }
       ]
     }
   },
