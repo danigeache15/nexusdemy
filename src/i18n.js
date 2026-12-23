@@ -75,9 +75,9 @@ const I18N = {
         { n: "Max. 5", l: "students in each group" }
       ],
       list: [
-        { code: "01", name: "Foundation", weeks: "Level 1 · 4 weeks", span: 4, color: "lime", desc: "You stop translating in your head. Daily-life and first-impression conversations, your introduction in English, and the confidence to speak without preparing everything first. “I can communicate who I am, what I know and what I can offer.”" },
-        { code: "02", name: "Professional", weeks: "Level 2 · 6 weeks", span: 6, color: "orange", desc: "You sound like a professional. Presentations, networking, your personal brand and a LinkedIn profile in English that opens doors. “I can confidently communicate my value and present myself as a professional.”" },
-        { code: "03", name: "Opportunity", weeks: "Level 3 · 6 weeks", span: 6, color: "navy", desc: "You go after the opportunity. Job interview simulations, professional introductions and your own action plan for the job, the trip or the international programme you want. “I know how to use what I have learned to pursue the opportunities I want.”" }
+        { code: "01", name: "Foundation", weeks: "Level 1 · 4 weeks", span: 4, color: "lime", desc: "You stop translating in your head. Daily-life and first-impression conversations, your introduction in English, and the confidence to speak without preparing everything first. “I can talk about who I am for 5 minutes without reading.”" },
+        { code: "02", name: "Professional", weeks: "Level 2 · 6 weeks", span: 6, color: "orange", desc: "You sound like a professional. Presentations, networking, your personal brand and a LinkedIn profile in English that opens doors. “I can present what I do and answer job interview questions in English.”" },
+        { code: "03", name: "Opportunity", weeks: "Level 3 · 6 weeks", span: 6, color: "navy", desc: "You go after the opportunity. Job interview simulations, professional introductions and your own action plan for the job, the trip or the international programme you want. “I can give a talk, lead a meeting and go after the opportunity I want.”" }
       ],
       tableHeads: ["Level", "Name", "Stage", "What you'll achieve"],
       cta: "Try it free",
