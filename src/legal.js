@@ -104,7 +104,7 @@ const LEGAL = {
         { list: [
           "You pay level by level. Levels 1 and 2 are one payment each, and Level 3 can be paid in two. Your enrolment agreement shows the amounts, in US dollars, and the dates.",
           "Classes start when we have received the payment due before the level and confirmed it in writing.",
-          "The second Level 3 payment is due in the third week of the level. If it's late, you can't continue in the classes until you pay it.",
+          "The second Level 3 payment is due in the third week of the level. If it's late, you can't continue in the classes until you pay it. After that, we agree with you how to catch up on the classes you missed.",
           "The student pays any bank, payment platform or currency exchange fees."
         ] },
         { h: "Missed classes" },
@@ -151,7 +151,7 @@ const LEGAL = {
         { list: [
           "Pagas nivel por nivel. Los niveles 1 y 2 se pagan en un solo pago cada uno y el Nivel 3 se puede pagar en dos. Tu acuerdo de inscripción indica los valores, en dólares estadounidenses, y las fechas.",
           "Las clases empiezan cuando recibimos el pago previsto antes del nivel y lo confirmamos por escrito.",
-          "El segundo pago del Nivel 3 se hace en la tercera semana del nivel. Si se retrasa, no puedes seguir en las clases hasta que lo pagues.",
+          "El segundo pago del Nivel 3 se hace en la tercera semana del nivel. Si se retrasa, no puedes seguir en las clases hasta que lo pagues. Después, acordamos contigo cómo ponerte al día con las clases que perdiste.",
           "Las comisiones del banco, de la plataforma de pago o del cambio de moneda corren por cuenta de la persona estudiante."
         ] },
         { h: "Clases perdidas" },
