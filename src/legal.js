@@ -5,6 +5,7 @@
 import BRAND from "./brand";
 
 const PHONE = "+57 319 207 0787";
+const EMAIL = "hello@nexusdemy.com";
 
 const LEGAL = {
   privacy: {
@@ -14,11 +15,11 @@ const LEGAL = {
       intro: "We collect very little: the testimonial you choose to send us and the messages you write to us. We don't sell your data and we don't use it for advertising.",
       body: [
         { h: "Who is responsible for your data" },
-        { p: `${BRAND.owner}, an independent teacher based in Spain who works under the name ${BRAND.name}. You can write to us on WhatsApp at ${PHONE} for any question about your data.` },
+        { p: `${BRAND.owner}, an independent teacher based in Spain who works under the name ${BRAND.name}. You can write to us at ${EMAIL} or on WhatsApp at ${PHONE} for any question about your data.` },
         { h: "What we collect and why" },
         { list: [
           "Testimonials: your name, how you know Daniela (if you tell us) and what you write. We use them to show your testimonial on this website. We do it because you gave your permission in the form.",
-          "WhatsApp messages: your phone number, your WhatsApp name and what you write. We use them to answer you, book your free class and organise your classes. We need them to give you the service you ask for.",
+          "WhatsApp messages and emails: your phone number or email address, your name and what you write. We use them to answer you, book your free class and organise your classes. We need them to give you the service you ask for.",
           "Student details: if you join the program, the details in your enrolment agreement, such as your name, ID number, contact details and payments. We use them to teach you, charge for the classes and meet our legal duties.",
           "Technical data: like every website, the services that make this one work receive your IP address and browser type. We rely on our legitimate interest in showing you the page and keeping it safe."
         ] },
@@ -39,7 +40,7 @@ const LEGAL = {
           "Payment and agreement records: for as long as the law requires."
         ] },
         { h: "Your rights" },
-        { p: `You can ask to see, correct or delete your data, receive a copy, limit or object to how we use it, ask for proof of the permission you gave, or take that permission back at any time. Write to us on WhatsApp at ${PHONE}. It's free. We answer within one month.` },
+        { p: `You can ask to see, correct or delete your data, receive a copy, limit or object to how we use it, ask for proof of the permission you gave, or take that permission back at any time. Write to us at ${EMAIL} or on WhatsApp at ${PHONE}. It's free. We answer within one month.` },
         { p: "If you're not happy with our answer, you can complain to the Spanish data protection authority, the Agencia Española de Protección de Datos (aepd.es), or to the one in your country." },
         { h: "If you're under 18" },
         { p: "Please ask your mother, father or guardian before you send us a testimonial or any personal details." },
@@ -52,11 +53,11 @@ const LEGAL = {
       intro: "Recogemos muy pocos datos: el testimonio que decides enviarnos y los mensajes que nos escribes. No vendemos tus datos ni los usamos para publicidad.",
       body: [
         { h: "Quién es responsable de tus datos" },
-        { p: `${BRAND.owner}, docente independiente con residencia en España, que trabaja con el nombre ${BRAND.name}. Para cualquier pregunta sobre tus datos puedes escribirnos por WhatsApp al ${PHONE}.` },
+        { p: `${BRAND.owner}, docente independiente con residencia en España, que trabaja con el nombre ${BRAND.name}. Para cualquier pregunta sobre tus datos puedes escribirnos a ${EMAIL} o por WhatsApp al ${PHONE}.` },
         { h: "Qué recogemos y para qué" },
         { list: [
           "Testimonios: tu nombre, de dónde conoces a Daniela (si nos lo cuentas) y lo que escribes. Los usamos para mostrar tu testimonio en esta página web. Lo hacemos porque diste tu autorización en el formulario.",
-          "Mensajes de WhatsApp: tu número de teléfono, tu nombre de WhatsApp y lo que escribes. Los usamos para responderte, reservar tu clase gratis y organizar tus clases. Los necesitamos para darte el servicio que pides.",
+          "Mensajes de WhatsApp y correos: tu número de teléfono o tu correo electrónico, tu nombre y lo que escribes. Los usamos para responderte, reservar tu clase gratis y organizar tus clases. Los necesitamos para darte el servicio que pides.",
           "Datos de estudiantes: si entras al programa, los datos de tu acuerdo de inscripción, como tu nombre, documento de identidad, contacto y pagos. Los usamos para darte las clases, cobrarlas y cumplir con la ley.",
           "Datos técnicos: como en cualquier página web, los servicios que hacen funcionar esta reciben tu dirección IP y tu tipo de navegador. Nos basamos en nuestro interés legítimo en mostrarte la página y mantenerla segura."
         ] },
@@ -77,7 +78,7 @@ const LEGAL = {
           "Registros de pagos y acuerdos: el tiempo que exija la ley."
         ] },
         { h: "Tus derechos" },
-        { p: `Puedes pedir ver, corregir o borrar tus datos, recibir una copia, limitar su uso u oponerte a él, pedir prueba de la autorización que diste o retirarla en cualquier momento. Escríbenos por WhatsApp al ${PHONE}. Es gratis. Respondemos en un máximo de un mes.` },
+        { p: `Puedes pedir ver, corregir o borrar tus datos, recibir una copia, limitar su uso u oponerte a él, pedir prueba de la autorización que diste o retirarla en cualquier momento. Escríbenos a ${EMAIL} o por WhatsApp al ${PHONE}. Es gratis. Respondemos en un máximo de un mes.` },
         { p: "Si no te convence nuestra respuesta, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es) o ante la autoridad de tu país." },
         { h: "Si eres menor de 18 años" },
         { p: "Pide permiso a tu madre, padre o tutor antes de enviarnos un testimonio o cualquier dato personal." },
@@ -94,7 +95,7 @@ const LEGAL = {
       intro: "The rules for using this website and joining the Speak Up Program, in plain words. Before your first paid level, you'll receive an enrolment agreement with your price and dates. If something there is different from this page, the agreement applies.",
       body: [
         { h: "Who we are" },
-        { p: `${BRAND.name} is the name under which ${BRAND.owner}, an independent teacher based in Spain, gives online English classes. It is not a company or a registered educational institution. You can contact us on WhatsApp at ${PHONE}.` },
+        { p: `${BRAND.name} is the name under which ${BRAND.owner}, an independent teacher based in Spain, gives online English classes. It is not a company or a registered educational institution. You can contact us at ${EMAIL} or on WhatsApp at ${PHONE}.` },
         { h: "The free class" },
         { p: "Your first class is free. You don't need a card, and you don't have to join afterwards." },
         { h: "The program" },
@@ -103,6 +104,7 @@ const LEGAL = {
         { list: [
           "You pay level by level. Levels 1 and 2 are one payment each, and Level 3 can be paid in two. Your enrolment agreement shows the amounts, in US dollars, and the dates.",
           "Classes start when we have received the payment due before the level and confirmed it in writing.",
+          "The second Level 3 payment is due in the third week of the level. If it's late, you can't continue in the classes until you pay it.",
           "The student pays any bank, payment platform or currency exchange fees."
         ] },
         { h: "Missed classes" },
@@ -140,7 +142,7 @@ const LEGAL = {
       intro: "Las reglas para usar esta página web y entrar al Speak Up Program, en palabras sencillas. Antes de tu primer nivel de pago recibirás un acuerdo de inscripción con tu precio y tus fechas. Si algo allí es diferente de esta página, vale lo que dice el acuerdo.",
       body: [
         { h: "Quiénes somos" },
-        { p: `${BRAND.name} es el nombre con el que ${BRAND.owner}, docente independiente con residencia en España, da clases de inglés en línea. No es una sociedad ni una institución educativa registrada. Puedes escribirnos por WhatsApp al ${PHONE}.` },
+        { p: `${BRAND.name} es el nombre con el que ${BRAND.owner}, docente independiente con residencia en España, da clases de inglés en línea. No es una sociedad ni una institución educativa registrada. Puedes escribirnos a ${EMAIL} o por WhatsApp al ${PHONE}.` },
         { h: "La clase gratis" },
         { p: "Tu primera clase es gratis. No necesitas tarjeta y no tienes que inscribirte después." },
         { h: "El programa" },
@@ -149,6 +151,7 @@ const LEGAL = {
         { list: [
           "Pagas nivel por nivel. Los niveles 1 y 2 se pagan en un solo pago cada uno y el Nivel 3 se puede pagar en dos. Tu acuerdo de inscripción indica los valores, en dólares estadounidenses, y las fechas.",
           "Las clases empiezan cuando recibimos el pago previsto antes del nivel y lo confirmamos por escrito.",
+          "El segundo pago del Nivel 3 se hace en la tercera semana del nivel. Si se retrasa, no puedes seguir en las clases hasta que lo pagues.",
           "Las comisiones del banco, de la plataforma de pago o del cambio de moneda corren por cuenta de la persona estudiante."
         ] },
         { h: "Clases perdidas" },
