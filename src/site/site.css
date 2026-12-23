@@ -188,14 +188,16 @@ html:has(.vb) { scroll-behavior: smooth; scroll-padding-top: 76px; }
 .vb-level-tag b { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
 .vb-level-num { font-style: italic; font-size: 48px; line-height: 1; color: var(--ct); }
 .vb-level h3 { font-size: 46px; line-height: 1; margin: 48px 0 16px; }
-.vb-level p { font-size: 15px; line-height: 1.6; color: var(--ink-700); margin: 0; }
 .vb-level blockquote {
-  margin: 26px 0 0; padding: 0 0 0 16px; border-left: 2px solid var(--c);
-  font-family: var(--font-serif); font-style: italic; font-size: 20px; line-height: 1.35; color: var(--ink);
+  margin: 8px 0 0; padding: 0 0 0 16px; border-left: 2px solid var(--c);
+  font-family: var(--font-serif); font-style: italic; font-size: 23px; line-height: 1.35; color: var(--ink);
 }
 .vb-level-cta { margin-top: auto; padding-top: 28px; color: var(--ink); font-weight: 700; font-size: 14px; text-decoration: none; display: inline-flex; gap: 8px; }
 .vb-level-cta i { font-style: normal; color: var(--ct); transition: transform .35s var(--ease); }
 .vb-level-cta:hover i { transform: translateX(4px); }
+
+.vb-levels-more { display: inline-block; margin-top: 36px; padding: 6px 0; color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+.vb-levels-more i { font-style: normal; }
 
 /* Academy (ink) */
 .vb-pillars { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--glass-line); }

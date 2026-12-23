@@ -213,6 +213,7 @@ function Method() {
   );
 }
 
+// Home: only the outcome of each level (the quote). What you do in each one is on /program.
 function Levels() {
   return (
     <section id="courses" className="vb-section vb-light">
@@ -223,7 +224,7 @@ function Levels() {
         </dl>
         <div className="vb-levels">
           {t.courses.list.map((l, i) => {
-            const [text, quote] = l.desc.split("“");
+            const quote = l.desc.split("“")[1];
             return (
               <article key={l.code} className="vb-level" data-reveal style={{ "--d": `${i * 0.12}s`, "--c": `var(--${l.color})`, "--ct": l.color === "lime" ? "var(--lime-700)" : `var(--${l.color})` }}>
                 <div className="vb-level-top">
@@ -231,13 +232,13 @@ function Levels() {
                   <span className="vb-level-num">{l.code}</span>
                 </div>
                 <h3>{l.name}</h3>
-                <p>{text.trim()}</p>
-                {quote && <blockquote>“{quote}</blockquote>}
+                <blockquote>“{quote}</blockquote>
                 <a {...BOOK} className="vb-level-cta">{t.courses.cta} <i>→</i></a>
               </article>
             );
           })}
         </div>
+        <a className="vb-levels-more" href="/program#levels">{t.courses.more} <i>→</i></a>
       </div>
     </section>
   );
@@ -369,7 +370,7 @@ function Program() {
           </dl>
         </div>
       </section>
-      <section className="vb-section vb-light">
+      <section id="levels" className="vb-section vb-light">
         <div className="vb-container">
           <Head title={g.pathTitle} />
           <ol className="vb-path" data-reveal>

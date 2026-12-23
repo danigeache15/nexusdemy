@@ -80,7 +80,8 @@ const I18N = {
         { code: "03", name: "Opportunity", weeks: "Level 3 · 6 weeks", span: 6, color: "navy", desc: "You go after the opportunity. Job interview simulations, professional introductions and your own action plan for the job, the trip or the international programme you want. “I know how to use what I have learned to pursue the opportunities I want.”" }
       ],
       tableHeads: ["Level", "Name", "Stage", "What you'll achieve"],
-      cta: "Try it free"
+      cta: "Try it free",
+      more: "See what you do in each level"
     },
     method: {
       eyebrow: "The learning method",
