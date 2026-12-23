@@ -80,7 +80,7 @@ export default function Testimonials({ t }) {
               <label>{t.relation}<input name="relation" maxLength={120} placeholder={t.relationHint} /></label>
               <label>{t.message}<textarea name="message" required minLength={20} maxLength={1200} placeholder={t.messageHint} /></label>
               <label className="vb-form-hp" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
-              <label className="vb-consent"><input type="checkbox" name="consent" required /><span>{t.consent}</span></label>
+              <label className="vb-consent"><input type="checkbox" name="consent" required /><span>{t.consent} <a href="/legal/privacy" target="_blank" rel="noopener">{t.privacy}</a></span></label>
               {(status === "error" || status === "short") && <p className="vb-form-error" role="alert">{t[status]}</p>}
               <button className="vb-btn ink" disabled={status === "sending"}>{status === "sending" ? t.sending : t.send} <i>→</i></button>
               <p className="vb-form-note">{t.note}</p>

@@ -289,8 +289,8 @@ html:has(.vb) { scroll-behavior: smooth; scroll-padding-top: 76px; }
 .vb-lesson { max-width: 720px; margin: 0 auto; padding: 0 20px; font-size: 18px; line-height: 1.7; color: var(--ink-700); }
 .vb-lesson h2 { margin: 56px 0 14px; font-family: var(--font-serif); font-weight: 400; font-size: 32px; line-height: 1.15; color: var(--ink); text-wrap: balance; }
 .vb-lesson p { margin: 0 0 18px; }
-.vb-lesson > ul:not(.vb-swaps), .vb-lesson > ol { margin: 0 0 22px; padding-left: 24px; }
-.vb-lesson > ul:not(.vb-swaps) li, .vb-lesson > ol li { margin-bottom: 10px; padding-left: 6px; }
+.vb-legal-es > ul, .vb-lesson > ul:not(.vb-swaps), .vb-lesson > ol { margin: 0 0 22px; padding-left: 24px; }
+.vb-legal-es > ul li, .vb-lesson > ul:not(.vb-swaps) li, .vb-lesson > ol li { margin-bottom: 10px; padding-left: 6px; }
 .vb-lesson > ol li::marker { font-weight: 700; color: var(--ink); }
 .vb-lesson .vb-lesson-intro { font-size: 22px; line-height: 1.55; color: var(--ink); }
 .vb-phrases { margin: 0 0 26px; border-top: 1px solid var(--rule); }
@@ -316,6 +316,14 @@ html:has(.vb) { scroll-behavior: smooth; scroll-padding-top: 76px; }
 .vb-lesson-cta h2 { margin-top: 0; font-size: 26px; }
 .vb-lesson-next.vb-section { padding: 90px 0 110px; }
 .vb-lesson-next h2 { margin: 0 0 22px; font-family: var(--font-serif); font-weight: 400; font-size: 32px; }
+
+/* Terms, privacy, cookies */
+.vb-lesson-head p a { color: var(--white); font-weight: 600; }
+.vb-legal.vb-section { padding: 70px 0 110px; }
+.vb-legal .vb-lesson h2 { margin-top: 44px; font-size: 26px; }
+.vb-legal-es { margin-top: 90px; padding-top: 60px; border-top: 1px solid var(--rule); }
+.vb-legal-es .vb-legal-title.vb-legal-title { margin-top: 0; font-size: 44px; }
+.vb-consent a { color: var(--ink); font-weight: 600; }
 
 /* Founder (paper) */
 .vb-founder { display: grid; grid-template-columns: .8fr 1.2fr; gap: 90px; align-items: center; }

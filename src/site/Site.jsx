@@ -550,7 +550,7 @@ function Footer() {
           <div className="vb-footer-cols">
             <div><h4>{f.navTitle}</h4><a href="/#courses">{t.nav.courses}</a><a href="/method">{t.nav.method}</a><a href="/#teachers">{t.nav.teachers}</a><a href="/#test">{t.nav.test}</a><a href="/faq">{t.nav.faq}</a></div>
             <div><h4>{f.companyTitle}</h4><a href="/#founder">{f.about}</a><a href="/#testimonials">{f.testimonials}</a><a href="/program">{f.careers}</a><a href={wa(t.cta.waAsk)} target="_blank" rel="noopener noreferrer">{f.contact}</a><a href="/resources">{f.press}</a></div>
-            <div><h4>{f.legalTitle}</h4><a href="#">{f.terms}</a><a href="#">{f.privacy}</a><a href="#">{f.cookies}</a></div>
+            <div><h4>{f.legalTitle}</h4><a href="/legal/terms">{f.terms}</a><a href="/legal/privacy">{f.privacy}</a><a href="/legal/cookies">{f.cookies}</a></div>
           </div>
         </div>
         <div className="vb-footer-bottom"><span>{f.copy}</span><span>{f.lang}</span></div>
@@ -588,6 +588,21 @@ export function FaqPage() {
 
 export function ResourcesPage({ posts }) {
   return <Page><Resources posts={posts} /></Page>;
+}
+
+// Terms, Privacy and Cookies: the text comes from src/legal.js, English first and then Spanish.
+export function LegalPage({ title, updated, children }) {
+  return (
+    <Page final={false}>
+      <section className="vb-section vb-night vb-page vb-lesson-head">
+        <div className="vb-container">
+          <h1 className="vb-h2">{title}</h1>
+          <p>Last updated: {updated} · <a href="#es" lang="es">Leer en español</a></p>
+        </div>
+      </section>
+      <article className="vb-section vb-light vb-legal"><div className="vb-lesson">{children}</div></article>
+    </Page>
+  );
 }
 
 export function LessonPage(props) {

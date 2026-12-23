@@ -208,6 +208,7 @@ const I18N = {
       message: "What was it like to learn with Daniela?",
       messageHint: "What did you find hard before? What changed? What would you tell someone who is thinking about it?",
       consent: "I agree that my name and my words can be published on this website.",
+      privacy: "How we use your data",
       send: "Send my testimonial",
       sending: "Sending…",
       note: "Daniela reads every testimonial before it appears here.",
