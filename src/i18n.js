@@ -76,8 +76,8 @@ const I18N = {
       ],
       list: [
         { code: "01", name: "Foundation", weeks: "Level 1 · 4 weeks", span: 4, color: "lime", desc: "You stop translating in your head. Daily-life and first-impression conversations, your introduction in English, and the confidence to speak without preparing everything first. “I can talk about who I am for 5 minutes without reading.”" },
-        { code: "02", name: "Professional", weeks: "Level 2 · 6 weeks", span: 6, color: "orange", desc: "You sound like a professional. Presentations, networking, your personal brand and a LinkedIn profile in English that opens doors. “I can present what I do and answer job interview questions in English.”" },
-        { code: "03", name: "Opportunity", weeks: "Level 3 · 6 weeks", span: 6, color: "navy", desc: "You go after the opportunity. Job interview simulations, professional introductions and your own action plan for the job, the trip or the international programme you want. “I can give a talk, lead a meeting and go after the opportunity I want.”" }
+        { code: "02", name: "Professional", weeks: "Level 2 · 6 weeks", span: 6, color: "orange", desc: "You sound like a professional. Presentations, networking, your personal brand, a practice job interview and a LinkedIn profile in English that opens doors. “I can present what I do and answer job interview questions in English.”" },
+        { code: "03", name: "Opportunity", weeks: "Level 3 · 6 weeks", span: 6, color: "navy", desc: "You go after the opportunity. A TED-style talk, leading a short meeting, job interview simulations, professional introductions and your own action plan for the job, the trip or the international programme you want. “I can give a talk, lead a meeting and go after the opportunity I want.”" }
       ],
       tableHeads: ["Level", "Name", "Stage", "What you'll achieve"],
       cta: "Try it free",
