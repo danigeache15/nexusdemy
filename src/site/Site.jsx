@@ -418,20 +418,13 @@ function Program() {
             ))}
           </div>
           <div className="vb-level3" data-reveal>
-            <h3>{g.level3.title}</h3>
-            <ul className="vb-feats">{g.level3.items.map((x) => <li key={x}>{x}</li>)}</ul>
-            <p>{g.level3.note}</p>
+            <h3 className="title">{g.level3.title}</h3>
+            <ul className="vb-simple">
+              {g.level3.list.map((x) => <li key={x.name} className={x.name === "Plus" ? "feature" : undefined}><h3>{x.name}</h3><p>{x.text}</p></li>)}
+            </ul>
+            <p className="vb-simple-note">{g.level3.note}</p>
           </div>
           <p className="vb-note" data-reveal>{p.guarantee}</p>
-        </div>
-      </section>
-      <section id="one-student" className="vb-section vb-light">
-        <div className="vb-container">
-          <Head title={g.solo.title} sub={g.solo.sub} center />
-          <div className="vb-solo" data-reveal>
-            <LevelPrices prices={g.solo.prices} />
-            <a href={wa(g.solo.wa)} target="_blank" rel="noopener noreferrer" className="vb-btn gold">{g.solo.cta} <i>→</i></a>
-          </div>
         </div>
       </section>
     </>

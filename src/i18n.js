@@ -157,19 +157,13 @@ const I18N = {
       packagesSub: "You pay level by level. The group classes are the same in all three packages. What changes is the individual support, listed here for Levels 1 and 2.",
       levelNames: ["Level 1", "Level 2", "Level 3"],
       level3: {
-        title: "Level 3 comes with more, in every package",
-        items: [
-          "Two individual sessions where your teacher evaluates you and gives you personal feedback",
-          "The recording of your final talk, with feedback"
+        title: "What you get in Level 3",
+        list: [
+          { name: "Essential", text: "Group classes, two individual sessions where your teacher evaluates you and gives you personal feedback, and the recording of your final talk with feedback." },
+          { name: "Plus", text: "Everything in Essential, one extra practice session, and a written review of your CV and LinkedIn." },
+          { name: "Premium", text: "Everything in Plus, a 45-minute mock interview for a real job you want, recorded and scored, and a follow-up session 30 days after the course." }
         ],
-        note: "You can pay Level 3 Essential in two payments of US$125. If you choose Plus or Premium for Level 3, we'll send you the exact extra support in writing before you pay."
-      },
-      solo: {
-        title: "Prefer classes just for you?",
-        sub: "The one-student course is the same program with only you and your teacher. You do every activity and conversation together: 4 classes of 45 minutes a week.",
-        prices: [179, 249, 319],
-        cta: "Ask about the one-student course",
-        wa: "Hi! I'm interested in the one-student course. Can I book my free class first?"
+        note: "You can pay Level 3 Essential in two payments of US$125."
       }
     },
     faq: {
