@@ -9,13 +9,13 @@ const EMAIL = "hello@nexusdemy.com";
 
 const LEGAL = {
   privacy: {
-    updated: { en: "23 December 2026", es: "23 de diciembre de 2026" },
+    updated: { en: "24 December 2026", es: "24 de diciembre de 2026" },
     en: {
       title: "Privacy",
       intro: "We collect very little: the testimonial you choose to send us and the messages you write to us. We don't sell your data and we don't use it for advertising.",
       body: [
         { h: "Who is responsible for your data" },
-        { p: `${BRAND.owner}, an independent teacher based in Spain who works under the name ${BRAND.name}. You can write to us at ${EMAIL} or on WhatsApp at ${PHONE} for any question about your data.` },
+        { p: `${BRAND.owner}, an independent teacher resident in Colombia who works under the name ${BRAND.name}. You can write to us at ${EMAIL} or on WhatsApp at ${PHONE} for any question about your data.` },
         { h: "What we collect and why" },
         { list: [
           "Testimonials: your name, how you know Daniela (if you tell us) and what you write. We use them to show your testimonial on this website. We do it because you gave your permission in the form.",
@@ -40,8 +40,8 @@ const LEGAL = {
           "Payment and agreement records: for as long as the law requires."
         ] },
         { h: "Your rights" },
-        { p: `You can ask to see, correct or delete your data, receive a copy, limit or object to how we use it, ask for proof of the permission you gave, or take that permission back at any time. Write to us at ${EMAIL} or on WhatsApp at ${PHONE}. It's free. We answer within one month.` },
-        { p: "If you're not happy with our answer, you can complain to the Spanish data protection authority, the Agencia Española de Protección de Datos (aepd.es), or to the one in your country." },
+        { p: `You can ask to see, correct or delete your data, receive a copy, limit or object to how we use it, ask for proof of the permission you gave, or take that permission back at any time. Write to us at ${EMAIL} or on WhatsApp at ${PHONE}. It's free. We answer questions about your data within 10 working days, and requests to correct or delete it within 15 working days.` },
+        { p: "If you're not happy with our answer, you can complain to the Colombian data protection authority, the Superintendencia de Industria y Comercio (sic.gov.co), or to the one in your country." },
         { h: "If you're under 18" },
         { p: "Please ask your mother, father or guardian before you send us a testimonial or any personal details." },
         { h: "Changes" },
@@ -53,7 +53,7 @@ const LEGAL = {
       intro: "Recogemos muy pocos datos: el testimonio que decides enviarnos y los mensajes que nos escribes. No vendemos tus datos ni los usamos para publicidad.",
       body: [
         { h: "Quién es responsable de tus datos" },
-        { p: `${BRAND.owner}, docente independiente con residencia en España, que trabaja con el nombre ${BRAND.name}. Para cualquier pregunta sobre tus datos puedes escribirnos a ${EMAIL} o por WhatsApp al ${PHONE}.` },
+        { p: `${BRAND.owner}, docente independiente con residencia en Colombia, que trabaja con el nombre ${BRAND.name}. Para cualquier pregunta sobre tus datos puedes escribirnos a ${EMAIL} o por WhatsApp al ${PHONE}.` },
         { h: "Qué recogemos y para qué" },
         { list: [
           "Testimonios: tu nombre, de dónde conoces a Daniela (si nos lo cuentas) y lo que escribes. Los usamos para mostrar tu testimonio en esta página web. Lo hacemos porque diste tu autorización en el formulario.",
@@ -78,8 +78,8 @@ const LEGAL = {
           "Registros de pagos y acuerdos: el tiempo que exija la ley."
         ] },
         { h: "Tus derechos" },
-        { p: `Puedes pedir ver, corregir o borrar tus datos, recibir una copia, limitar su uso u oponerte a él, pedir prueba de la autorización que diste o retirarla en cualquier momento. Escríbenos a ${EMAIL} o por WhatsApp al ${PHONE}. Es gratis. Respondemos en un máximo de un mes.` },
-        { p: "Si no te convence nuestra respuesta, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es) o ante la autoridad de tu país." },
+        { p: `Puedes pedir ver, corregir o borrar tus datos, recibir una copia, limitar su uso u oponerte a él, pedir prueba de la autorización que diste o retirarla en cualquier momento. Escríbenos a ${EMAIL} o por WhatsApp al ${PHONE}. Es gratis. Respondemos las consultas sobre tus datos en un máximo de 10 días hábiles, y las solicitudes para corregirlos o borrarlos en un máximo de 15 días hábiles.` },
+        { p: "Si no te convence nuestra respuesta, puedes reclamar ante la Superintendencia de Industria y Comercio de Colombia (sic.gov.co) o ante la autoridad de tu país." },
         { h: "Si eres menor de 18 años" },
         { p: "Pide permiso a tu madre, padre o tutor antes de enviarnos un testimonio o cualquier dato personal." },
         { h: "Cambios" },
@@ -89,13 +89,13 @@ const LEGAL = {
   },
 
   terms: {
-    updated: { en: "23 December 2026", es: "23 de diciembre de 2026" },
+    updated: { en: "24 December 2026", es: "24 de diciembre de 2026" },
     en: {
       title: "Terms",
       intro: "The rules for using this website and joining the Speak Up Program, in plain words. Before your first paid level, you'll receive an enrolment agreement with your price and dates. If something there is different from this page, the agreement applies.",
       body: [
         { h: "Who we are" },
-        { p: `${BRAND.name} is the name under which ${BRAND.owner}, an independent teacher based in Spain, gives online English classes. It is not a company or a registered educational institution. You can contact us at ${EMAIL} or on WhatsApp at ${PHONE}.` },
+        { p: `${BRAND.name} is the name under which ${BRAND.owner}, an independent teacher resident in Colombia, gives online English classes. It is not a company or a registered educational institution. You can contact us at ${EMAIL} or on WhatsApp at ${PHONE}.` },
         { h: "The free class" },
         { p: "Your first class is free. You don't need a card, and you don't have to join afterwards." },
         { h: "The program" },
@@ -134,7 +134,7 @@ const LEGAL = {
         { h: "If you're under 18" },
         { p: "Your mother, father or guardian must also sign the enrolment agreement." },
         { h: "If we disagree" },
-        { p: "Write to us first, and we'll try to solve it together within 30 days. These terms follow the laws of Spain, but you keep all the consumer rights that the law of your country gives you." }
+        { p: "Write to us first, and we'll try to solve it together within 30 days. These terms follow the laws of Colombia, but you keep all the consumer rights that the law of your country gives you." }
       ]
     },
     es: {
@@ -142,7 +142,7 @@ const LEGAL = {
       intro: "Las reglas para usar esta página web y entrar al Speak Up Program, en palabras sencillas. Antes de tu primer nivel de pago recibirás un acuerdo de inscripción con tu precio y tus fechas. Si algo allí es diferente de esta página, vale lo que dice el acuerdo.",
       body: [
         { h: "Quiénes somos" },
-        { p: `${BRAND.name} es el nombre con el que ${BRAND.owner}, docente independiente con residencia en España, da clases de inglés en línea. No es una sociedad ni una institución educativa registrada. Puedes escribirnos a ${EMAIL} o por WhatsApp al ${PHONE}.` },
+        { p: `${BRAND.name} es el nombre con el que ${BRAND.owner}, docente independiente con residencia en Colombia, da clases de inglés en línea. No es una sociedad ni una institución educativa registrada. Puedes escribirnos a ${EMAIL} o por WhatsApp al ${PHONE}.` },
         { h: "La clase gratis" },
         { p: "Tu primera clase es gratis. No necesitas tarjeta y no tienes que inscribirte después." },
         { h: "El programa" },
@@ -181,7 +181,7 @@ const LEGAL = {
         { h: "Si eres menor de 18 años" },
         { p: "Tu madre, padre o tutor también debe firmar el acuerdo de inscripción." },
         { h: "Si no estamos de acuerdo" },
-        { p: "Escríbenos primero e intentaremos resolverlo juntos en un máximo de 30 días. Estos términos siguen las leyes de España, pero conservas todos los derechos como consumidor que te da la ley de tu país." }
+        { p: "Escríbenos primero e intentaremos resolverlo juntos en un máximo de 30 días. Estos términos siguen las leyes de Colombia, pero conservas todos los derechos como consumidor que te da la ley de tu país." }
       ]
     }
   },
