@@ -123,17 +123,17 @@ const I18N = {
     pricing: {
       title: "The Speak Up Program.",
       sub: "Live classes, five students at most, real conversations. Choose how much personal support you want.",
-      level: "Prices for the Foundation level",
+      level: "Prices for Level 1. You pay level by level, and every price is on the program page.",
       cta: "Book my free class",
       more: "See everything that's included",
       unit: "/ level",
       popular: "Most popular",
       packages: [
-        { name: "Essential", price: 89, short: "Live group classes with feedback.",
-          features: ["3 hours of live group classes per week: 4 classes of 45 minutes", "Maximum 5 students per group", "Group feedback"], without: ["No individual sessions"] },
-        { name: "Plus", price: 129, highlight: true, short: "Group classes, plus one individual session and your own improvement plan.",
+        { name: "Essential", price: 89, prices: [89, 125, 250], short: "Live group classes with feedback.",
+          features: ["3 hours of live group classes per week: 4 classes of 45 minutes", "Maximum 5 students per group", "Group feedback"], without: ["No individual sessions in Levels 1 and 2"] },
+        { name: "Plus", price: 129, prices: [129, 165, 290], highlight: true, short: "Group classes, plus one individual session and your own improvement plan.",
           features: ["3 hours of live group classes per week: 4 classes of 45 minutes", "Maximum 5 students per group", "1 individual 30-minute session at the beginning of the level", "Professional profile review", "Personal improvement plan"] },
-        { name: "Premium", price: 179, short: "Group classes, plus two individual sessions and interview practice.",
+        { name: "Premium", price: 179, prices: [179, 215, 340], short: "Group classes, plus two individual sessions and interview practice.",
           features: ["3 hours of live group classes per week: 4 classes of 45 minutes", "Maximum 5 students per group", "2 individual 30-minute sessions: one at the beginning and one at the end of the level", "Individual interview practice", "Additional personalized feedback"] }
       ],
       packageCta: "Start with a free class",
@@ -154,7 +154,23 @@ const I18N = {
         "Your action plan for the opportunity you want"
       ],
       packagesTitle: "Choose your package",
-      packagesSub: "Prices are for the Foundation level. The group classes are the same in all three. What changes is the individual support."
+      packagesSub: "You pay level by level. The group classes are the same in all three packages. What changes is the individual support, listed here for Levels 1 and 2.",
+      levelNames: ["Level 1", "Level 2", "Level 3"],
+      level3: {
+        title: "Level 3 comes with more, in every package",
+        items: [
+          "Two individual sessions where your teacher evaluates you and gives you personal feedback",
+          "The recording of your final talk, with feedback"
+        ],
+        note: "You can pay Level 3 Essential in two payments of US$125. If you choose Plus or Premium for Level 3, we'll send you the exact extra support in writing before you pay."
+      },
+      solo: {
+        title: "Prefer classes just for you?",
+        sub: "The one-student course is the same program with only you and your teacher. You do every activity and conversation together: 4 classes of 45 minutes a week.",
+        prices: [179, 249, 319],
+        cta: "Ask about the one-student course",
+        wa: "Hi! I'm interested in the one-student course. Can I book my free class first?"
+      }
     },
     faq: {
       eyebrow: "Before you start",

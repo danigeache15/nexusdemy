@@ -410,6 +410,17 @@ html:has(.vb) { scroll-behavior: smooth; scroll-padding-top: 76px; }
 .vb-plan.feature .vb-feats { color: var(--ink); }
 .vb-plan.feature .vb-feats li::before { color: var(--ink); }
 .vb-packages .vb-btn { margin-top: auto; }
+.vb-level-prices { margin: 6px 0 24px; }
+.vb-level-prices div { display: flex; align-items: baseline; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--glass-line); }
+.vb-level-prices dt { font-size: 15px; }
+.vb-level-prices dd { margin: 0; font-family: var(--font-serif); font-size: 32px; line-height: 1; }
+.vb-plan.feature .vb-level-prices div { border-color: rgba(2, 48, 71, .18); }
+.vb-level3 { max-width: 760px; margin: 44px auto 0; }
+.vb-level3 h3 { margin: 0 0 18px; font-size: 20px; font-weight: 700; }
+.vb-level3 .vb-feats { margin-bottom: 18px; }
+.vb-level3 p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--navy-100); }
+.vb-solo { max-width: 420px; margin: 0 auto; text-align: center; }
+.vb-solo .vb-level-prices div { border-color: var(--rule); }
 .vb-popular { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); padding: 6px 14px; border-radius: 999px; background: var(--ink); color: var(--lime); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
 .vb-plans.two { grid-template-columns: repeat(2, 1fr); max-width: 820px; margin: 0 auto; }
 .vb-faq .vb-pillars .name { font-size: clamp(22px, 2.4vw, 32px); line-height: 1.2; }

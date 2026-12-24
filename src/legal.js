@@ -89,7 +89,7 @@ const LEGAL = {
   },
 
   terms: {
-    updated: { en: "23 December 2026", es: "23 de diciembre de 2026" },
+    updated: { en: "24 December 2026", es: "24 de diciembre de 2026" },
     en: {
       title: "Terms",
       intro: "The rules for using this website and joining the Speak Up Program, in plain words. Before your first paid level, you'll receive an enrolment agreement with your price and dates. If something there is different from this page, the agreement applies.",
@@ -99,7 +99,7 @@ const LEGAL = {
         { h: "The free class" },
         { p: "Your first class is free. You don't need a card, and you don't have to join afterwards." },
         { h: "The program" },
-        { p: "The Speak Up Program has three levels that are taken in order. Classes are live, online and in groups of 5 students at most. The Program page describes the content, the length and the packages." },
+        { p: "The Speak Up Program has three levels that are taken in order. Classes are live and online, in groups of 5 students at most or, in the one-student course, with only you and your teacher. The Program page describes the content, the length and the packages." },
         { h: "Payment" },
         { list: [
           "You pay level by level. Levels 1 and 2 are one payment each, and Level 3 can be paid in two. Your enrolment agreement shows the amounts, in US dollars, and the dates.",
@@ -146,7 +146,7 @@ const LEGAL = {
         { h: "La clase gratis" },
         { p: "Tu primera clase es gratis. No necesitas tarjeta y no tienes que inscribirte después." },
         { h: "El programa" },
-        { p: "El Speak Up Program tiene tres niveles que se cursan en orden. Las clases son en vivo, en línea y en grupos de máximo 5 estudiantes. La página del programa describe el contenido, la duración y los paquetes." },
+        { p: "El Speak Up Program tiene tres niveles que se cursan en orden. Las clases son en vivo y en línea, en grupos de máximo 5 estudiantes o, en el curso individual, solo contigo y tu docente. La página del programa describe el contenido, la duración y los paquetes." },
         { h: "Pagos" },
         { list: [
           "Pagas nivel por nivel. Los niveles 1 y 2 se pagan en un solo pago cada uno y el Nivel 3 se puede pagar en dos. Tu acuerdo de inscripción indica los valores, en dólares estadounidenses, y las fechas.",

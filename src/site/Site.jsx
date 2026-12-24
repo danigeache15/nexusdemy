@@ -355,6 +355,16 @@ function Programs() {
   );
 }
 
+function LevelPrices({ prices }) {
+  return (
+    <dl className="vb-level-prices">
+      {prices.map((n, i) => (
+        <div key={i}><dt>{t.program.levelNames[i]}</dt><dd>US${n}</dd></div>
+      ))}
+    </dl>
+  );
+}
+
 function Program() {
   const g = t.program;
   const p = t.pricing;
@@ -397,7 +407,7 @@ function Program() {
               <article key={pk.name} className={`vb-plan${pk.highlight ? " feature" : ""}`} data-reveal style={{ "--d": `${i * 0.1}s` }}>
                 {pk.highlight && <span className="vb-popular">{p.popular}</span>}
                 <h3>{pk.name}</h3>
-                <div className="price"><small>US$</small><strong>{pk.price}</strong><span>{p.unit}</span></div>
+                <LevelPrices prices={pk.prices} />
                 <ul className="vb-feats">
                   {pk.features.map((f) => <li key={f}>{f}</li>)}
                   {(pk.without || []).map((f) => <li key={f} className="no">{f}</li>)}
@@ -407,7 +417,21 @@ function Program() {
               </article>
             ))}
           </div>
+          <div className="vb-level3" data-reveal>
+            <h3>{g.level3.title}</h3>
+            <ul className="vb-feats">{g.level3.items.map((x) => <li key={x}>{x}</li>)}</ul>
+            <p>{g.level3.note}</p>
+          </div>
           <p className="vb-note" data-reveal>{p.guarantee}</p>
+        </div>
+      </section>
+      <section id="one-student" className="vb-section vb-light">
+        <div className="vb-container">
+          <Head title={g.solo.title} sub={g.solo.sub} center />
+          <div className="vb-solo" data-reveal>
+            <LevelPrices prices={g.solo.prices} />
+            <a href={wa(g.solo.wa)} target="_blank" rel="noopener noreferrer" className="vb-btn gold">{g.solo.cta} <i>→</i></a>
+          </div>
         </div>
       </section>
     </>
