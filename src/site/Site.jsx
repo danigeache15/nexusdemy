@@ -15,7 +15,7 @@ import Testimonials from "./Testimonials";
 const t = { ...I18N.en, lang: "en" };
 const pad = (n) => String(n).padStart(2, "0");
 // WhatsApp links open with the message already written, so booking is one tap.
-const wa = (msg) => `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(msg)}`;
+export const wa = (msg) => `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(msg)}`;
 const BOOK = { href: wa(I18N.en.cta.waBook), target: "_blank", rel: "noopener noreferrer" };
 
 // Reveals [data-reveal] (this page) and .reveal (shared sections) on first sight.
@@ -65,10 +65,12 @@ function Nav() {
     <nav className={`vb-nav${solid || open || !home ? " solid" : ""}`}>
       <a href="/" aria-label={BRAND.name}><LogoFull size={34} mono /></a>
       <div className="vb-links">{links.map(([href, l]) => <a key={href} href={href} className={(href === path || (href !== "/" && path?.startsWith(`${href}/`))) ? "is-current" : undefined}>{l}</a>)}</div>
+      <a href="/students" className={`vb-student-link${path === "/students" ? " is-current" : ""}`}>{t.nav.students}</a>
       <a {...BOOK} className="vb-btn gold small">{t.nav.cta} <i>→</i></a>
       <button className="vb-burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="vb-menu" onClick={() => setOpen(!open)}><i /><i /></button>
       <div id="vb-menu" className="vb-menu" hidden={!open}>
         {links.map(([href, l]) => <a key={href} href={href} className={href === path ? "is-current" : undefined} onClick={() => setOpen(false)}>{l}</a>)}
+        <a href="/students" className={path === "/students" ? "is-current" : undefined} onClick={() => setOpen(false)}>{t.nav.students}</a>
       </div>
     </nav>
   );
@@ -578,7 +580,8 @@ function Footer() {
 
 // Shared frame for every page: nav, page content, final call to action, footer, mobile bar.
 // Lessons skip the final call to action, because they end with their own.
-function Page({ children, final = true }) {
+// The student area also skips the mobile bar, which offers the free class.
+export function Page({ children, final = true, book = true }) {
   useReveal();
   return (
     <main className="vb">
@@ -586,7 +589,7 @@ function Page({ children, final = true }) {
       {children}
       {final && <FinalCTA />}
       <Footer />
-      <StickyBook />
+      {book && <StickyBook />}
     </main>
   );
 }

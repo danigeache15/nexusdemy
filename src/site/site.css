@@ -542,3 +542,31 @@ html:has(.vb) { scroll-behavior: smooth; scroll-padding-top: 76px; }
   .vb-stars, .vb-marquee-track, .vb-session-top .live b, .vb-msg.typing i { animation: none; }
   html:has(.vb) { scroll-behavior: auto; }
 }
+
+/* Student area */
+.vb-nav > .vb-links { margin: 0 auto; }
+.vb-nav > .vb-student-link { color: rgba(255, 255, 255, .8); text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.vb-nav > .vb-student-link:hover, .vb-nav > .vb-student-link.is-current { color: var(--lime); }
+.vb-section.vb-students { padding: 70px 0 110px; min-height: 60vh; }
+.vb-students .vb-container > p { font-size: 18px; }
+.vb-students-in { display: grid; gap: 28px; max-width: 520px; margin: 0 auto; }
+.vb-students .vb-form { max-width: 520px; margin: 0 auto; width: 100%; }
+.vb-students h2 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 32px; line-height: 1.1; }
+.vb-students .vb-form p { margin: 0; }
+.vb-students .vb-form .vb-btn { justify-self: start; }
+.vb-students-test { border-style: dashed; }
+.vb-link { justify-self: start; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.vb-students .vb-form a { color: inherit; font-weight: 600; }
+.vb-students-level + .vb-students-level { margin-top: 80px; }
+.vb-students-level > p { margin: 20px 0 0; }
+.vb-students-week { margin-top: 36px; }
+.vb-students-week h3 { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: var(--ink-500); }
+.vb-students-week ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.vb-students-week li { border-bottom: 1px solid var(--rule); }
+.vb-students-week li > a, .vb-students-week li > button { display: grid; grid-template-columns: 1fr auto 24px; align-items: center; gap: 20px; width: 100%; padding: 20px 6px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.vb-students-week li > :is(a, button):hover { background: var(--paper); }
+.vb-students :is(a, button):focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.vb-students-week .title { font-size: 19px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.vb-students-week .title small { display: block; margin-top: 4px; font-size: 15px; font-weight: 400; color: var(--ink-500); }
+.vb-students-week .read { font-size: 13px; color: var(--ink-500); }
+@media (max-width: 1080px) { .vb-nav > .vb-student-link { display: none; } }

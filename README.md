@@ -2,7 +2,7 @@
 
 Landing page for Nexusdemy, the English and professional communication academy founded by Daniela Gómez Hernández.
 
-Built with Next.js 14 (App Router) and React 18.
+Built with Next.js 16 (App Router) and React 19.
 
 ## Run locally
 
@@ -30,3 +30,14 @@ npm start
 - `src/app/globals.css` — color palette and design tokens.
 - `src/site/` — the page (`Site.jsx`) and its styles (`site.css`).
 - `src/sections/World.jsx` and `src/components/skylines.js` — the world panorama and its city silhouettes.
+
+## Student area (`/students`)
+
+Students sign in with a code sent to their email and see the materials of their open levels. Everything is managed in the Supabase dashboard:
+
+- **Add a student:** Authentication > Users > Add user (tick "Auto Confirm User"), then add a row to `student_access` with the same email in lowercase and the level (1, 2 or 3).
+- **Close or open a level:** change `active` on the student's row in `student_access`.
+- **Add a link:** add a row to `materials` with the level, week, title and `url`. Set `published` to true to show it.
+- **Add a file:** upload it in Storage > `materials`, then add a row to `materials` with its path in `file_path` instead of `url`.
+
+This repository is public, so never put class materials in it. The access rules are in `supabase/migrations`, and `src/site/Students.jsx` is the page.

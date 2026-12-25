@@ -9,10 +9,10 @@ const EMAIL = "hello@nexusdemy.com";
 
 const LEGAL = {
   privacy: {
-    updated: { en: "24 December 2026", es: "24 de diciembre de 2026" },
+    updated: { en: "25 December 2026", es: "25 de diciembre de 2026" },
     en: {
       title: "Privacy",
-      intro: "We collect very little: the testimonial you choose to send us and the messages you write to us. We don't sell your data and we don't use it for advertising.",
+      intro: "We collect very little: the testimonial you choose to send us, the messages you write to us and, if you're a student, what we need for your classes and your student account. We don't sell your data and we don't use it for advertising.",
       body: [
         { h: "Who is responsible for your data" },
         { p: `${BRAND.owner}, an independent teacher resident in Colombia who works under the name ${BRAND.name}. You can write to us at ${EMAIL} or on WhatsApp at ${PHONE} for any question about your data.` },
@@ -21,14 +21,16 @@ const LEGAL = {
           "Testimonials: your name, how you know Daniela (if you tell us) and what you write. We use them to show your testimonial on this website. We do it because you gave your permission in the form.",
           "WhatsApp messages and emails: your phone number or email address, your name and what you write. We use them to answer you, book your free class and organise your classes. We need them to give you the service you ask for.",
           "Student details: if you join the program, the details in your enrolment agreement, such as your name, ID number, contact details and payments. We use them to teach you, charge for the classes and meet our legal duties.",
+          "Student account: your email address, your name, your level and when you sign in. We use them to let you into the student area and show you the materials for your level. We need them to give you the service you ask for.",
           "Technical data: like every website, the services that make this one work receive your IP address and browser type. We rely on our legitimate interest in showing you the page and keeping it safe."
         ] },
         { p: "The level test runs only on your device. We don't receive your answers or your result." },
         { h: "Who else can see it" },
         { p: "Published testimonials are public, so anyone can read them. We also use these services, which may keep data outside your country, including in the United States:" },
         { list: [
-          "Supabase, which stores the testimonials on servers in the United States, under the standard contractual clauses approved by the European Commission.",
+          "Supabase, which stores the testimonials, the student accounts and the class materials on servers in the United States, under the standard contractual clauses approved by the European Commission.",
           "Vercel, which hosts this website and takes part in the EU–US Data Privacy Framework.",
+          "Resend, which sends the emails with the code to enter the student area.",
           "Google Fonts, which sends the letters you see on the page.",
           "WhatsApp, only if you press a WhatsApp button."
         ] },
@@ -37,6 +39,7 @@ const LEGAL = {
         { list: [
           "Testimonials: while they are on the website or waiting to be read. We delete yours when you ask.",
           "Messages: while we are talking about classes or you are a student. We delete them when you ask, unless the law requires us to keep something.",
+          "Student account: while you are a student. We delete it when you ask.",
           "Payment and agreement records: for as long as the law requires."
         ] },
         { h: "Your rights" },
@@ -50,7 +53,7 @@ const LEGAL = {
     },
     es: {
       title: "Privacidad",
-      intro: "Recogemos muy pocos datos: el testimonio que decides enviarnos y los mensajes que nos escribes. No vendemos tus datos ni los usamos para publicidad.",
+      intro: "Recogemos muy pocos datos: el testimonio que decides enviarnos, los mensajes que nos escribes y, si eres estudiante, lo necesario para tus clases y tu cuenta de estudiante. No vendemos tus datos ni los usamos para publicidad.",
       body: [
         { h: "Quién es responsable de tus datos" },
         { p: `${BRAND.owner}, docente independiente con residencia en Colombia, que trabaja con el nombre ${BRAND.name}. Para cualquier pregunta sobre tus datos puedes escribirnos a ${EMAIL} o por WhatsApp al ${PHONE}.` },
@@ -59,14 +62,16 @@ const LEGAL = {
           "Testimonios: tu nombre, de dónde conoces a Daniela (si nos lo cuentas) y lo que escribes. Los usamos para mostrar tu testimonio en esta página web. Lo hacemos porque diste tu autorización en el formulario.",
           "Mensajes de WhatsApp y correos: tu número de teléfono o tu correo electrónico, tu nombre y lo que escribes. Los usamos para responderte, reservar tu clase gratis y organizar tus clases. Los necesitamos para darte el servicio que pides.",
           "Datos de estudiantes: si entras al programa, los datos de tu acuerdo de inscripción, como tu nombre, documento de identidad, contacto y pagos. Los usamos para darte las clases, cobrarlas y cumplir con la ley.",
+          "Cuenta de estudiante: tu correo electrónico, tu nombre, tu nivel y cuándo entras. Los usamos para darte acceso al área de estudiantes y mostrarte los materiales de tu nivel. Los necesitamos para darte el servicio que pides.",
           "Datos técnicos: como en cualquier página web, los servicios que hacen funcionar esta reciben tu dirección IP y tu tipo de navegador. Nos basamos en nuestro interés legítimo en mostrarte la página y mantenerla segura."
         ] },
         { p: "El test de nivel funciona solo en tu dispositivo. No recibimos tus respuestas ni tu resultado." },
         { h: "Quién más puede verlos" },
         { p: "Los testimonios publicados son públicos, así que cualquier persona puede leerlos. También usamos estos servicios, que pueden guardar datos fuera de tu país, incluso en Estados Unidos:" },
         { list: [
-          "Supabase, que guarda los testimonios en servidores de Estados Unidos, con las cláusulas contractuales tipo aprobadas por la Comisión Europea.",
+          "Supabase, que guarda los testimonios, las cuentas de estudiantes y los materiales de clase en servidores de Estados Unidos, con las cláusulas contractuales tipo aprobadas por la Comisión Europea.",
           "Vercel, que aloja esta página web y participa en el Marco de Privacidad de Datos UE-EE. UU.",
+          "Resend, que envía los correos con el código para entrar al área de estudiantes.",
           "Google Fonts, que envía las letras que ves en la página.",
           "WhatsApp, solo si pulsas un botón de WhatsApp."
         ] },
@@ -75,6 +80,7 @@ const LEGAL = {
         { list: [
           "Testimonios: mientras estén en la página o pendientes de lectura. Borramos el tuyo cuando lo pidas.",
           "Mensajes: mientras hablamos sobre las clases o eres estudiante. Los borramos cuando lo pidas, salvo que la ley nos obligue a conservar algo.",
+          "Cuenta de estudiante: mientras seas estudiante. La borramos cuando lo pidas.",
           "Registros de pagos y acuerdos: el tiempo que exija la ley."
         ] },
         { h: "Tus derechos" },
@@ -187,13 +193,15 @@ const LEGAL = {
   },
 
   cookies: {
-    updated: { en: "23 December 2026", es: "23 de diciembre de 2026" },
+    updated: { en: "25 December 2026", es: "25 de diciembre de 2026" },
     en: {
       title: "Cookies",
       intro: "This website doesn't use cookies. That's why you don't see a cookie banner.",
       body: [
         { h: "What that means" },
         { p: "Cookies are small files that a website saves on your device. We don't save any, and we don't use visitor tracking or advertising tools." },
+        { h: "If you're a student" },
+        { p: "When you sign in to the student area, your browser saves a small record in its local storage, so you don't have to sign in every time. It isn't a cookie, we use it only for this, and it's deleted when you sign out." },
         { h: "Other services" },
         { p: "The page loads its letters from Google Fonts and its testimonials from Supabase. They receive your IP address to send you the content, but they don't save cookies on your device when you visit us." },
         { p: "If you press a WhatsApp button, you leave this website, and WhatsApp's own rules apply there." },
@@ -207,6 +215,8 @@ const LEGAL = {
       body: [
         { h: "Qué significa" },
         { p: "Las cookies son archivos pequeños que una página web guarda en tu dispositivo. Nosotros no guardamos ninguna, y no usamos herramientas de seguimiento ni de publicidad." },
+        { h: "Si eres estudiante" },
+        { p: "Cuando entras al área de estudiantes, tu navegador guarda un pequeño registro en su almacenamiento local para que no tengas que identificarte cada vez. No es una cookie, lo usamos solo para esto y se borra cuando cierras sesión." },
         { h: "Otros servicios" },
         { p: "La página carga las letras desde Google Fonts y los testimonios desde Supabase. Estos servicios reciben tu dirección IP para enviarte el contenido, pero no guardan cookies en tu dispositivo cuando nos visitas." },
         { p: "Si pulsas un botón de WhatsApp, sales de esta página web y allí se aplican las reglas de WhatsApp." },
