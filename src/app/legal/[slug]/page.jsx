@@ -6,8 +6,8 @@ import LEGAL from "../../../legal";
 export const dynamicParams = false;
 export const generateStaticParams = () => Object.keys(LEGAL).map((slug) => ({ slug }));
 
-export function generateMetadata({ params }) {
-  const { en } = LEGAL[params.slug];
+export async function generateMetadata({ params }) {
+  const { en } = LEGAL[(await params).slug];
   return { title: `${en.title} — ${BRAND.name}`, description: en.intro };
 }
 
@@ -22,8 +22,8 @@ function Text({ doc }) {
   );
 }
 
-export default function Page({ params }) {
-  const { en, es, updated } = LEGAL[params.slug];
+export default async function Page({ params }) {
+  const { en, es, updated } = LEGAL[(await params).slug];
   return (
     <LegalPage title={en.title} updated={updated.en}>
       <Text doc={en} />

@@ -8,8 +8,8 @@ export const generateStaticParams = () => LESSONS.map(({ slug }) => ({ slug }));
 
 const find = (slug) => LESSONS.find((l) => l.slug === slug);
 
-export function generateMetadata({ params }) {
-  const l = find(params.slug);
+export async function generateMetadata({ params }) {
+  const l = find((await params).slug);
   return { title: `${l.title} — ${BRAND.name}`, description: l.summary, openGraph: { title: l.title, description: l.summary, type: "article" } };
 }
 
@@ -34,8 +34,8 @@ function Block({ b }) {
   return <figure className="vb-example"><figcaption>{b.label}</figcaption><blockquote>{b.example}</blockquote></figure>;
 }
 
-export default function Page({ params }) {
-  const l = find(params.slug);
+export default async function Page({ params }) {
+  const l = find((await params).slug);
   const i = LESSONS.indexOf(l);
   const next = [1, 2, 3].map((n) => LESSONS[(i + n) % LESSONS.length]).map(({ slug, tag, title }) => ({ slug, tag, title }));
   return (
