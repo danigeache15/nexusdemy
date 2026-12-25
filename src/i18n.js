@@ -236,7 +236,7 @@ const I18N = {
       send: "Send me a code",
       sending: "Sending…",
       codeTitle: "Check your email",
-      sent: "If {email} is on our student list, you'll get a code in a minute. Check your spam folder too.",
+      sent: "If {email} is on our student list, you'll get a code from hello@nexusdemy.com in a minute. Can't see it? Look in your spam folder and mark it as \"not spam\".",
       code: "Your code",
       codeHint: "Write only the numbers from the email",
       enter: "Sign in",
