@@ -68,7 +68,6 @@ const I18N = {
       eyebrow: "The learning journey",
       title: "Three levels.",
       title2: "From knowing to achieving.",
-      sub: "One program, three levels, 4 months. Each level ends with something you can do that you couldn't do before.",
       facts: [
         { n: "4 months", l: "for the full program" },
         { n: "4 classes", l: "a week, Monday to Thursday" },

@@ -220,7 +220,7 @@ function Levels() {
   return (
     <section id="courses" className="vb-section vb-light">
       <div className="vb-container">
-        <Head title={<>{t.courses.title} <em>{t.courses.title2}</em></>} sub={t.courses.sub} />
+        <Head title={<>{t.courses.title} <em>{t.courses.title2}</em></>} />
         <dl className="vb-facts" data-reveal>
           {t.courses.facts.map((f) => <div key={f.n}><dt>{f.n}</dt><dd>{f.l}</dd></div>)}
         </dl>
