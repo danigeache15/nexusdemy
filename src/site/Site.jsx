@@ -279,11 +279,13 @@ function LevelTest() {
   const start = () => { setState("playing"); setStep(0); setAnswers([]); setPicked(null); };
   const next = () => {
     if (picked == null) return;
-    setAnswers([...answers, picked === qs[step].correct]);
+    setAnswers([...answers, picked]);
     setPicked(null);
     if (step + 1 < qs.length) setStep(step + 1); else setState("done");
   };
-  const score = answers.filter(Boolean).length;
+  const scored = qs.filter((x) => x.correct != null);
+  const score = qs.filter((x, i) => x.correct != null && answers[i] === x.correct).length;
+  const replies = qs.flatMap((x, i) => x.replies?.[answers[i]] ?? []);
   const result = t.test.levels.find((l) => score >= l.min);
 
   return (
@@ -302,11 +304,12 @@ function LevelTest() {
             <div>
               <div className="vb-quiz-progress"><span>{t.test.progress} {step + 1} / {qs.length}</span><i style={{ "--w": `${(step / qs.length) * 100}%` }} /></div>
               <h3>{qs[step].q}</h3>
+              {qs[step].hint && <p className="hint">{qs[step].hint}</p>}
               <div className="vb-options">
                 {qs[step].options.map((o, i) => (
                   <button key={i} aria-pressed={picked === i} onClick={() => setPicked(i)}><span>{String.fromCharCode(65 + i)}</span>{o}</button>
                 ))}
-                <button className="unsure" aria-pressed={picked === -1} onClick={() => setPicked(-1)}>{t.test.notSure}</button>
+                {qs[step].correct != null && <button className="unsure" aria-pressed={picked === -1} onClick={() => setPicked(-1)}>{t.test.notSure}</button>}
               </div>
               <button className="vb-btn gold wide" disabled={picked == null} onClick={next}>{t.test.next} <i>→</i></button>
             </div>
@@ -315,6 +318,7 @@ function LevelTest() {
             <div className="vb-quiz-done">
               <p className="vb-label">{t.test.result}</p>
               <h3>{result.name}</h3>
+              {replies.map((x) => <p key={x} className="reply">{x}</p>)}
               <p>{result.msg}</p>
               <div className="vb-actions center">
                 {result.ready
@@ -326,8 +330,8 @@ function LevelTest() {
                 <button className="vb-btn ghost-light" onClick={start}>{t.test.retry}</button>
               </div>
               <details>
-                <summary>{t.test.answers} · {score} / {qs.length} {t.test.correct}</summary>
-                <ol>{qs.map((x, i) => <li key={i}>{x.q}<b>{x.options[x.correct]}</b></li>)}</ol>
+                <summary>{t.test.answers} · {score} / {scored.length} {t.test.correct}</summary>
+                <ol>{scored.map((x) => <li key={x.q}>{x.q}<b>{x.options[x.correct]}</b></li>)}</ol>
               </details>
               <small>{t.test.note}</small>
             </div>

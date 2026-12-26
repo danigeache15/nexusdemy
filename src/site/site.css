@@ -241,6 +241,7 @@ html:has(.vb) { scroll-behavior: smooth; scroll-padding-top: 76px; }
 .vb-options button[aria-pressed="true"] { border-color: var(--lime); background: rgba(255, 183, 3, .14); }
 .vb-options span { width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--glass-line); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-style: italic; }
 .vb-options button[aria-pressed="true"] span { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+.vb-quiz .hint { margin: -10px 0 18px; font-size: 15px; color: var(--navy-100); }
 .vb-quiz-done { text-align: center; }
 .vb-quiz-done .vb-label { justify-content: center; color: var(--navy-100); }
 .vb-options button.unsure { justify-content: center; padding: 8px 16px; background: none; border-color: transparent; color: var(--navy-100); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
@@ -252,6 +253,7 @@ html:has(.vb) { scroll-behavior: smooth; scroll-padding-top: 76px; }
 .vb-quiz-done li { margin-bottom: 10px; }
 .vb-quiz-done li b { display: block; color: var(--lime); font-weight: 600; }
 .vb-quiz-done p { color: rgba(255, 255, 255, .78); max-width: 36ch; margin: 0 auto 8px; }
+.vb-quiz-done p.reply { color: var(--lime); }
 .vb-quiz-done small { color: var(--navy-100); }
 
 /* Programs (night) */

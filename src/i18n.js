@@ -108,13 +108,19 @@ const I18N = {
       write: "Write to us on WhatsApp",
       waHelp: "Hi! I took the quick test at Nexusdemy and I'd like to know how to prepare.",
       progress: "Question",
-      result: "Your result",
+      result: "Your approximate result",
       correct: "correct",
       answers: "See the answers",
       note: "This is a quick guide, not an exam. You'll get your full level before Level 1.",
       // Easy to a little harder, and the last one is easy again so people finish well.
       questions: [
-        { q: "Someone says: “Nice to meet you!” What do you say?", options: ["Nice to meet you too!", "Yes, I meet you.", "I'm very nice, thanks."], correct: 0 },
+        // No "correct": it isn't scored. The result adds the reply that matches the answer.
+        { q: "How do you feel when you have to speak English?", hint: "There's no wrong answer.", options: ["I freeze.", "I manage, but it's hard work.", "I enjoy it."],
+          replies: [
+            "You said you freeze. That changes with practice: say the same phrases out loud, again and again, until they come out on their own.",
+            "You said it's hard work. It gets easier when you practise out loud and someone gives you feedback.",
+            "You said you enjoy speaking. That helps a lot: keep doing it as much as you can."
+          ] },
         { q: "At an event, someone asks: “What do you do?”", options: ["I'm fine, thanks. And you?", "I do it every day.", "I'm a nurse. And you?"], correct: 2 },
         { q: "I'm learning English because I want _____ in another country.", options: ["working", "to work", "work"], correct: 1 },
         { q: "You are starting a presentation. What do you say?", options: ["That's all. Thank you for listening.", "To finish, let me say one last thing.", "Today I'm going to talk about my project."], correct: 2 },
@@ -125,10 +131,10 @@ const I18N = {
         { q: "If I _____ more time, I would practise every day.", options: ["have", "had", "would have"], correct: 1 },
         { q: "In a meeting, someone speaks very fast and you miss an idea. What do you say?", options: ["Sorry, could you say that again, please?", "Sorry, can you to repeat?", "What? I don't understand nothing."], correct: 0 }
       ],
-      // min = lowest score for that result, highest first. ready: false points to the mini lessons instead of the free class.
+      // min = lowest score (out of the 9 scored questions) for that result, highest first. ready: false points to the mini lessons instead of the free class.
       levels: [
-        { min: 9, ready: true, name: "You're ready to go further", msg: "You have a strong base. Next step: use it to present, do interviews and lead meetings. Come and try it in a free class." },
-        { min: 6, ready: true, name: "You're ready to start", msg: "You can already talk about yourself and your work. Next step: say it out loud without freezing. Come and try it in a free class." },
+        { min: 8, ready: true, name: "You're ready to go further", msg: "You have a strong base. Next step: use it to present, do interviews and lead meetings. Come and try it in a free class." },
+        { min: 5, ready: true, name: "You're ready to start", msg: "You can already talk about yourself and your work. Next step: say it out loud without freezing. Come and try it in a free class." },
         { min: 0, ready: false, name: "You've started", msg: "Next step: practise introductions and everyday phrases with our free mini lessons. Then try again, or write to us and we'll tell you how to prepare." }
       ]
     },
