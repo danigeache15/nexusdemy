@@ -584,6 +584,7 @@ function Footer() {
             <div><h4>{f.legalTitle}</h4><a href="/legal/terms">{f.terms}</a><a href="/legal/privacy">{f.privacy}</a><a href="/legal/cookies">{f.cookies}</a></div>
           </div>
         </div>
+        <p className="vb-footer-note">{f.notOfficial} <span lang="es">{f.notOfficialEs}</span></p>
         <div className="vb-footer-bottom"><span>{f.copy}</span><span>{f.lang}</span></div>
       </div>
     </footer>

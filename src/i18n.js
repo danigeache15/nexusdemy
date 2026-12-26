@@ -57,7 +57,7 @@ const I18N = {
       sub: "It isn't your level. It's that nobody trained you to use it. Each pillar of the program removes one of the blocks.",
       meet: "Meet the founder",
       list: [
-        { name: "English Mastery", tag: "PILLAR", desc: "The block: you know the grammar but the words don't come out in time. The fix: short, repeated speaking drills on the phrases you actually need, until they come out automatically." },
+        { name: "English Mastery", tag: "PILLAR", desc: "The block: you know the grammar but the words don't come out in time. The fix: short, repeated speaking drills on the phrases you actually need, until they feel natural to you." },
         { name: "Communication", tag: "PILLAR", desc: "The block: you go quiet because you're scared of making mistakes. The fix: a small, safe group where everyone is learning and every mistake gets corrected on the spot." },
         { name: "Public Speaking", tag: "PILLAR", desc: "The block: your mind goes blank when people look at you. The fix: you present in every level, with simple structures that keep you on track even when you're nervous." },
         { name: "Personal Branding", tag: "PILLAR", desc: "The block: you don't know how to talk about yourself without sounding unsure. The fix: we build your introduction, your story and your LinkedIn profile in English, word by word." },
@@ -75,7 +75,7 @@ const I18N = {
         { n: "Max. 5", l: "students in each group" }
       ],
       list: [
-        { code: "01", name: "Foundation", weeks: "Level 1 · 4 weeks", span: 4, color: "lime", desc: "You stop translating in your head. Daily-life and first-impression conversations, your introduction in English, and the confidence to speak without preparing everything first. “I can talk about who I am for 5 minutes without reading.”" },
+        { code: "01", name: "Foundation", weeks: "Level 1 · 4 weeks", span: 4, color: "lime", desc: "You practise speaking without translating in your head. Daily-life and first-impression conversations, your introduction in English, and the confidence to speak without preparing everything first. “I can talk about who I am for 5 minutes without reading.”" },
         { code: "02", name: "Professional", weeks: "Level 2 · 6 weeks", span: 6, color: "orange", desc: "You sound like a professional. Presentations, networking, your personal brand, a practice job interview and a LinkedIn profile in English that opens doors. “I can present what I do and answer job interview questions in English.”" },
         { code: "03", name: "Opportunity", weeks: "Level 3 · 6 weeks", span: 6, color: "navy", desc: "You go after the opportunity. A TED-style talk, leading a short meeting, job interview simulations, professional introductions and your own action plan for the job, the trip or the international programme you want. “I can give a talk, lead a meeting and go after the opportunity I want.”" }
       ],
@@ -282,6 +282,9 @@ const I18N = {
       tag: "You already have the knowledge. Learn how to communicate it.",
       navTitle: "Navigation",
       companyTitle: "Academy",
+      // Notice that adverts for non-official courses must carry in Madrid. Keep the Spanish sentence word for word.
+      notOfficial: "Nexusdemy courses don't lead to an official qualification.",
+      notOfficialEs: "Enseñanzas que no conducen a la obtención de un título con valor oficial.",
       legalTitle: "Legal",
       about: "About us",
       testimonials: "Testimonials",

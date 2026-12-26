@@ -95,7 +95,7 @@ const LEGAL = {
   },
 
   terms: {
-    updated: { en: "24 December 2026", es: "24 de diciembre de 2026" },
+    updated: { en: "26 December 2026", es: "26 de diciembre de 2026" },
     en: {
       title: "Terms",
       intro: "The rules for using this website and joining the Speak Up Program, in plain words. Before your first paid level, you'll receive an enrolment agreement with your price and dates. If something there is different from this page, the agreement applies.",
@@ -133,7 +133,7 @@ const LEGAL = {
           "Don't share class links or materials with other people."
         ] },
         { h: "Results" },
-        { p: "We work to give you good classes, but we can't promise a result such as an exam score, a job or a visa. The level test on this website is only an estimate. A certificate of participation is not an official qualification." },
+        { p: "We work to give you good classes, but we can't promise a result such as an exam score, a job or a visa. The level test on this website is only an estimate. Our courses don't lead to an official qualification, and a certificate of participation isn't one." },
         { h: "Using this website" },
         { p: "You can read and share the free lessons for your own learning. Please don't copy or sell them. The texts, the logo and the class materials belong to Nexusdemy." },
         { p: "If you send a testimonial, it must be true and written by you. We decide which ones we publish, and we don't change what you say. You can ask us to remove yours at any time." },
@@ -180,7 +180,7 @@ const LEGAL = {
           "No compartas los enlaces ni los materiales de las clases con otras personas."
         ] },
         { h: "Resultados" },
-        { p: "Trabajamos para darte buenas clases, pero no podemos prometer un resultado, como un puntaje en un examen, un empleo o una visa. El test de nivel de esta página es solo una estimación. La constancia de participación no es un título oficial." },
+        { p: "Trabajamos para darte buenas clases, pero no podemos prometer un resultado, como un puntaje en un examen, un empleo o una visa. El test de nivel de esta página es solo una estimación. Son enseñanzas que no conducen a la obtención de un título con valor oficial, y la constancia de participación no es un título oficial." },
         { h: "Uso de esta página web" },
         { p: "Puedes leer y compartir las lecciones gratuitas para tu propio aprendizaje. Por favor, no las copies ni las vendas. Los textos, el logo y los materiales de clase pertenecen a Nexusdemy." },
         { p: "Si envías un testimonio, debe ser verdadero y escrito por ti. Decidimos cuáles publicamos y no cambiamos lo que dices. Puedes pedirnos que quitemos el tuyo en cualquier momento." },
