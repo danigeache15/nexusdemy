@@ -20,7 +20,7 @@ const I18N = {
       title3: "without freezing.",
       sub: "Live online classes in groups of up to 5 students where you practise the conversations that matter: job interviews, introducing yourself, meeting people abroad. You speak from minute one and get feedback in every class. Your first class is free.",
       cta: "Book my free class",
-      cta2: "Check my level · 3 min",
+      cta2: "Am I ready? · 3 min",
       stat1n: "Free",
       stat1l: "first live class, no card, no commitment",
       stat2n: "B1+",
@@ -96,28 +96,40 @@ const I18N = {
     },
     test: {
       eyebrow: "Level test · 3 min",
-      title: "Find out where you start.",
-      sub: "Five questions, three minutes, no email. You'll get your estimated CEFR level and which level of the program fits you.",
+      title: "Find out if you're ready.",
+      sub: "Ten short questions, no email. Real situations from the program: introductions, interviews, LinkedIn and meetings.",
+      facts: "10 questions · no email needed",
       start: "Start test",
       next: "Next",
+      notSure: "I'm not sure",
       retry: "Try again",
       book: "Book my free class",
+      lessons: "See the free mini lessons",
+      write: "Write to us on WhatsApp",
+      waHelp: "Hi! I took the quick test at Nexusdemy and I'd like to know how to prepare.",
       progress: "Question",
-      result: "Your estimated level",
+      result: "Your result",
+      correct: "correct",
+      answers: "See the answers",
+      note: "This is a quick guide, not an exam. You'll get your full level before Level 1.",
+      // Easy to a little harder, and the last one is easy again so people finish well.
       questions: [
-        { q: "Choose the correct sentence:", options: ["She don't like coffee.", "She doesn't likes coffee.", "She doesn't like coffee.", "She not like coffee."], correct: 2 },
-        { q: "If I _____ you, I would take the job.", options: ["am", "was", "were", "be"], correct: 2 },
-        { q: "By next year, she _____ in this company for ten years.", options: ["will work", "will have worked", "would work", "works"], correct: 1 },
-        { q: "The proposal was met with _____ approval from the board.", options: ["unanimous", "uniform", "united", "universal"], correct: 0 },
-        { q: "Hardly _____ the door when the phone rang.", options: ["I had closed", "had I closed", "I closed", "did I close"], correct: 1 }
+        { q: "Someone says: “Nice to meet you!” What do you say?", options: ["Nice to meet you too!", "Yes, I meet you.", "I'm very nice, thanks."], correct: 0 },
+        { q: "At an event, someone asks: “What do you do?”", options: ["I'm fine, thanks. And you?", "I do it every day.", "I'm a nurse. And you?"], correct: 2 },
+        { q: "I'm learning English because I want _____ in another country.", options: ["working", "to work", "work"], correct: 1 },
+        { q: "You are starting a presentation. What do you say?", options: ["That's all. Thank you for listening.", "To finish, let me say one last thing.", "Today I'm going to talk about my project."], correct: 2 },
+        { q: "In an interview: “What are your strengths?”", options: ["I'm good in solve problems.", "I'm good at solving problems.", "I'm good for solve problems."], correct: 1 },
+        { q: "I _____ in sales for three years, and I still love it.", options: ["have worked", "work", "am working"], correct: 0 },
+        { q: "On LinkedIn: “In my last job, I _____ a team of five people.”", options: ["lead", "led", "leading"], correct: 1 },
+        { q: "I'm looking forward to _____ you at the event next week.", options: ["see", "saw", "seeing"], correct: 2 },
+        { q: "If I _____ more time, I would practise every day.", options: ["have", "had", "would have"], correct: 1 },
+        { q: "In a meeting, someone speaks very fast and you miss an idea. What do you say?", options: ["Sorry, could you say that again, please?", "Sorry, can you to repeat?", "What? I don't understand nothing."], correct: 0 }
       ],
+      // min = lowest score for that result, highest first. ready: false points to the mini lessons instead of the free class.
       levels: [
-        { score: 0, code: "A1", name: "Beginner", msg: "You're just starting. We recommend reaching B1 before joining." },
-        { score: 1, code: "A2", name: "Elementary", msg: "You've got the basics. A bit more practice and you'll reach B1." },
-        { score: 2, code: "B1", name: "Intermediate", msg: "You're ready! You start in Foundation. Book your free class." },
-        { score: 3, code: "B2", name: "Upper Intermediate", msg: "Great base. In a few classes you'll be speaking like a professional." },
-        { score: 4, code: "C1", name: "Advanced", msg: "Your English is solid. Now let's communicate your value." },
-        { score: 5, code: "C2", name: "Proficiency", msg: "You master the language. Let's focus on branding and leadership." }
+        { min: 9, ready: true, name: "You're ready to go further", msg: "You have a strong base. Next step: use it to present, do interviews and lead meetings. Come and try it in a free class." },
+        { min: 6, ready: true, name: "You're ready to start", msg: "You can already talk about yourself and your work. Next step: say it out loud without freezing. Come and try it in a free class." },
+        { min: 0, ready: false, name: "You've started", msg: "Next step: practise introductions and everyday phrases with our free mini lessons. Then try again, or write to us and we'll tell you how to prepare." }
       ]
     },
     pricing: {

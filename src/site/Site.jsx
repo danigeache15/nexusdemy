@@ -279,13 +279,12 @@ function LevelTest() {
   const start = () => { setState("playing"); setStep(0); setAnswers([]); setPicked(null); };
   const next = () => {
     if (picked == null) return;
-    const a = [...answers, picked === qs[step].correct];
-    setAnswers(a);
+    setAnswers([...answers, picked === qs[step].correct]);
     setPicked(null);
     if (step + 1 < qs.length) setStep(step + 1); else setState("done");
   };
   const score = answers.filter(Boolean).length;
-  const result = t.test.levels[score];
+  const result = t.test.levels.find((l) => score >= l.min);
 
   return (
     <section id="test" className="vb-section vb-light">
@@ -295,7 +294,7 @@ function LevelTest() {
           {state === "idle" && (
             <div className="vb-quiz-idle">
               <span className="vb-quiz-mark">?</span>
-              <p>5 questions · no email needed</p>
+              <p>{t.test.facts}</p>
               <button className="vb-btn gold" onClick={start}>{t.test.start} <i>→</i></button>
             </div>
           )}
@@ -307,6 +306,7 @@ function LevelTest() {
                 {qs[step].options.map((o, i) => (
                   <button key={i} aria-pressed={picked === i} onClick={() => setPicked(i)}><span>{String.fromCharCode(65 + i)}</span>{o}</button>
                 ))}
+                <button className="unsure" aria-pressed={picked === -1} onClick={() => setPicked(-1)}>{t.test.notSure}</button>
               </div>
               <button className="vb-btn gold wide" disabled={picked == null} onClick={next}>{t.test.next} <i>→</i></button>
             </div>
@@ -314,14 +314,22 @@ function LevelTest() {
           {state === "done" && (
             <div className="vb-quiz-done">
               <p className="vb-label">{t.test.result}</p>
-              <strong>{result.code}</strong>
               <h3>{result.name}</h3>
               <p>{result.msg}</p>
-              <small>{score} / {qs.length} correct</small>
               <div className="vb-actions center">
+                {result.ready
+                  ? <a className="vb-btn gold" {...BOOK}>{t.test.book}</a>
+                  : <>
+                      <a className="vb-btn gold" href="/resources">{t.test.lessons}</a>
+                      <a className="vb-btn ghost-light" href={wa(t.test.waHelp)} target="_blank" rel="noopener noreferrer">{t.test.write}</a>
+                    </>}
                 <button className="vb-btn ghost-light" onClick={start}>{t.test.retry}</button>
-                <a className="vb-btn gold" {...BOOK}>{t.test.book}</a>
               </div>
+              <details>
+                <summary>{t.test.answers} · {score} / {qs.length} {t.test.correct}</summary>
+                <ol>{qs.map((x, i) => <li key={i}>{x.q}<b>{x.options[x.correct]}</b></li>)}</ol>
+              </details>
+              <small>{t.test.note}</small>
             </div>
           )}
         </div>
